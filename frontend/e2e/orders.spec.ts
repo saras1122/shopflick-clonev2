@@ -21,11 +21,24 @@ async function pickProducts(page: Page, projectName: string): Promise<[Product, 
   return [products[offset]!, products[offset + 1]!];
 }
 
-/** Calls the API with the page's session and CSRF cookie, as the app does. */
-async function apiWithCsrf(page: Page, method: "patch", path: string, data: unknown) {
-  const token = (await page.context().cookies()).find((c) => c.name === "XSRF-TOKEN")?.value ?? "";
-  const response = await page.request[method](path, { data, headers: { "X-XSRF-TOKEN": token } });
-  expect(response.ok(), `${method} ${path}`).toBe(true);
+/** Calls the API from inside the page as the app does: fresh CSRF cookie, echoed in the header. */
+async function apiWithCsrf(page: Page, method: "PATCH", path: string, data: unknown) {
+  const result = await page.evaluate(
+    async ({ method, path, data }) => {
+      await fetch("/api/auth/csrf", { credentials: "same-origin" });
+      const cookie = document.cookie.split("; ").find((c) => c.startsWith("XSRF-TOKEN="));
+      const token = cookie ? decodeURIComponent(cookie.slice("XSRF-TOKEN=".length)) : "";
+      const response = await fetch(path, {
+        method,
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-XSRF-TOKEN": token },
+        body: JSON.stringify(data),
+      });
+      return { status: response.status, body: await response.text() };
+    },
+    { method, path, data },
+  );
+  expect(result.status, `${method} ${path} → ${result.status} ${result.body}`).toBeLessThan(300);
 }
 
 async function fillShipping(page: Page, pincode: string) {
@@ -52,7 +65,7 @@ test("TC-ORD-30: checkout, confirmation, stock, history, cancel and restock", as
   }
   const cart = await (await page.request.get("/api/cart")).json();
   const line = cart.items.find((l: { product: { id: number } }) => l.product.id === soldOut.id);
-  await apiWithCsrf(page, "patch", `/api/cart/items/${line.id}`, { quantity: soldOut.stock });
+  await apiWithCsrf(page, "PATCH", `/api/cart/items/${line.id}`, { quantity: soldOut.stock });
 
   await page.goto("/cart");
   await visible(page.getByRole("link", { name: "Proceed to checkout" })).click();
