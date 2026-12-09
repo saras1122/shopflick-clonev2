@@ -80,6 +80,11 @@ shopflick:
   images:
     dir: ${SHOPFLICK_IMAGE_DIR:./data/images}
     cleanup-cron: "0 30 3 * * *"
+  mail:
+    # Q3: mail is logged to the MAIL logger, never sent. Off hides bodies (and reset links) from the log.
+    log-body: ${SHOPFLICK_MAIL_LOG_BODY:true}
+  password-reset:
+    purge-cron: "0 45 3 * * *"
   scheduling:
     # Background jobs (unused-image cleanup). Off in tests, which run the jobs directly.
     enabled: true

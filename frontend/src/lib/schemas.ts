@@ -11,21 +11,36 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Enter your password"),
 });
 
+const email = z.string().trim().min(1, "Enter your email").max(254, "Email is too long").pipe(z.email("Enter a valid email address"));
+
+/** The sign-up password rules (F1-AC2), shared by the reset form (F11-AC3). */
+const newPassword = z
+  .string()
+  .min(8, "Password must be at least 8 characters")
+  .max(72, "Password must be at most 72 characters")
+  .refine((value) => utf8Length(value) <= 72, "Password is too long (at most 72 bytes)");
+
+const passwordsMatch = {
+  path: ["confirmPassword"],
+  message: "Passwords do not match",
+};
+
 export const signUpSchema = z
   .object({
     name: z.string().trim().min(1, "Enter your name").max(100, "Name must be at most 100 characters"),
-    email: z.string().trim().min(1, "Enter your email").max(254, "Email is too long").pipe(z.email("Enter a valid email address")),
-    password: z
-      .string()
-      .min(8, "Password must be at least 8 characters")
-      .max(72, "Password must be at most 72 characters")
-      .refine((value) => utf8Length(value) <= 72, "Password is too long (at most 72 bytes)"),
+    email,
+    password: newPassword,
     confirmPassword: z.string().min(1, "Confirm your password"),
   })
-  .refine((data) => data.password === data.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "Passwords do not match",
-  });
+  .refine((data) => data.password === data.confirmPassword, passwordsMatch);
+
+/** A6 (F11-AC1). */
+export const forgotPasswordSchema = z.object({ email });
+
+/** A7 without the token, which comes from the link (F11-AC3). */
+export const resetPasswordSchema = z
+  .object({ password: newPassword, confirmPassword: z.string().min(1, "Confirm your password") })
+  .refine((data) => data.password === data.confirmPassword, passwordsMatch);
 
 /** The shipping form (F5-AC4), as the server checks it: every value trimmed; mobile and pincode stay text. */
 export const shippingSchema = z.object({
@@ -81,3 +96,6 @@ export const productSchema = z
   });
 
 export type ProductInput = z.infer<typeof productSchema>;
+
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

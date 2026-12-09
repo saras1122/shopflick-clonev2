@@ -1,0 +1,7 @@
+# E2E only (TEST_STRATEGY §e2e): adds the `e2e` profile, whose CapturingMailGateway lets Playwright
+# read reset links at GET /api/test/mail. Never use this file for a real deployment.
+#   docker compose -f docker-compose.yml -f docker-compose.e2e.yml up --build
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: prod,e2e

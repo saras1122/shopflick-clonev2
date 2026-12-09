@@ -1,10 +1,12 @@
 package com.shopflick.auth;
 
+import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -27,4 +29,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
      */
     @Query(nativeQuery = true, value = "SELECT id FROM users WHERE role = 'ADMIN' FOR UPDATE")
     List<Long> lockAdmins();
+
+    /** Locks one user's row until the transaction ends, so that user's reset requests queue (F11-AC7). */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT u FROM User u WHERE u.email = :email")
+    Optional<User> lockByEmail(@Param("email") String email);
 }
