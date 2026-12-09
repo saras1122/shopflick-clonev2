@@ -1,0 +1,47 @@
+# The whole stack: cp .env.example .env && docker compose up --build  →  http://localhost:3000
+# The backend is reachable only on the internal network; the browser talks to the frontend,
+# which forwards /api/* to it (ADR-0002). Data lives in the shopflick-data volume.
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SHOPFLICK_JWT_SECRET: ${SHOPFLICK_JWT_SECRET:?Set SHOPFLICK_JWT_SECRET in .env (see .env.example)}
+      SHOPFLICK_COOKIE_SECURE: ${SHOPFLICK_COOKIE_SECURE:-false}
+      SHOPFLICK_DB_URL: jdbc:h2:file:/data/db/shopflick
+      SHOPFLICK_DB_USER: ${SHOPFLICK_DB_USER:-sa}
+      SHOPFLICK_DB_PASSWORD: ${SHOPFLICK_DB_PASSWORD:-}
+      SHOPFLICK_IMAGE_DIR: /data/images
+      SHOPFLICK_ADMIN_EMAIL: ${SHOPFLICK_ADMIN_EMAIL:-}
+      SHOPFLICK_ADMIN_PASSWORD: ${SHOPFLICK_ADMIN_PASSWORD:-}
+      SHOPFLICK_SEED_DEMO: ${SHOPFLICK_SEED_DEMO:-true}
+      SHOPFLICK_ORDER_FLAT_FEE: ${SHOPFLICK_ORDER_FLAT_FEE:-100}
+      SHOPFLICK_ORDER_FEE_LABEL: ${SHOPFLICK_ORDER_FEE_LABEL:-Tax}
+      SHOPFLICK_ORDER_DELIVERY_DAYS: ${SHOPFLICK_ORDER_DELIVERY_DAYS:-5}
+      SHOPFLICK_BUSINESS_ZONE: ${SHOPFLICK_BUSINESS_ZONE:-Asia/Kolkata}
+      SHOPFLICK_APP_BASE_URL: ${SHOPFLICK_APP_BASE_URL:-http://localhost:3000}
+      SHOPFLICK_MAIL_LOG_BODY: ${SHOPFLICK_MAIL_LOG_BODY:-true}
+    volumes:
+      - shopflick-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8080
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  shopflick-data:

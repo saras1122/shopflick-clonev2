@@ -1,0 +1,35 @@
+name: Bug
+description: Something does not behave as the PRD or the parity matrix says
+title: "fix: "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected (cite the PRD AC or parity row)
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual (include the X-Request-Id if there was an error)
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: The cause, the test that fails before the fix, and the fix
+      value: |
+        **Cause:**
+        **Failing test:**
+        **Fix:**

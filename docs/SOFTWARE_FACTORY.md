@@ -1,0 +1,142 @@
+# ShopFlick v2: Software Factory
+
+This document describes how work moves from an idea to code on `main`. Every change goes through the same line, whether it is large or small and whether a person or an AI agent makes it.
+
+```mermaid
+flowchart LR
+  A[1. Intake<br/>issue] --> B[2. Spec<br/>acceptance criteria] --> P[3. Plan<br/>in the issue] --> G{Plan<br/>approved?}
+  G -- yes --> C[4. Build<br/>branch + code + tests] --> D[5. Verify<br/>CI gates] --> E[6. Review<br/>PR checklist] --> F[7. Merge<br/>squash, closes issue] --> R[8. Release<br/>tag + images]
+  G -- no --> P
+  C -- plan was wrong --> P
+  D -- red --> C
+  E -- changes requested --> C
+```
+
+## The inputs
+
+| Document | Role in the factory |
+|---|---|
+| [GOVERNING_PRINCIPLES.md](GOVERNING_PRINCIPLES.md) | The boundaries. Every PR is reviewed against them |
+| [PRD.md](PRD.md) | What to build, with acceptance criteria (`F<n>-AC<m>`) |
+| [FEATURE_PARITY_MATRIX.md](FEATURE_PARITY_MATRIX.md) | Every v1 behaviour and what v2 does with it |
+| [ARCHITECTURE.md](ARCHITECTURE.md), [API_SPEC.md](API_SPEC.md), [DATABASE_DESIGN.md](DATABASE_DESIGN.md), [ADRs](adr/) | How v2 is built, and why |
+| [UI_DESIGN.md](UI_DESIGN.md) | Design system, route map, page patterns, accessibility rules |
+| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Phases, tasks, dependencies and acceptance criteria |
+| [TASK_TRACKER.md](TASK_TRACKER.md) | Live status of every task |
+| [TEST_STRATEGY.md](TEST_STRATEGY.md), [TEST_CASES.md](TEST_CASES.md) | How each phase is tested, and the test case catalogue |
+| [AGENTS.md](../AGENTS.md) | The operating manual for AI agents. `CLAUDE.md` imports it |
+| [existing-system/](existing-system/) | How v1 behaves, defects included |
+
+## Stations
+
+### 1. Intake: open an issue
+
+Use a template from `.github/ISSUE_TEMPLATE/`:
+- **Feature:** a PRD item (`F0`–`F12`) or an implementation phase. New ideas need a PRD change first.
+- **Bug:** steps to reproduce, expected result, actual result.
+- **Chore:** tooling, dependencies, or refactoring with no change in behaviour.
+
+**Definition of Ready:** the issue has a clear goal, testable acceptance criteria, a PRD reference (for features), a plan (station 3), and `type:` and `area:` labels.
+
+### 2. Spec: write acceptance criteria
+
+Acceptance criteria go in the issue as a checklist. Copy them from the PRD, where each has an ID. Write each item so it can become a test:
+
+> - [ ] F4-AC3 `POST /api/cart/items` for a product already in the cart returns `409` with code `CART_ITEM_EXISTS`
+> - [ ] F4-AC9 A signed-out request returns `401`
+
+### 3. Plan: write it in the issue
+
+Before creating the branch, fill in the plan section of the issue. [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) already has a draft for each phase. Copy it and sharpen it.
+
+| Part | What to write |
+|---|---|
+| API | Each endpoint added or changed: method, path, request, response, and who may call it |
+| Data | The migration file (`V<n>__<what>.sql`) and what it adds |
+| UI | Pages and components, with their loading, empty and error states |
+| Tests | The test case IDs from [TEST_CASES.md](TEST_CASES.md), including 401/403/404 and the risks below |
+| Risks | What could go wrong, and how the plan handles it |
+| Out of scope | What this issue will not do |
+
+**The six risk questions.** Ask each one. Every one of them caught a real bug after merge in an earlier rebuild of this app.
+
+| Question | Example |
+|---|---|
+| **Two at once** | The same request arrives twice, from two tabs, or races another request (double checkout, double sign-up) |
+| **Whose data** | Can a user reach someone else's data, or see data cached for the previous user after switching accounts? |
+| **Bad input** | Empty, too long, another script, a hand-edited URL, an open redirect in `?next=` |
+| **Limits** | The 8th image, the last page, the last unit in stock, an empty cart |
+| **Stale views** | Which other screens now show out-of-date data (stock on the product page after an order, header cart badge)? |
+| **Failure** | What does the user see if the request fails or the network drops? |
+
+Plan only for what a real user or attacker could trigger. A guard against something impossible is code to maintain with nothing in return.
+
+**Approval gate.** A person reads the plan of a feature issue before building starts. While a plan waits for that review, the issue carries `status:awaiting-approval`.
+
+For a **bug**, the plan is the cause, the test that will fail before the fix, and the fix.
+
+If building shows the plan was wrong, update the issue first, then the code. The PR is checked against the plan.
+
+### 4. Build: branch, code, tests
+
+```bash
+git switch main && git pull
+git switch -c feat/5-cart                 # <type>/<issue>-<slug>
+# code + tests, in small commits in Conventional Commit style
+./backend/mvnw -f backend/pom.xml verify  # backend tests + coverage gate
+npm --prefix frontend run check           # lint + typecheck + tests
+git push -u origin feat/5-cart
+gh pr create --fill                       # then complete the template
+```
+
+### 5. Verify: CI gates
+
+Opening a PR runs `.github/workflows/ci.yml`:
+
+| Job | Gate |
+|---|---|
+| `backend` | `mvnw verify`: compile, unit + integration + ArchUnit tests, JaCoCo (≥ 80 % lines, ≥ 90 % in services) |
+| `frontend` | `npm ci`, `lint`, `typecheck`, `test --coverage`, `build` |
+| `e2e` | Playwright against `docker compose up` (required from Phase 3) |
+| `docker` | Both images build |
+
+`main` is protected. A PR can merge only when the required jobs pass and every review conversation is resolved.
+
+### 6. Review: PR checklist
+
+The [PR template](../.github/pull_request_template.md) asks the author to confirm the Definition of Done ([Principles §7](GOVERNING_PRINCIPLES.md#7-definition-of-done)). The reviewer checks the diff against the issue's acceptance criteria, its plan, the principles and the parity matrix.
+
+### 7. Merge
+
+**Squash merge** only. The PR title (a Conventional Commit) becomes the single commit on `main`. The PR body says `Closes #<issue>`, so merging closes the issue. Then the branch is deleted and [TASK_TRACKER.md](TASK_TRACKER.md) is updated (in the same PR where possible).
+
+### 8. Release
+
+`main` is tagged with semantic versions (`v2.0.0-alpha.N` after each phase, `v2.0.0` at the end of Phase 9). CI builds both Docker images on every commit to `main`.
+
+## Labels
+
+| Label | Meaning |
+|---|---|
+| `type:feature`, `type:bug`, `type:chore`, `type:docs` | Kind of work |
+| `area:backend`, `area:frontend`, `area:infra`, `area:docs` | Where the change lands |
+| `phase:0` … `phase:9` | Implementation phase ([IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)) |
+| `status:awaiting-approval` | The plan is written and waits for a person |
+| `status:blocked` | Waiting on another issue or an open question |
+| `prd` | Changes the PRD |
+| `governance` | Changes the principles, CI gates or ADRs |
+| `security` | Touches authentication, authorization or data exposure |
+
+## Working with AI agents
+
+The factory is built so that an AI coding agent such as Claude Code can run a station end to end:
+
+1. A person gives the agent an issue number. The agent reads [AGENTS.md](../AGENTS.md), the principles, the PRD section, the parity rows and the issue.
+2. The agent writes or sharpens the plan in the issue (station 3) and stops. A person approves it by removing `status:awaiting-approval`.
+3. The agent creates the branch, writes the code and tests, runs the checks locally, pushes, and opens the PR with `Closes #N`.
+4. CI is the gate. The agent fixes a red build by fixing the code, never by weakening tests or rules ([Principles §6](GOVERNING_PRINCIPLES.md#6-rules-for-ai-agents)).
+5. A person makes the merge decision.
+
+## How this repository was bootstrapped
+
+The first commit on `main` (README, `.gitignore`, `.gitattributes`) was pushed directly, because protected branches need a commit to protect. Everything after that goes through issues and PRs. The analysis and planning documents were written in PR #11 for issue #1. The required CI checks were switched on before #11 merged, and #11 predates the CI workflow, so it could never pass them. Its commits therefore reached `main` through PR #12 (Phase 1, which contains them), and #11 was closed as included in #12. Lesson: turn on required checks only after every open PR has the workflow.

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Software factory process
+    url: https://github.com/saras1122/shopflick-clonev2/blob/main/docs/SOFTWARE_FACTORY.md
+    about: How issues, plans, branches and PRs work in this repository

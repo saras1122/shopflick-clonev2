@@ -1,0 +1,14 @@
+import Link from "next/link";
+
+/** The black header with the ShopFlick wordmark. Search, cart and account arrive in later phases. */
+export function SiteHeader() {
+  return (
+    <header className="bg-header text-white">
+      <div className="mx-auto flex h-16 max-w-7xl items-center px-4">
+        <Link href="/" className="font-display text-2xl font-bold tracking-wide text-brand">
+          ShopFlick
+        </Link>
+      </div>
+    </header>
+  );
+}

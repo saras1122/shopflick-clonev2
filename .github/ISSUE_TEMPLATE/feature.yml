@@ -1,0 +1,60 @@
+name: Feature
+description: A PRD feature (F0–F12), an implementation phase, or a new capability
+title: "feat: "
+labels: ["type:feature", "status:awaiting-approval"]
+body:
+  - type: input
+    id: prd
+    attributes:
+      label: PRD reference
+      description: Section of docs/PRD.md this delivers. New ideas need a PRD change first (label `prd`).
+      placeholder: "F4. Cart"
+    validations:
+      required: true
+  - type: input
+    id: parity
+    attributes:
+      label: Parity rows
+      description: Rows of docs/FEATURE_PARITY_MATRIX.md this delivers, or "none"
+      placeholder: "P-57…P-66"
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What the user can do when this is done, and why it matters
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Copy the PRD IDs. Each item must be testable.
+      value: |
+        - [ ] F?-AC?
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Implementation plan
+      description: Written before the branch is created (SOFTWARE_FACTORY station 3), then approved by a person.
+      value: |
+        **API:** endpoints added or changed (method, path, request, response, who may call it)
+        -
+
+        **Data:** migration file and what it adds
+        -
+
+        **UI:** pages and components, with loading, empty and error states
+        -
+
+        **Tests:** test case IDs from docs/TEST_CASES.md, including 401/403/404
+        -
+
+        **Risks:** two at once · whose data · bad input · limits · stale views · failure
+        -
+
+        **Out of scope:**
+        -
+    validations:
+      required: true

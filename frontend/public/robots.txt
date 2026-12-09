@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin-panel
+Disallow: /cart
+Disallow: /booking
+Disallow: /history
