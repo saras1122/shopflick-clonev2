@@ -139,4 +139,4 @@ The factory is built so that an AI coding agent such as Claude Code can run a st
 
 ## How this repository was bootstrapped
 
-The first commit on `main` (README, `.gitignore`, `.gitattributes`) was pushed directly, because protected branches need a commit to protect. Everything after that goes through issues and PRs. The analysis and planning documents arrived as PR #11 for issue #1.
+The first commit on `main` (README, `.gitignore`, `.gitattributes`) was pushed directly, because protected branches need a commit to protect. Everything after that goes through issues and PRs. The analysis and planning documents were written in PR #11 for issue #1. The required CI checks were switched on before #11 merged, and #11 predates the CI workflow, so it could never pass them. Its commits therefore reached `main` through PR #12 (Phase 1, which contains them), and #11 was closed as included in #12. Lesson: turn on required checks only after every open PR has the workflow.
