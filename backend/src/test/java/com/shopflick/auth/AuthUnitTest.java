@@ -23,7 +23,8 @@ class AuthUnitTest {
 
     private static AppProperties properties(boolean secure) {
         return new AppProperties(new AppProperties.Auth("x".repeat(32), secure, Duration.ofHours(8)),
-                new AppProperties.Admin(null, null), ZoneId.of("Asia/Kolkata"), "http://localhost:3000");
+                new AppProperties.Admin(null, null), new AppProperties.Images("target/test-images"),
+                new AppProperties.Seed(false), ZoneId.of("Asia/Kolkata"), "http://localhost:3000");
     }
 
     private final UserRepository users = mock(UserRepository.class);

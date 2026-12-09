@@ -21,6 +21,7 @@ class AdminBootstrapIntegrationTest extends IntegrationTest {
         AppProperties properties = new AppProperties(
                 new AppProperties.Auth("x".repeat(32), false, Duration.ofHours(8)),
                 new AppProperties.Admin(email, password),
+                new AppProperties.Images("target/test-images"), new AppProperties.Seed(false),
                 ZoneId.of("Asia/Kolkata"), "http://localhost:3000");
         return new AdminBootstrap(properties, userRepository, passwordEncoder, clock);
     }

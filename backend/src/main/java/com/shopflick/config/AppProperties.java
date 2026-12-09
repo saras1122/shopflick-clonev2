@@ -14,13 +14,15 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Typed application settings ({@code shopflick.*}). Validated at start-up, so a bad
  * configuration stops the application instead of failing later (DEVELOPER_GUIDE §3).
- * Later phases add their own groups (orders, images, mail).
+ * Later phases add their own groups (orders, mail).
  */
 @Validated
 @ConfigurationProperties(prefix = "shopflick")
 public record AppProperties(
         @Valid @NotNull Auth auth,
         @Valid @NotNull @DefaultValue Admin admin,
+        @Valid @NotNull @DefaultValue Images images,
+        @NotNull @DefaultValue Seed seed,
         @NotNull @DefaultValue("Asia/Kolkata") ZoneId businessZone,
         @NotBlank @DefaultValue("http://localhost:3000") String appBaseUrl) {
 
@@ -54,5 +56,13 @@ public record AppProperties(
         public String toString() {
             return "Admin[email=" + email + ", password=***]";
         }
+    }
+
+    /** Where image files are stored (ADR-0005). In Docker this is on the data volume. */
+    public record Images(@NotBlank @DefaultValue("./data/images") String dir) {
+    }
+
+    /** Demo data loaded at start-up: the demo catalogue (F2-AC17). */
+    public record Seed(@DefaultValue("false") boolean demo) {
     }
 }

@@ -21,3 +21,6 @@ shopflick:
   auth:
     jwt-secret: ${SHOPFLICK_JWT_SECRET:dev-only-secret-not-for-real-use-0123456789}
     cookie-secure: ${SHOPFLICK_COOKIE_SECURE:false}
+  seed:
+    # Load the demo catalogue on an empty database (F2-AC17).
+    demo: ${SHOPFLICK_SEED_DEMO:true}

@@ -2,6 +2,7 @@ package com.shopflick.common;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -22,6 +23,12 @@ public class ApiException extends RuntimeException {
 
     public static ApiException notFound(String what) {
         return new ApiException(ErrorCode.NOT_FOUND, what + " not found");
+    }
+
+    /** A {@code VALIDATION_FAILED} for one field that only the service can check (for example a slug). */
+    public static ApiException invalid(String field, String message) {
+        return new ApiException(ErrorCode.VALIDATION_FAILED, GlobalExceptionHandler.VALIDATION_DETAIL)
+                .with("errors", List.of(new FieldViolation(field, message)));
     }
 
     public static ApiException conflict(ErrorCode code, String detail) {
