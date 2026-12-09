@@ -4,7 +4,7 @@ This tracker holds the live status of every task in [IMPLEMENTATION_PLAN.md](IMP
 
 **Legend:** ✅ Done · 🔄 In progress · 👀 In review (PR open) · ⏳ Pending · ⛔ Blocked (reason in Notes)
 
-_Last updated: 2026-12-09, by the Phase 0 PR._
+_Last updated: 2026-12-10, by the Phase 9 PR._
 
 ## 1. Dashboard
 
@@ -18,9 +18,9 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 10 | 0 | 0 | 0 | ✅ PR [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) |
 | 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 8 | 0 | 0 | 0 | ✅ PR [#19](https://github.com/saras1122/shopflick-clonev2/pull/19) |
 | 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 6 | 0 | 0 | 0 | ✅ PR [#20](https://github.com/saras1122/shopflick-clonev2/pull/20) |
-| 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 0 | 5 | 0 | 0 | 👀 PR (Phase 8) |
-| 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 7, 8 |
-| **Total** | | **85** | **72** | **5** | **0** | **8** | |
+| 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 5 | 0 | 0 | 0 | ✅ PR [#21](https://github.com/saras1122/shopflick-clonev2/pull/21) |
+| 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 0 | 6 | 2 | 0 | 👀 PR (Phase 9); T9.07 skipped, T9.08 owner |
+| **Total** | | **85** | **77** | **6** | **2** | **0** | |
 
 ## 2. Tasks
 
@@ -140,24 +140,24 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T8.01 | DB | `V7__password_reset.sql` | 👀 | Phase 8 PR | |
-| T8.02 | BE | Password reset service, A6–A7 | 👀 | Phase 8 PR | Q3 |
-| T8.03 | BE | Token purge job | 👀 | Phase 8 PR | |
-| T8.04 | FE | Forgot / reset password pages | 👀 | Phase 8 PR | |
-| T8.05 | QA | TC-PWD-01…14, E2E reset | 👀 | Phase 8 PR | |
+| T8.01 | DB | `V7__password_reset.sql` | ✅ | #21 | |
+| T8.02 | BE | Password reset service, A6–A7 | ✅ | #21 | Q3 |
+| T8.03 | BE | Token purge job | ✅ | #21 | |
+| T8.04 | FE | Forgot / reset password pages | ✅ | #21 | |
+| T8.05 | QA | TC-PWD-01…14, E2E reset | ✅ | #21 | |
 
 ### Phase 9: Hardening and release (#10)
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T9.01 | QA | Parity sweep (every matrix row → passing test) | ⛔ | | |
-| T9.02 | QA | Accessibility audit | ⛔ | | |
-| T9.03 | QA | Security review, authorization matrix, scanning | ⛔ | | |
-| T9.04 | QA | Performance (k6, Lighthouse) | ⛔ | | |
-| T9.05 | INF | Backup/restore drill, release image tagging | ⛔ | | Q16 |
-| T9.06 | DOC | Final docs, CHANGES_FROM_V1 | ⛔ | | |
-| T9.07 | BE | Optional v1 data importer (F12) | ⛔ | | Only if Q13 = yes |
-| T9.08 | — | Owner acceptance, tag `v2.0.0` | ⛔ | | |
+| T9.01 | QA | Parity sweep (every matrix row → passing test) | 👀 | Phase 9 PR | |
+| T9.02 | QA | Accessibility audit | 👀 | Phase 9 PR | |
+| T9.03 | QA | Security review, authorization matrix, scanning | 👀 | Phase 9 PR | |
+| T9.04 | QA | Performance (k6, Lighthouse) | 👀 | Phase 9 PR | |
+| T9.05 | INF | Backup/restore drill, release image tagging | 👀 | Phase 9 PR | Q16 |
+| T9.06 | DOC | Final docs, CHANGES_FROM_V1 | 👀 | Phase 9 PR | |
+| T9.07 | BE | Optional v1 data importer (F12) | ⏳ | | Not built: Q13 = no (deviation D6) |
+| T9.08 | — | Owner acceptance, tag `v2.0.0` | ⏳ | | Owner walks [RELEASE_READINESS](RELEASE_READINESS.md) |
 
 ## 3. Open questions status
 
@@ -183,20 +183,20 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 ## 4. Parity coverage
 
-How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Phase 9 fills in the "Verified" column with test links.
+How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The matrix's "Verified by" column links each row to its tests; CI fails if a kept row loses them.
 
 | Phase | Rows | Verified |
 |---|---|---|
-| 1 | P-97…P-101 (5) | 0 |
-| 2 | P-06, P-12…P-28 (18) | 0 |
-| 3 | P-01…P-11 except P-06, P-29…P-56, P-96, P-103 (40) | 0 |
-| 4 | P-57…P-66 (10) | 0 |
-| 5 | P-67…P-87 (21) | 0 |
-| 6 | P-88…P-92 (5) | 0 |
-| 7 | P-93…P-95 (3) | 0 |
-| 8 | P-25 (shared with 2) | 0 |
-| 9 | P-102 (dead code dropped) + all rows verified | 0 |
-| **Total** | **103** | **0** |
+| 1 | P-97…P-101 (5) | all ✅ |
+| 2 | P-06, P-12…P-28 (18) | all ✅ |
+| 3 | P-01…P-11 except P-06, P-29…P-56, P-96, P-103 (40) | all ✅ |
+| 4 | P-57…P-66 (10) | all ✅ |
+| 5 | P-67…P-87 (21) | all ✅ |
+| 6 | P-88…P-92 (5) | all ✅ |
+| 7 | P-93…P-95 (3) | all ✅ |
+| 8 | P-25 (shared with 2) | all ✅ |
+| 9 | P-102 (dead code dropped) + all rows verified | ✅ `tools/check-parity.mjs` in CI |
+| **Total** | **103** | **99 with tests + 4 Drop** |
 
 ## 5. Change log
 
@@ -217,3 +217,5 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 | 2026-12-09 | Phase 7 (admin orders and analytics) in review on `feat/8-admin-orders-analytics` |
 | 2026-12-10 | PR #20 merged; Phase 7 done; `v2.0.0-beta.1` tagged |
 | 2026-12-10 | Phase 8 (password reset) in review on `feat/9-password-reset` |
+| 2026-12-10 | PR #21 merged; Phase 8 done |
+| 2026-12-10 | Phase 9 (hardening and release) in review on `chore/10-hardening-release` |

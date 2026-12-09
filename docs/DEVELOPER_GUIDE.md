@@ -164,6 +164,15 @@ docker compose start backend
 
 The volume name is prefixed with the Compose project name. Check it with `docker volume ls`.
 
+CI runs this drill on every change (the `docker` job: sign up, back up, wipe, restore, sign in).
+
+### Releases and checks outside CI
+
+- A `v*` tag (for example `v2.0.0-rc.1`) runs `release.yml`, which pushes `ghcr.io/saras1122/shopflick-clonev2-backend:<version>` and `-frontend:<version>`; final versions also get `latest`.
+- Dependabot opens weekly update PRs (Maven, npm, Actions, Docker); CodeQL scans Java and TypeScript on every PR.
+- `node tools/check-parity.mjs --write` refreshes the parity matrix's "Verified by" column after a test case is added; CI fails while it is stale.
+- Performance targets that CI does not time: `k6 run tools/perf/shop.js` against the running stack, and Lighthouse on `/` ([RELEASE_READINESS](RELEASE_READINESS.md)).
+
 ### Upgrading
 
 New versions apply Flyway migrations automatically at start-up. Take a backup first. If a migration fails, the backend refuses to start, and the database is left as it was (each migration runs in a transaction).
