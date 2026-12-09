@@ -51,7 +51,7 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | T1.08 | FE | Next.js 16 app, Tailwind tokens, test tooling, rewrites | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
 | T1.09 | FE | `api.ts`, providers, layout shell, 404, `QueryState` | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
 | T1.10 | INF | Dockerfiles, Compose, `.env.example` | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
-| T1.11 | INF | CI workflow + required checks | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | make the three jobs required once CI is green on the PR |
+| T1.11 | INF | CI workflow + required checks | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | backend, frontend and docker are required checks on main (strict) since 2026-12-09 |
 | T1.12 | DOC | Verify DEVELOPER_GUIDE on a clean clone | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | Docker stack verified by the CI `docker` job (Docker Desktop did not start locally) |
 
 ### Phase 2: Accounts and sessions (#3)
