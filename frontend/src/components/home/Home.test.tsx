@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { promos, testimonials } from "@/content/marketing";
 import { REDUCED_MOTION } from "@/lib/use-media-query";
 import { category, mockMatchMedia, page, summary } from "@/test/fixtures";
+import { navigationMock } from "@/test/navigation";
 import { server } from "@/test/server";
 import { renderWithClient } from "@/test/utils";
 import { BANNER_INTERVAL_MS, BannerCarousel } from "./BannerCarousel";
@@ -13,6 +14,8 @@ import { PromoBlock } from "./PromoBlock";
 import { Reveal } from "./Reveal";
 import { TOP_SHOES, TopShoes, TrendingShoes } from "./ShoeSections";
 import { Testimonials } from "./Testimonials";
+
+vi.mock("next/navigation", () => navigationMock);
 
 function currentSlide() {
   return screen.getAllByRole("group", { hidden: true }).find((g) => !g.hidden)!.getAttribute("aria-label");

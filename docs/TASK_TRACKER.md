@@ -13,8 +13,8 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | 0. Analysis and plan | [#1](https://github.com/saras1122/shopflick-clonev2/issues/1) | 8 | 8 | 0 | 0 | 0 | ✅ PR [#11](https://github.com/saras1122/shopflick-clonev2/pull/11) |
 | 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 12 | 0 | 0 | 0 | ✅ PR [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) |
 | 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 10 | 0 | 0 | 0 | ✅ PR [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) |
-| 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 0 | 11 | 0 | 0 | 👀 PR (Phase 3) |
-| 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 0 | 0 | 0 | 7 | ⛔ Phases 2, 3 |
+| 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 11 | 0 | 0 | 0 | ✅ PR [#14](https://github.com/saras1122/shopflick-clonev2/pull/14) |
+| 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 0 | 7 | 0 | 0 | 👀 PR (Phase 4) |
 | 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 0 | 0 | 0 | 10 | ⛔ Phase 4 |
 | 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 2, 3 |
 | 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 0 | 0 | 0 | 6 | ⛔ Phases 5, 6 |
@@ -73,29 +73,29 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T3.01 | DB | `V2`–`V4` categories, images, products | 👀 | Phase 3 PR | |
-| T3.02 | BE | Catalogue entities, search service | 👀 | Phase 3 PR | |
-| T3.03 | BE | Catalogue controller C1–C4 | 👀 | Phase 3 PR | |
-| T3.04 | BE | Image storage + `GET /api/images/{id}` | 👀 | Phase 3 PR | Q6 |
-| T3.05 | BE | Demo catalogue seeder + seed picker | 👀 | Phase 3 PR | Q7 |
-| T3.06 | FE | Header, footer, search box, fonts, formatters | 👀 | Phase 3 PR | Q9 |
-| T3.07 | FE | Home page sections | 👀 | Phase 3 PR | Q8 |
-| T3.08 | FE | Product card, product browser, shop/search pages | 👀 | Phase 3 PR | |
-| T3.09 | FE | Product page | 👀 | Phase 3 PR | Q10, Q11 |
-| T3.10 | FE | v1 route compatibility, 404 | 👀 | Phase 3 PR | |
-| T3.11 | QA | TC-CAT, TC-UI, E2E browse, axe, e2e CI job | 👀 | Phase 3 PR | |
+| T3.01 | DB | `V2`–`V4` categories, images, products | ✅ | #14 | |
+| T3.02 | BE | Catalogue entities, search service | ✅ | #14 | |
+| T3.03 | BE | Catalogue controller C1–C4 | ✅ | #14 | |
+| T3.04 | BE | Image storage + `GET /api/images/{id}` | ✅ | #14 | Q6 |
+| T3.05 | BE | Demo catalogue seeder + seed picker | ✅ | #14 | Q7 |
+| T3.06 | FE | Header, footer, search box, fonts, formatters | ✅ | #14 | Q9 |
+| T3.07 | FE | Home page sections | ✅ | #14 | Q8 |
+| T3.08 | FE | Product card, product browser, shop/search pages | ✅ | #14 | |
+| T3.09 | FE | Product page | ✅ | #14 | Q10, Q11 |
+| T3.10 | FE | v1 route compatibility, 404 | ✅ | #14 | |
+| T3.11 | QA | TC-CAT, TC-UI, E2E browse, axe, e2e CI job | ✅ | #14 | |
 
 ### Phase 4: Cart (#5)
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T4.01 | DB | `V5__cart.sql` | ⛔ | | |
-| T4.02 | BE | Cart service | ⛔ | | |
-| T4.03 | BE | Cart controller K1–K4 | ⛔ | | |
-| T4.04 | FE | Add to Cart / Buy wiring | ⛔ | | |
-| T4.05 | FE | Cart page | ⛔ | | |
-| T4.06 | FE | Header cart badge | ⛔ | | |
-| T4.07 | QA | TC-CART-01…20, E2E cart | ⛔ | | |
+| T4.01 | DB | `V5__cart.sql` | 👀 | Phase 4 PR | |
+| T4.02 | BE | Cart service | 👀 | Phase 4 PR | |
+| T4.03 | BE | Cart controller K1–K4 | 👀 | Phase 4 PR | |
+| T4.04 | FE | Add to Cart / Buy wiring | 👀 | Phase 4 PR | |
+| T4.05 | FE | Cart page | 👀 | Phase 4 PR | |
+| T4.06 | FE | Header cart badge | 👀 | Phase 4 PR | |
+| T4.07 | QA | TC-CART-01…20, E2E cart | 👀 | Phase 4 PR | |
 
 ### Phase 5: Checkout and orders (#6)
 
@@ -206,4 +206,6 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 | 2026-12-09 | Plan approved, open-question defaults accepted; Phase 1 unblocked |
 | 2026-12-09 | Phase 1 implemented on `feat/2-foundation`, PR #12 in review |
 | 2026-12-09 | PR #12 merged (it also carried the plan docs of #11); Phase 1 done. Phase 2 in PR #13 |
+| 2026-12-09 | PR #14 merged; Phase 3 done. `e2e` is now a required check on `main` |
 | 2026-12-09 | #15: session-cookie requests skipped CSRF (found by the Phase 4 cart tests); fixed in `fix/15-csrf-session` with TC-F0-06b |
+| 2026-12-09 | Phase 4 (cart) in review on `feat/5-cart` |

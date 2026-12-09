@@ -9,7 +9,7 @@ import { isApiError } from "@/lib/api";
 import { categoryHref } from "@/lib/browse-params";
 import { useProduct, useRecommendations } from "@/lib/queries";
 import type { ProductDetailDto } from "@/lib/types";
-import { AddToCartButton } from "./AddToCartButton";
+import { AddToCartButton, BuyButton } from "./AddToCartButton";
 import { DeliveryOptions } from "./DeliveryOptions";
 import { Price } from "./Price";
 import { ProductGallery } from "./ProductGallery";
@@ -50,15 +50,12 @@ function ProductInfo({ product }: { product: ProductDetailDto }) {
         <Price sellingPrice={product.sellingPrice} mrp={product.mrp} size="lg" />
         {!product.inStock && <p className="text-lg font-bold text-danger">Not Available</p>}
         <div className="grid grid-cols-2 gap-3">
-          <AddToCartButton className="py-2" />
-          <button
-            type="button"
-            disabled
-            title={product.inStock ? "Available soon" : "Not available"}
-            className="rounded-full bg-black px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            Buy
-          </button>
+          {product.inStock && (
+            <>
+              <AddToCartButton productId={product.id} className="py-2" />
+              <BuyButton productId={product.id} />
+            </>
+          )}
         </div>
         <hr className="border-gray-200" />
         <DeliveryOptions />

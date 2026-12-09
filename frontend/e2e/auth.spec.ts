@@ -1,36 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { expectNoSeriousA11yIssues } from "./a11y";
-
-const PASSWORD = "Password1";
-
-/**
- * Next 16 (Cache Components) keeps the previous page mounted but hidden, so the sign-up form's
- * fields still exist after redirecting to /login. Only visible fields are ever the target.
- */
-function field(page: Page, label: string) {
-  return page.getByLabel(label, { exact: true }).filter({ visible: true });
-}
-
-function uniqueEmail(prefix: string) {
-  return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
-}
-
-async function signUp(page: Page, name: string, email: string) {
-  await page.goto("/sign-up");
-  await field(page, "Name").fill(name);
-  await field(page, "Email").fill(email);
-  await field(page, "Password").fill(PASSWORD);
-  await field(page, "Confirm password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign Up" }).filter({ visible: true }).click();
-  await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByText("Account created. Please sign in.")).toBeVisible();
-}
-
-async function signIn(page: Page, email: string) {
-  await field(page, "Email").fill(email);
-  await field(page, "Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Login" }).filter({ visible: true }).click();
-}
+import { signIn, signUp, uniqueEmail } from "./session";
 
 // TC-AUTH-22 (F1-AC7, F1-AC9, F1-AC12)
 test("sign up, sign in, keep the session on reload, sign out, then switch users", async ({ page }) => {

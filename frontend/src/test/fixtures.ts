@@ -1,4 +1,4 @@
-import type { CategoryDto, PageResponse, ProductDetailDto, ProductSummaryDto } from "@/lib/types";
+import type { CartDto, CartLineDto, CategoryDto, PageResponse, ProductDetailDto, ProductSummaryDto } from "@/lib/types";
 
 let nextId = 1;
 
@@ -57,3 +57,28 @@ export function mockMatchMedia(matches: string[] = []) {
     }),
   });
 }
+
+export function cartLine(overrides: Partial<CartLineDto> = {}): CartLineDto {
+  const line: CartLineDto = {
+    id: 1,
+    product: summary({ id: 7, name: "boAt Airdopes 141", stock: 5 }),
+    unitPrice: 1299,
+    quantity: 1,
+    lineTotal: 1299,
+    available: true,
+    availableStock: 5,
+    ...overrides,
+  };
+  return line;
+}
+
+/** A cart whose totals are summed from its lines (the server does this for real). */
+export function cart(items: CartLineDto[] = []): CartDto {
+  return {
+    items,
+    totalQuantity: items.reduce((sum, line) => sum + line.quantity, 0),
+    subtotal: items.reduce((sum, line) => sum + line.lineTotal, 0),
+  };
+}
+
+export const shopper = { id: 1, name: "Asha", email: "asha@example.com", role: "GENERAL", createdAt: "2026-12-09T10:00:00Z" };
