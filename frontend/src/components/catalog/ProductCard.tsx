@@ -31,7 +31,7 @@ export function ProductCard({ product, variant = "grid" }: Props) {
         <p className="text-sm capitalize text-muted">{product.category.label}</p>
         <div className="mt-auto flex flex-col gap-2 pt-2">
           <Price sellingPrice={product.sellingPrice} mrp={product.mrp} />
-          {product.inStock ? <AddToCartButton /> : <p className="font-bold text-danger">Not Available</p>}
+          {product.inStock ? <AddToCartButton productId={product.id} /> : <p className="font-bold text-danger">Not Available</p>}
         </div>
       </div>
     </article>

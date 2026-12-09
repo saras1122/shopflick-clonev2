@@ -102,16 +102,17 @@ describe("ProductView", () => {
 
     const recommended = await screen.findByRole("link", { name: "Similar pods" });
     expect(recommended).toHaveAttribute("href", "/product/99");
-    for (const button of screen.getAllByRole("button", { name: "Add to Cart" })) expect(button).toBeDisabled();
+    // In stock: the product page and every recommended card can add to the cart (Phase 4).
+    for (const button of screen.getAllByRole("button", { name: "Add to Cart" })) expect(button).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Buy" })).toBeEnabled();
   });
 
-  it("disables buying and shows Not Available at stock 0", async () => {
+  it("offers no buying and shows Not Available at stock 0", async () => {
     serveProduct(detail({ id: 7, stock: 0, inStock: false, description: null }), []);
     renderWithClient(<ProductView />);
     expect(await screen.findByText("Not Available")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Add to Cart" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Buy" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Buy" })).toHaveAttribute("title", "Not available");
+    expect(screen.queryByRole("button", { name: "Add to Cart" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Buy" })).not.toBeInTheDocument();
     expect(screen.getByText("No description provided.")).toBeInTheDocument();
     expect(await screen.findByText("No similar products yet.")).toBeInTheDocument();
   });

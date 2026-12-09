@@ -1,7 +1,9 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, ShoppingCart } from "lucide-react";
+import Link from "next/link";
 import { Suspense, useState } from "react";
+import { CartBadge } from "@/components/cart/CartBadge";
 import { Logo } from "./Logo";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
@@ -10,7 +12,7 @@ import { SessionNav } from "./SessionNav";
 
 /**
  * The fixed black header (UI_DESIGN §3, F3-AC1). Below 768 px the links move into a drawer and the
- * search box opens from an icon. The cart badge arrives with the cart (Phase 4).
+ * search box opens from an icon, and a cart icon carries the badge (F4-AC12).
  */
 export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -43,6 +45,11 @@ export function SiteHeader() {
               <SearchBox autoFocus={searchOpen} />
             </Suspense>
           </div>
+          <Link href="/cart" className="relative rounded p-2 hover:text-brand md:hidden">
+            <ShoppingCart aria-hidden="true" size={22} />
+            <span className="sr-only">Cart</span>
+            <CartBadge className="absolute -right-1 -top-0.5" />
+          </Link>
           <SessionNav />
         </div>
       </div>

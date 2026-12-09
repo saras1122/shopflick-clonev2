@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { CartBadge } from "@/components/cart/CartBadge";
 import { useSession } from "@/lib/queries";
 import { ADMIN_LINK, NAV_LINKS } from "./nav-links";
 
-/** The header links. ADMIN is rendered only for an admin session (F3-AC3); the server checks again. */
+/**
+ * The header links. ADMIN is rendered only for an admin session (F3-AC3); the server checks again.
+ * CART carries the cart badge (F4-AC12).
+ */
 export function MainNav({ vertical = false, onNavigate }: { vertical?: boolean; onNavigate?: () => void }) {
   const session = useSession();
   const links = session.data?.role === "ADMIN" ? [...NAV_LINKS, ADMIN_LINK] : NAV_LINKS;
@@ -23,6 +27,7 @@ export function MainNav({ vertical = false, onNavigate }: { vertical?: boolean; 
               }
             >
               {link.label}
+              {link.href === "/cart" && <CartBadge className="ml-1.5 align-middle" />}
             </Link>
           </li>
         ))}

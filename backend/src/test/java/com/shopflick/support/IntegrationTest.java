@@ -104,6 +104,27 @@ public abstract class IntegrationTest {
         return new Cookie(SessionCookies.NAME, jwtService.issue(user.getId()));
     }
 
+    /** Inserts an airpodes product without images and returns its id (for features that only need one). */
+    protected long product(String name, String price, int stock, boolean archived) {
+        var keys = new org.springframework.jdbc.support.GeneratedKeyHolder();
+        jdbc.update(connection -> {
+            var statement = connection.prepareStatement("""
+                    INSERT INTO products (category_id, name, brand, mrp, selling_price, stock, archived, created_at, updated_at)
+                    VALUES ((SELECT id FROM categories WHERE slug = 'airpodes'), ?, 'boAt', ?, ?, ?, ?, ?, ?)""",
+                    new String[] {"ID"});
+            var now = java.sql.Timestamp.from(clock.instant());
+            statement.setString(1, name);
+            statement.setBigDecimal(2, new java.math.BigDecimal(price));
+            statement.setBigDecimal(3, new java.math.BigDecimal(price));
+            statement.setInt(4, stock);
+            statement.setBoolean(5, archived);
+            statement.setTimestamp(6, now);
+            statement.setTimestamp(7, now);
+            return statement;
+        }, keys);
+        return keys.getKey().longValue();
+    }
+
     protected Cookie shopper() {
         return sessionFor(createUser(Role.GENERAL));
     }

@@ -125,26 +125,26 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-CART-01 | I | Add → 201 `CartDto`, quantity 1, totals | F4-AC1 | |
-| TC-CART-02 | I | Add as guest → 401 | F4-AC4 | |
-| TC-CART-03 | I | Add a duplicate → 409 `CART_ITEM_EXISTS` | F4-AC3 | |
-| TC-CART-04 | K | Two simultaneous adds of one product → one line; one 201 and one 409 | F4-AC3 | |
-| TC-CART-05 | I | Stock 0 → 409 `OUT_OF_STOCK`; archived → 404; unknown → 404 | F4-AC13 | |
-| TC-CART-06 | I | `PATCH` within stock → 200 with updated totals | F4-AC5 | |
-| TC-CART-07 | I ⟲ | `PATCH` above stock → 409 `INSUFFICIENT_STOCK` with the available count (v1 only checked in the browser) | F4-AC5 | |
-| TC-CART-08 | I | `PATCH` 0, 100 or missing → 400 | F4-AC6 | |
-| TC-CART-09 | I | `DELETE` own line → 204; again → 404 | F4-AC7 | |
-| TC-CART-10 | I ⟲ | Another user's line: `PATCH` and `DELETE` → 404, and the line is unchanged | F4-AC8 | |
-| TC-CART-11 | I | `GET /api/cart`: `totalQuantity`; `subtotal` = Σ unit × qty; `lineTotal` per line | F4-AC9 | |
-| TC-CART-12 | I | Stock dropped below a line's quantity → `available=false` + `availableStock`; archived → `available=false` | F4-AC14 | |
-| TC-CART-13 | U | `CartService` rules with mocked repositories (product checks, quantity bounds, ownership) | F4-AC3…8 | |
-| TC-CART-14 | C ⟲ | `useAddToCart`: success toast + cart invalidated, no thrown error (v1 `TypeError`); 401 toast with a login link carrying `next`; 409 "Already in your cart" | F4-AC1, F4-AC3, F4-AC4 | |
-| TC-CART-15 | C ⟲ | **Buy**: success → `/cart`; 409 exists → `/cart` without an error toast; other errors → toast, no navigation | F4-AC2 | |
-| TC-CART-16 | C | Stepper: − disabled at 1, + disabled at stock, both disabled while pending; warnings shown | F4-AC5, F4-AC6, F4-AC14 | |
-| TC-CART-17 | C ⟲ | Summary button reads **Proceed to checkout**; disabled when the cart is empty or a line is unavailable | F4-AC10 | |
-| TC-CART-18 | C ⟲ | Cart page: skeleton while loading (v1 never showed it), empty state, error + retry | F4-AC11 | |
-| TC-CART-19 | C | `CartBadge`: total quantity; hidden at 0 and for guests; updates after a mutation | F4-AC12 | |
-| TC-CART-20 | E | Guest adds → toast + login link → login returns to the page → add 2 products → + to the stock limit → − → remove → badge follows → logout hides the badge | F4-AC1…12 | |
+| TC-CART-01 | I | Add → 201 `CartDto`, quantity 1, totals | F4-AC1 || `CartIntegrationTest.addReturnsTheCartWithServerTotals` |
+| TC-CART-02 | I | Add as guest → 401 | F4-AC4 || `CartIntegrationTest.guestsAreUnauthenticated` |
+| TC-CART-03 | I | Add a duplicate → 409 `CART_ITEM_EXISTS` | F4-AC3 || `CartIntegrationTest.aDuplicateIsAConflict` |
+| TC-CART-04 | K | Two simultaneous adds of one product → one line; one 201 and one 409 | F4-AC3 || `CartIntegrationTest.simultaneousAddsMakeOneLine` |
+| TC-CART-05 | I | Stock 0 → 409 `OUT_OF_STOCK`; archived → 404; unknown → 404 | F4-AC13 || `CartIntegrationTest.outOfStockArchivedAndUnknownProductsCannotBeAdded` |
+| TC-CART-06 | I | `PATCH` within stock → 200 with updated totals | F4-AC5 || `CartIntegrationTest.quantityWithinStockUpdatesTotals` |
+| TC-CART-07 | I ⟲ | `PATCH` above stock → 409 `INSUFFICIENT_STOCK` with the available count (v1 only checked in the browser) | F4-AC5 || `CartIntegrationTest.quantityAboveStockIsRefusedWithTheAvailableCount` |
+| TC-CART-08 | I | `PATCH` 0, 100 or missing → 400 | F4-AC6 || `CartIntegrationTest.quantityOutsideOneToNinetyNineIs400` |
+| TC-CART-09 | I | `DELETE` own line → 204; again → 404 | F4-AC7 || `CartIntegrationTest.removeOwnLineThenItIsGone` |
+| TC-CART-10 | I ⟲ | Another user's line: `PATCH` and `DELETE` → 404, and the line is unchanged | F4-AC8 || `CartIntegrationTest.anotherUsersLineIsNotFoundAndUnchanged` |
+| TC-CART-11 | I | `GET /api/cart`: `totalQuantity`; `subtotal` = Σ unit × qty; `lineTotal` per line | F4-AC9 || `CartIntegrationTest.quantityWithinStockUpdatesTotals` |
+| TC-CART-12 | I | Stock dropped below a line's quantity → `available=false` + `availableStock`; archived → `available=false` | F4-AC14 || `CartIntegrationTest.linesShowWhenStockFellOrTheProductWasArchived` |
+| TC-CART-13 | U | `CartService` rules with mocked repositories (product checks, quantity bounds, ownership) | F4-AC3…8 || `CartRulesTest` |
+| TC-CART-14 | C ⟲ | `useAddToCart`: success toast + cart invalidated, no thrown error (v1 `TypeError`); 401 toast with a login link carrying `next`; 409 "Already in your cart" | F4-AC1, F4-AC3, F4-AC4 || `CartActions.test.tsx` (Add to Cart) |
+| TC-CART-15 | C ⟲ | **Buy**: success → `/cart`; 409 exists → `/cart` without an error toast; other errors → toast, no navigation | F4-AC2 || `CartActions.test.tsx` (Buy) |
+| TC-CART-16 | C | Stepper: − disabled at 1, + disabled at stock, both disabled while pending; warnings shown | F4-AC5, F4-AC6, F4-AC14 || `CartView.test.tsx` (cart line stepper) |
+| TC-CART-17 | C ⟲ | Summary button reads **Proceed to checkout**; disabled when the cart is empty or a line is unavailable | F4-AC10 || `CartView.test.tsx` (cart summary) |
+| TC-CART-18 | C ⟲ | Cart page: skeleton while loading (v1 never showed it), empty state, error + retry | F4-AC11 || `CartView.test.tsx` (cart page states) |
+| TC-CART-19 | C | `CartBadge`: total quantity; hidden at 0 and for guests; updates after a mutation | F4-AC12 || `CartBadge.test.tsx` |
+| TC-CART-20 | E | Guest adds → toast + login link → login returns to the page → add 2 products → + to the stock limit → − → remove → badge follows → logout hides the badge | F4-AC1…12 || `e2e/cart.spec.ts` |
 
 ## 6. Checkout and orders (Phase 5)
 
