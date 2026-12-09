@@ -37,7 +37,7 @@ test("TC-ADM-P-18: upload a product, see it in the shop, change its price, archi
     { name: "front.png", mimeType: "image/png", buffer: PNG },
     { name: "back.png", mimeType: "image/png", buffer: PNG },
   ]);
-  await expect(form.getByText("Images (2/2)")).toBeVisible();
+  await expect(form.getByText("Images (2/8)")).toBeVisible();
   await expect(form.getByText("Thumbnail")).toBeVisible();
   await expectNoSeriousA11yIssues(page, "product form");
   await form.getByRole("button", { name: "Upload product" }).click();

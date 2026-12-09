@@ -11,6 +11,7 @@ test("TC-ADM-U-10: shopper sees No access, is promoted, then gets the admin pane
   const shopper = await shopperContext.newPage();
   await signUp(shopper, name, email);
   await signIn(shopper, email);
+  await expect(shopper.getByRole("button", { name: "Logout" }).filter({ visible: true })).toBeVisible();
   await shopper.goto("/admin-panel/all-users");
   await expect(shopper.getByRole("heading", { name: "No access" })).toBeVisible();
 
