@@ -6,10 +6,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-public interface OrderRepository extends JpaRepository<Order, Long> {
+public interface OrderRepository extends JpaRepository<Order, Long>, JpaSpecificationExecutor<Order> {
 
     /** The next order number (F5-AC12). */
     @Query(value = "SELECT NEXT VALUE FOR order_number_seq", nativeQuery = true)
@@ -28,4 +29,8 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     /** One order of one shopper, with its items (O4, O5); someone else's is empty, so a 404. */
     @EntityGraph(attributePaths = "items")
     Optional<Order> findWithItemsByIdAndUserId(long id, long userId);
+
+    /** Any order with its items (admin R2, R3). */
+    @EntityGraph(attributePaths = "items")
+    Optional<Order> findWithItemsById(long id);
 }

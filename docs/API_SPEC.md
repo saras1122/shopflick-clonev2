@@ -168,9 +168,9 @@ type ProductRequest = {
 
 | # | Method & path | Request | Success | Errors |
 |---|---|---|---|---|
-| R1 | `GET /api/admin/orders` | `status` (repeatable), `q` (order number or customer email contains), `page`, `size` (default 20) | `200` `PageResponse<AdminOrderSummaryDto>` (`OrderSummaryDto` + `customer {id, name, email}`, `city`, `pincode`) | `400` |
-| R2 | `GET /api/admin/orders/{id}` | — | `200` `AdminOrderDetailDto` (`OrderDetailDto` + `customer`, `version`) | `404` |
-| R3 | `PATCH /api/admin/orders/{id}/status` | `{status, version}` | `200` `AdminOrderDetailDto` | `400`, `404`, `409` INVALID_STATUS_TRANSITION, `409` CONCURRENT_UPDATE |
+| R1 | `GET /api/admin/orders` | `status` (repeatable), `q` (contains, case-insensitive: order number, shipping email or the account email), `page`, `size` (default 20, max 50) | `200` `PageResponse<AdminOrderSummaryDto>` (`OrderSummaryDto` + `customer {id, name, email}`, `city`, `pincode`) | `400` |
+| R2 | `GET /api/admin/orders/{id}` | — | `200` `AdminOrderDetailDto` (`OrderDetailDto` without `previewItems`/`cancellable`, + `customer`, `version`, `allowedStatuses`: the targets R3 accepts now, empty when final) | `404` |
+| R3 | `PATCH /api/admin/orders/{id}/status` | `{status, version}` | `200` `AdminOrderDetailDto` | `400`, `404`, `409` INVALID_STATUS_TRANSITION, `409` CONCURRENT_UPDATE (stale `version`). An admin cancel restores stock in the same transaction |
 
 ### 6.4 Analytics
 
@@ -183,7 +183,7 @@ type ProductRequest = {
 | N3 | `GET /api/admin/analytics/categories?range=` | `{range, slices: [{label, units}]}` |
 | N4 | `GET /api/admin/analytics/revenue?range=` | `{range, buckets: [{label, revenue}]}` (sum of order subtotals) |
 
-Errors: `400` for an unknown range.
+Errors: `400` VALIDATION_FAILED (`range`) for an unknown range. Dates are Asia/Kolkata business dates; empty buckets are `0`.
 
 ## 7. Operations
 

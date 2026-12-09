@@ -9,20 +9,22 @@ type Props = {
   onClose: () => void;
   title: string;
   side?: "left" | "right";
+  /** Tailwind width class; the default suits a menu. */
+  width?: string;
   children: ReactNode;
 };
 
 /** A modal side panel: traps focus, closes on Esc or the backdrop, and returns focus to its opener. */
-export function Drawer({ open, onClose, title, side = "left", children }: Props) {
+export function Drawer({ open, onClose, title, side = "left", width = "w-80", children }: Props) {
   if (!open) return null;
   return (
-    <DrawerPanel onClose={onClose} title={title} side={side}>
+    <DrawerPanel onClose={onClose} title={title} side={side} width={width}>
       {children}
     </DrawerPanel>
   );
 }
 
-function DrawerPanel({ onClose, title, side, children }: Omit<Props, "open">) {
+function DrawerPanel({ onClose, title, side, width, children }: Omit<Props, "open">) {
   const panel = useRef<HTMLDivElement>(null);
   useModal(panel, true, onClose);
   return (
@@ -33,7 +35,7 @@ function DrawerPanel({ onClose, title, side, children }: Omit<Props, "open">) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`absolute top-0 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto bg-white text-ink shadow-xl ${
+        className={`absolute top-0 flex h-full ${width} max-w-[85vw] flex-col overflow-y-auto bg-white text-ink shadow-xl ${
           side === "right" ? "right-0" : "left-0"
         }`}
       >
