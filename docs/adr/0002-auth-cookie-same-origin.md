@@ -1,6 +1,6 @@
 # ADR-0002: JWT in an HttpOnly cookie, same origin through a Next.js rewrite, CSRF token
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** PRD F1, Principles 2.7, 3.3, 3.8; parity P-22, P-24; v1 AUTH §4–5
 

@@ -1,6 +1,6 @@
 # ADR-0007: Client-side data fetching with TanStack Query through `/api`
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** ARCHITECTURE §4; Principles 2.7, 5.4; STACK_MIGRATION §3
 

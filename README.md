@@ -13,7 +13,7 @@ ShopFlick is a single-store web shop for consumer electronics and shoes, priced 
 
 ## Status
 
-**Phase 0 (analysis and planning) is in review.** No application code is written until the plan is approved ([issue #1](https://github.com/saras1122/shopflick-clonev2/issues/1)). Progress is tracked in [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md).
+**The plan is approved (2026-12-09); building has started with Phase 1** ([issue #2](https://github.com/saras1122/shopflick-clonev2/issues/2)). Progress is tracked in [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md).
 
 ## What it does
 

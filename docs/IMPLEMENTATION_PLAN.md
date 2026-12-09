@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Awaiting approval. No implementation code is written until this plan is approved** |
+| Status | **Approved by the owner on 2026-12-09** (open questions: defaults accepted) |
 | Scope | Rebuild ShopFlick v1 (MERN) on Java 21 / Spring Boot 4.2 / H2 / Next.js 16 / Docker with full feature parity |
 | Inputs | [PRD.md](PRD.md) · [FEATURE_PARITY_MATRIX.md](FEATURE_PARITY_MATRIX.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [API_SPEC.md](API_SPEC.md) · [DATABASE_DESIGN.md](DATABASE_DESIGN.md) · [UI_DESIGN.md](UI_DESIGN.md) · [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) |
 | Tracking | [TASK_TRACKER.md](TASK_TRACKER.md) (task status) · GitHub issues #1–#10 (one per phase) |
@@ -69,7 +69,7 @@ Phases 2 and 3 can run in parallel after Phase 1, and so can Phases 6 and 5. Est
 | T0.05 | DOC | Plan, tracker, test strategy and cases, developer guide, open questions | this file and siblings | done |
 | T0.06 | INF | GitHub repo, labels, milestones, issue/PR templates, `main` protection | `saras1122/shopflick-clonev2` | done |
 | T0.07 | INF | One issue per phase (#2–#10) with goal, acceptance criteria and plan | GitHub issues | done |
-| T0.08 | — | **Owner approves this plan and answers Q1–Q17** | Comment on #1 | **pending** |
+| T0.08 | — | **Owner approves this plan and answers Q1–Q17** | Approved 2026-12-09, defaults accepted | done |
 
 **Exit:** PR for #1 merged after approval. Open questions answered or defaults accepted.
 

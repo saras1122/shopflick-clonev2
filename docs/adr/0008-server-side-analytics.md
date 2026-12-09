@@ -1,6 +1,6 @@
 # ADR-0008: Analytics aggregated in SQL on the server
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** PRD F10; parity P-95
 

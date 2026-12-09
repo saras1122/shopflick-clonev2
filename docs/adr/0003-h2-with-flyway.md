@@ -1,6 +1,6 @@
 # ADR-0003: H2 with Flyway migrations and portable SQL
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** DATABASE_DESIGN, Principles 2.5, Q15; parity P-98
 

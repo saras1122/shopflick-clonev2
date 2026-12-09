@@ -1,6 +1,6 @@
 # ADR-0006: Checkout as one server transaction with atomic stock decrements
 
-- **Status:** Proposed (depends on Q1)
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** PRD F5; parity P-72…P-82; Principles 2.1, 2.3; ARCHITECTURE §3.3
 

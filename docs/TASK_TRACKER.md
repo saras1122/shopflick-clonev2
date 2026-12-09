@@ -10,8 +10,8 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Phase | Issue | Tasks | ✅ | 🔄/👀 | ⏳ | ⛔ | Status |
 |---|---|---|---|---|---|---|---|
-| 0. Analysis and plan | [#1](https://github.com/saras1122/shopflick-clonev2/issues/1) | 8 | 7 | 0 | 0 | 1 | 👀 PR [#11](https://github.com/saras1122/shopflick-clonev2/pull/11) awaiting approval |
-| 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 0 | 0 | 0 | 12 | ⛔ Waiting on plan approval |
+| 0. Analysis and plan | [#1](https://github.com/saras1122/shopflick-clonev2/issues/1) | 8 | 8 | 0 | 0 | 0 | ✅ PR [#11](https://github.com/saras1122/shopflick-clonev2/pull/11) |
+| 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 0 | 0 | 12 | 0 | ⏳ Next |
 | 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 0 | 0 | 0 | 10 | ⛔ Phase 1 |
 | 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 0 | 0 | 0 | 11 | ⛔ Phase 1 |
 | 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 0 | 0 | 0 | 7 | ⛔ Phases 2, 3 |
@@ -20,7 +20,7 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 0 | 0 | 0 | 6 | ⛔ Phases 5, 6 |
 | 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 0 | 0 | 0 | 5 | ⛔ Phases 2, 5 |
 | 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 7, 8 |
-| **Total** | | **85** | **7** | **0** | **0** | **78** | |
+| **Total** | | **85** | **8** | **0** | **12** | **65** | |
 
 ## 2. Tasks
 
@@ -35,24 +35,24 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | T0.05 | DOC | Plan, tracker, test strategy and cases, dev guide, open questions | ✅ | #11 | 237 test cases |
 | T0.06 | INF | GitHub repo, labels, milestone, templates, branch protection | ✅ | — | Done through the GitHub API |
 | T0.07 | INF | Phase issues #2–#10 | ✅ | — | Labelled `status:awaiting-approval` |
-| T0.08 | — | Owner approves the plan and answers Q1–Q17 | ⛔ | — | Waiting on the owner ([OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)) |
+| T0.08 | — | Owner approves the plan and answers Q1–Q17 | ✅ | — | Approved 2026-12-09; defaults accepted |
 
 ### Phase 1: Foundation (#2)
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T1.01 | BE | Spring Boot 4.2 project, profiles, `AppProperties` | ⛔ | | Plan approval |
-| T1.02 | BE | Problem-details error handling, `PageResponse` | ⛔ | | |
-| T1.03 | BE | Request id filter, logging config | ⛔ | | |
-| T1.04 | BE | Security skeleton, CSRF, headers | ⛔ | | |
-| T1.05 | BE | Actuator, springdoc (dev), `Clock` | ⛔ | | |
-| T1.06 | DB | H2 + Flyway per profile | ⛔ | | Q15 |
-| T1.07 | QA | Integration test base, ArchUnit, JaCoCo gate | ⛔ | | |
-| T1.08 | FE | Next.js 16 app, Tailwind tokens, test tooling, rewrites | ⛔ | | |
-| T1.09 | FE | `api.ts`, providers, layout shell, 404, `QueryState` | ⛔ | | |
-| T1.10 | INF | Dockerfiles, Compose, `.env.example` | ⛔ | | |
-| T1.11 | INF | CI workflow + required checks | ⛔ | | |
-| T1.12 | DOC | Verify DEVELOPER_GUIDE on a clean clone | ⛔ | | |
+| T1.01 | BE | Spring Boot 4.2 project, profiles, `AppProperties` | ⏳ | | |
+| T1.02 | BE | Problem-details error handling, `PageResponse` | ⏳ | | |
+| T1.03 | BE | Request id filter, logging config | ⏳ | | |
+| T1.04 | BE | Security skeleton, CSRF, headers | ⏳ | | |
+| T1.05 | BE | Actuator, springdoc (dev), `Clock` | ⏳ | | |
+| T1.06 | DB | H2 + Flyway per profile | ⏳ | | Q15 |
+| T1.07 | QA | Integration test base, ArchUnit, JaCoCo gate | ⏳ | | |
+| T1.08 | FE | Next.js 16 app, Tailwind tokens, test tooling, rewrites | ⏳ | | |
+| T1.09 | FE | `api.ts`, providers, layout shell, 404, `QueryState` | ⏳ | | |
+| T1.10 | INF | Dockerfiles, Compose, `.env.example` | ⏳ | | |
+| T1.11 | INF | CI workflow + required checks | ⏳ | | |
+| T1.12 | DOC | Verify DEVELOPER_GUIDE on a clean clone | ⏳ | | |
 
 ### Phase 2: Accounts and sessions (#3)
 
@@ -163,23 +163,23 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Q | Topic | Blocks | Answer |
 |---|---|---|---|
-| Q1 | Checkout all-or-nothing | T5.03 | pending (default: all-or-nothing) |
-| Q2 | Order status model, cancel | T5.01, T5.05 | pending (default: per order, forward-only, shopper cancels while Pending) |
-| Q3 | Email | T5.06, T8.02 | pending (default: logged) |
-| Q4 | Password policy | T2.02 | pending (default: 8–72) |
-| Q5 | Flat ₹100 fee and label | T5.02 | pending (default: keep, "Tax") |
-| Q6 | Image storage | T3.04, T6.02 | pending (default: local volume) |
-| Q7 | Demo seed from v1 images | T3.05 | pending (default: curated subset) |
-| Q8 | Marketing copy | T3.07, T5.07 | pending (default: v1 text) |
-| Q9 | Fonts | T3.06 | pending (default: Josefin Sans) |
-| Q10 | Star rating | T3.09 | pending (default: drop) |
-| Q11 | Delivery options text | T3.09 | pending (default: keep) |
-| Q12 | Product archive | T6.03 | pending (default: archive/unarchive) |
-| Q13 | Migrate v1 data | T9.07 | pending (default: no) |
-| Q14 | Repo visibility | — | pending (applied: public) |
-| Q15 | H2 in production | T1.06 | pending (default: yes) |
-| Q16 | Hosting | T9.05 | pending (default: Compose only) |
-| Q17 | Other v1 API consumers | T1.01 | pending (default: none) |
+| Q1 | Checkout all-or-nothing | T5.03 | default accepted: all-or-nothing |
+| Q2 | Order status model, cancel | T5.01, T5.05 | default accepted: per order, forward-only, shopper cancels while Pending |
+| Q3 | Email | T5.06, T8.02 | default accepted: logged |
+| Q4 | Password policy | T2.02 | default accepted: 8–72 |
+| Q5 | Flat ₹100 fee and label | T5.02 | default accepted: keep, "Tax" |
+| Q6 | Image storage | T3.04, T6.02 | default accepted: local volume |
+| Q7 | Demo seed from v1 images | T3.05 | default accepted: curated subset |
+| Q8 | Marketing copy | T3.07, T5.07 | default accepted: v1 text |
+| Q9 | Fonts | T3.06 | default accepted: Josefin Sans |
+| Q10 | Star rating | T3.09 | default accepted: drop |
+| Q11 | Delivery options text | T3.09 | default accepted: keep |
+| Q12 | Product archive | T6.03 | default accepted: archive/unarchive |
+| Q13 | Migrate v1 data | T9.07 | default accepted: no |
+| Q14 | Repo visibility | — | default accepted: public |
+| Q15 | H2 in production | T1.06 | default accepted: yes |
+| Q16 | Hosting | T9.05 | default accepted: Compose only |
+| Q17 | Other v1 API consumers | T1.01 | default accepted: none |
 
 ## 4. Parity coverage
 
@@ -203,3 +203,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 | Date | Change |
 |---|---|
 | 2026-12-09 | Tracker created with Phase 0. Phases 1–9 blocked on plan approval |
+| 2026-12-09 | Plan approved, open-question defaults accepted; Phase 1 unblocked |

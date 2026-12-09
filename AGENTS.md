@@ -2,7 +2,7 @@
 
 The rulebook for AI coding agents (Claude Code, Codex, Cursor, Copilot and others) working in this repository. People follow it too. `CLAUDE.md` imports this file, so there is only one set of rules.
 
-> **Current state:** planning. The implementation plan is awaiting approval. **Do not write application code** until issue #1 is closed with the plan approved and the phase issue you are working on has lost its `status:awaiting-approval` label.
+> **Current state:** the plan was approved on 2026-12-09. Build phase by phase. Work on a phase issue only after it has lost its `status:awaiting-approval` label.
 
 ## Read before changing anything
 

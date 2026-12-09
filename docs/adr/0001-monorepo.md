@@ -1,6 +1,6 @@
 # ADR-0001: One repository for backend, frontend and docs
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** ARCHITECTURE §2, SOFTWARE_FACTORY
 

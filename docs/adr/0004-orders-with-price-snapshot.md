@@ -1,6 +1,6 @@
 # ADR-0004: Order header + items with price snapshots; status per order
 
-- **Status:** Proposed (depends on Q2)
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** PRD F5, F6, F9, F10; parity P-80, P-84, P-85, P-94; Principles 2.4
 

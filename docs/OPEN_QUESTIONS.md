@@ -2,29 +2,29 @@
 
 The source code could not settle these questions, or they change how v2 behaves compared with v1. Each one has a **default**: the plan and the docs assume it until you answer. Each says which phase it **blocks**, meaning the latest point an answer is needed before building that part.
 
-How to answer: comment on issue #1 (or on the phase issue it blocks) with, for example, "Q1: default" or "Q5: label it 'Handling fee'". The answer is then recorded in the **Decision** column, and any ADR or PRD text is updated in the same PR.
+**All 17 defaults were accepted by the owner on 2026-12-09 when approving the plan.** To change one later, comment on issue #1 (or on the phase issue it blocks) with, for example, "Q1: default" or "Q5: label it 'Handling fee'". The answer is then recorded in the **Decision** column, and any ADR or PRD text is updated in the same PR.
 
 ## Summary
 
 | # | Question | Default | Blocks | Decision |
 |---|---|---|---|---|
-| Q1 | Checkout: all-or-nothing, or order what is in stock (v1)? | All-or-nothing | Phase 5 | _pending_ |
-| Q2 | Order status per order or per line? Which transitions? Can shoppers cancel? | Per order; forward-only; shopper cancels while Pending | Phase 5 | _pending_ |
-| Q3 | Real email, or logged "email"? | Logged (`LoggingMailGateway`) | Phase 5, 8 | _pending_ |
-| Q4 | Password policy | 8–72 characters, no other rules | Phase 2 | _pending_ |
-| Q5 | The flat ₹100 "Tax": keep, and what label? | Keep ₹100, label "Tax", configurable | Phase 5 | _pending_ |
-| Q6 | Product images: local storage or Cloudinary? | Local storage on a Docker volume | Phase 6 | _pending_ |
-| Q7 | Seed a demo catalogue from v1's bundled product images? | Yes, a curated subset, `dev` only | Phase 3 | _pending_ |
-| Q8 | Marketing copy: promo blocks ("DINOS"), lorem-ipsum testimonials, fake contact address | Keep v1 copy as-is | Phase 3, 5 | _pending_ |
-| Q9 | Brand font "Hansen" (never loaded in v1) | Josefin Sans for everything | Phase 3 | _pending_ |
-| Q10 | Static 4.5-star rating | Drop | Phase 3 | _pending_ |
-| Q11 | "Free delivery / 15 days return" text on product page | Keep as static text | Phase 3 | _pending_ |
-| Q12 | Product delete (not in v1) | Archive/unarchive, no hard delete | Phase 6 | _pending_ |
-| Q13 | Migrate v1 production data from MongoDB? | No (fresh start) | Phase 9 | _pending_ |
-| Q14 | GitHub repository visibility | Public (same as `ShopFlick` and `shopflick-v2`) | — (already applied) | _pending_ |
-| Q15 | H2 for production use? | Yes for this project (single instance). SQL kept portable for PostgreSQL | Phase 1 | _pending_ |
-| Q16 | Where does v2 run? | Docker Compose on one host. No cloud deployment in scope | Phase 9 | _pending_ |
-| Q17 | Does anything other than the v1 frontend call the v1 API? | No. v2 does not keep v1 endpoint paths | Phase 1 | _pending_ |
+| Q1 | Checkout: all-or-nothing, or order what is in stock (v1)? | All-or-nothing | Phase 5 | Default accepted (2026-12-09) |
+| Q2 | Order status per order or per line? Which transitions? Can shoppers cancel? | Per order; forward-only; shopper cancels while Pending | Phase 5 | Default accepted (2026-12-09) |
+| Q3 | Real email, or logged "email"? | Logged (`LoggingMailGateway`) | Phase 5, 8 | Default accepted (2026-12-09) |
+| Q4 | Password policy | 8–72 characters, no other rules | Phase 2 | Default accepted (2026-12-09) |
+| Q5 | The flat ₹100 "Tax": keep, and what label? | Keep ₹100, label "Tax", configurable | Phase 5 | Default accepted (2026-12-09) |
+| Q6 | Product images: local storage or Cloudinary? | Local storage on a Docker volume | Phase 6 | Default accepted (2026-12-09) |
+| Q7 | Seed a demo catalogue from v1's bundled product images? | Yes, a curated subset, `dev` only | Phase 3 | Default accepted (2026-12-09) |
+| Q8 | Marketing copy: promo blocks ("DINOS"), lorem-ipsum testimonials, fake contact address | Keep v1 copy as-is | Phase 3, 5 | Default accepted (2026-12-09) |
+| Q9 | Brand font "Hansen" (never loaded in v1) | Josefin Sans for everything | Phase 3 | Default accepted (2026-12-09) |
+| Q10 | Static 4.5-star rating | Drop | Phase 3 | Default accepted (2026-12-09) |
+| Q11 | "Free delivery / 15 days return" text on product page | Keep as static text | Phase 3 | Default accepted (2026-12-09) |
+| Q12 | Product delete (not in v1) | Archive/unarchive, no hard delete | Phase 6 | Default accepted (2026-12-09) |
+| Q13 | Migrate v1 production data from MongoDB? | No (fresh start) | Phase 9 | Default accepted (2026-12-09) |
+| Q14 | GitHub repository visibility | Public (same as `ShopFlick` and `shopflick-v2`) | — (already applied) | Default accepted (2026-12-09) |
+| Q15 | H2 for production use? | Yes for this project (single instance). SQL kept portable for PostgreSQL | Phase 1 | Default accepted (2026-12-09) |
+| Q16 | Where does v2 run? | Docker Compose on one host. No cloud deployment in scope | Phase 9 | Default accepted (2026-12-09) |
+| Q17 | Does anything other than the v1 frontend call the v1 API? | No. v2 does not keep v1 endpoint paths | Phase 1 | Default accepted (2026-12-09) |
 
 ---
 

@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | **Draft, awaiting approval** |
+| Status | **Approved 2026-12-09** |
 | Owner | Repository owner |
 | Replaces | ShopFlick v1 (MERN), documented in [existing-system/](existing-system/) |
 | Target stack | Java 21 · Spring Boot 4.2 · H2 + Flyway · Next.js 16 (React 19, TypeScript) · Docker |

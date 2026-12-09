@@ -1,6 +1,6 @@
 # ADR-0005: Images uploaded to the backend and stored on a volume, replacing Cloudinary
 
-- **Status:** Proposed (depends on Q6)
+- **Status:** Accepted (2026-12-09)
 - **Date:** 2026-12-09
 - **Related:** PRD F8-AC4…7; parity P-91; Principles 3.10
 
