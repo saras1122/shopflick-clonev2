@@ -18,7 +18,11 @@ class RequestIdIntegrationTest extends IntegrationTest {
         assertThat(mvc.get().uri("/api/auth/csrf").header(RequestIdFilter.HEADER, "abc-123"))
                 .hasStatus(204)
                 .hasHeader(RequestIdFilter.HEADER, "abc-123");
-        assertThat(output).contains("[abc-123]").contains("GET /api/auth/csrf 204");
+        // The request's own log line carries the id. Plain ("[abc-123]") or JSON ("requestId":"abc-123") depending
+        // on which profile configured logging first in this JVM, so the check does not depend on the format.
+        assertThat(output.getAll().lines().filter(line -> line.contains("GET /api/auth/csrf 204")))
+                .isNotEmpty()
+                .allMatch(line -> line.contains("[abc-123]") || line.contains("\"requestId\":\"abc-123\""));
     }
 
     @Test
