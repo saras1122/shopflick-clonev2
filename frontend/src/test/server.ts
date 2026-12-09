@@ -7,6 +7,8 @@ export const handlers = [
     document.cookie = "XSRF-TOKEN=fresh-token; path=/";
     return new HttpResponse(null, { status: 204 });
   }),
+  // Signed out unless a test says otherwise.
+  http.get("*/api/auth/me", () => HttpResponse.json({ code: "UNAUTHENTICATED" }, { status: 401 })),
 ];
 
 export const server = setupServer(...handlers);
