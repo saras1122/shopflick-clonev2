@@ -152,54 +152,54 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-ORD-U-01 | U | `PricingPolicy`: subtotal = Σ unit × qty, scale 2, HALF_UP | F5-AC1 | |
-| TC-ORD-U-02 | U | Fee from config (100; 0 allowed) and its label | F5-AC1 | |
-| TC-ORD-U-03 | U | Total = subtotal + fee | F5-AC1 | |
-| TC-ORD-U-04 | U | Large prices × quantities do not overflow | F5-AC12 | |
-| TC-ORD-U-05 | U | Money comparisons use `compareTo` (`1299` equals `1299.00`) | F5-AC12 | |
-| TC-ORD-U-06 | U | `DeliveryEstimator`: `2026-12-09T18:29Z` (23:59 IST) + 5 → `2026-12-14`; `18:31Z` (00:01 IST) → `2026-12-15` | F5-AC2 | |
-| TC-ORD-U-07 | U | `OrderNumberGenerator`: `SF-2026-000001`; year from the IST date | F5-AC12 | |
-| TC-ORD-U-08 | U | `OrderStatusPolicy` (shopper): only PENDING → CANCELLED | F6-AC6 | |
-| TC-ORD-U-09 | U | `OrderStatusPolicy` (admin): forward moves including skips allowed; backward moves rejected | F9-AC5 | |
-| TC-ORD-U-10 | U | All 25 status pairs × 2 actors as a table; DELIVERED and CANCELLED are final | F9-AC5 | |
-| TC-ORD-U-11 | U | `placeOrder` with mocks: the shortage list includes **every** short line, not just the first | F5-AC5 | |
-| TC-ORD-U-12 | U | `OrderConfirmationListener` calls `MailGateway` with the order number and total | F5-AC13 | |
+| TC-ORD-U-01 | U | `PricingPolicy`: subtotal = Σ unit × qty, scale 2, HALF_UP | F5-AC1 || `OrderRulesTest.subtotalIsTheSumOfLineTotalsAtScaleTwo` |
+| TC-ORD-U-02 | U | Fee from config (100; 0 allowed) and its label | F5-AC1 || `OrderRulesTest.feeComesFromConfigurationAndMayBeZero` |
+| TC-ORD-U-03 | U | Total = subtotal + fee | F5-AC1 || `OrderRulesTest.feeComesFromConfigurationAndMayBeZero` |
+| TC-ORD-U-04 | U | Large prices × quantities do not overflow | F5-AC12 || `OrderRulesTest.largeAmountsDoNotOverflow` |
+| TC-ORD-U-05 | U | Money comparisons use `compareTo` (`1299` equals `1299.00`) | F5-AC12 || `OrderRulesTest.moneyIsComparedByValue` |
+| TC-ORD-U-06 | U | `DeliveryEstimator`: `2026-12-09T18:29Z` (23:59 IST) + 5 → `2026-12-14`; `18:31Z` (00:01 IST) → `2026-12-15` | F5-AC2 || `OrderRulesTest.deliveryDateUsesTheIndianDate` |
+| TC-ORD-U-07 | U | `OrderNumberGenerator`: `SF-2026-000001`; year from the IST date | F5-AC12 || `OrderRulesTest.orderNumbersCarryTheIndianYearAndSixDigits` |
+| TC-ORD-U-08 | U | `OrderStatusPolicy` (shopper): only PENDING → CANCELLED | F6-AC6 || `OrderRulesTest.shoppersCanOnlyCancelPendingOrders` |
+| TC-ORD-U-09 | U | `OrderStatusPolicy` (admin): forward moves including skips allowed; backward moves rejected | F9-AC5 || `OrderRulesTest.adminsMoveForwardWithSkipsAndCancelUntilShipped` |
+| TC-ORD-U-10 | U | All 25 status pairs × 2 actors as a table; DELIVERED and CANCELLED are final | F9-AC5 || `OrderRulesTest.adminsMoveForward…`, `finalStatesAndTheSystemActorAllowNothing` |
+| TC-ORD-U-11 | U | `placeOrder` with mocks: the shortage list includes **every** short line, not just the first | F5-AC5 || `OrderRulesTest.theShortageListNamesEveryShortLine` |
+| TC-ORD-U-12 | U | `OrderConfirmationListener` calls `MailGateway` with the order number and total | F5-AC13 || `OrderRulesTest.theConfirmationCarriesTheNumberAndTotal` |
 
 ### 6.2 Integration, concurrency, component, E2E
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-ORD-01 | I ⟲ | Preview: items, itemCount, subtotal, fee 100 labelled "Tax", total, `estimatedDelivery` (not a fixed date), store contact | F5-AC1…3 | |
-| TC-ORD-02 | I | Place order → 201 + `Location`; status PENDING; number format; item snapshots | F5-AC9, F5-AC10, F5-AC12 | |
-| TC-ORD-03 | I | Shipping table: mobile with 9 digits or letters, pincode `012345` or 5 digits, bad email, blank fields, 501-char address → 400 per field | F5-AC4 | |
-| TC-ORD-04 | I ⟲ | Pincode `110001` and mobile `0987654321` are stored as exact strings (v1 stored numbers) | F5-AC4 | |
-| TC-ORD-05 | I ⟲ | **Only the buyer's cart is emptied**: user B's cart is intact (v1 deleted every cart) | F5-AC6 | |
-| TC-ORD-06 | I | Stock is decremented by each line's quantity | F5-AC7 | |
-| TC-ORD-07 | I ⟲ | Stock 1, quantity 1 → stock 0 (v1 never reached 0) | F5-AC7 | |
-| TC-ORD-08 | I ⟲ | Any short line → 409 `INSUFFICIENT_STOCK` with `lines`; no stock changed, no order created, cart intact (v1 ordered partially) | F5-AC5 | |
-| TC-ORD-09 | I ⟲ | Empty cart → 409 `CART_EMPTY` (v1 reported success) | F5-AC11 | |
-| TC-ORD-10 | I | A line with an archived product → 409 `PRODUCT_UNAVAILABLE` | F5-AC15 | |
-| TC-ORD-11 | I ⟲ | `userId`, prices and `status` in the body are ignored: the order belongs to the session user, with server prices | F5-AC8 | |
-| TC-ORD-12 | I | O1–O5 as a guest → 401 | F5-AC16 | |
-| TC-ORD-13 | K | Two simultaneous checkouts by one user → 1 order; the other gets 409 `CART_EMPTY`; stock decremented once | F5-AC14 | |
-| TC-ORD-14 | K ⟲ | Two users race for the last unit → one 201, one 409; stock is 0, never negative | F5-AC7 | |
-| TC-ORD-15 | K | Overlapping carts (A: p1, p2; B: p2, p1) checked out in parallel, 20 rounds → no deadlock or timeout | F5-AC7 | |
-| TC-ORD-16 | I | Failure injected after the decrement → rollback, stock unchanged, no order | F5-AC7 | |
-| TC-ORD-17 | I | Mail is not sent for a rolled-back order, and sent exactly once after a commit | F5-AC13 | |
-| TC-ORD-18 | I | `GET /api/orders?tab=open|delivered|cancelled` filters correctly; newest first; size 10 | F6-AC1, F6-AC2, F6-AC8 | |
-| TC-ORD-19 | I | `GET /api/orders/{id}`: own → detail with history; someone else's → 404 | F6-AC7 | |
-| TC-ORD-20 | I ⟲ | Changing a product's price after ordering does not change the order's amounts | F6-AC5 | |
-| TC-ORD-21 | I | Cancel PENDING → 200 CANCELLED; stock restored; history row with actor SHOPPER | F6-AC6 | |
-| TC-ORD-22 | I | Cancel SHIPPED, DELIVERED or CANCELLED → 409 `ORDER_NOT_CANCELLABLE` | F6-AC6 | |
-| TC-ORD-23 | I | Cancel someone else's order → 404 | F6-AC6 | |
-| TC-ORD-24 | C ⟲ | `ShippingForm`: client validation mirrors the server; server field errors mapped; submit disabled while pending; button reads **Place order** | F5-AC4 | |
-| TC-ORD-25 | C | `CheckoutSummary` shows the preview amounts, fee label and formatted "Delivered by" date | F5-AC1, F5-AC2 | |
-| TC-ORD-26 | C | A 409 shortage shows an alert listing the lines, with a "Review cart" link | F5-AC5 | |
-| TC-ORD-27 | C ⟲ | `OrderCard`: first 2 items, "+N more", totals, real order number (not "841"), progress for open orders, Cancelled badge | F6-AC3, F6-AC4 | |
-| TC-ORD-28 | C | Order detail: timeline; Cancel shown only when cancellable; confirm dialog; `?placed=1` banner | F5-AC10, F6-AC6, F6-AC7 | |
-| TC-ORD-29 | C | History: `/history` redirects to `/history/shipped`; tab links; Load more | F6-AC1, F6-AC2, F6-AC8 | |
-| TC-ORD-30 | E | Add 2 items → `/booking` → invalid pincode error → fix → Place order → confirmation with number → product page shows the lower stock → badge empty → On Shipping lists the order → cancel → Cancelled tab → stock restored | F5-AC1…14, F6-AC1…7 | |
-| TC-ORD-31 | E | Guest opens `/booking` → `/login?next=/booking` → after sign-in, back on `/booking` | F5-AC16 | |
+| TC-ORD-01 | I ⟲ | Preview: items, itemCount, subtotal, fee 100 labelled "Tax", total, `estimatedDelivery` (not a fixed date), store contact | F5-AC1…3 || `OrderIntegrationTest.previewPricesTheCartOnTheServer` |
+| TC-ORD-02 | I | Place order → 201 + `Location`; status PENDING; number format; item snapshots | F5-AC9, F5-AC10, F5-AC12 || `OrderIntegrationTest.placingAnOrderSnapshotsItAndStartsPending` |
+| TC-ORD-03 | I | Shipping table: mobile with 9 digits or letters, pincode `012345` or 5 digits, bad email, blank fields, 501-char address → 400 per field | F5-AC4 || `OrderIntegrationTest.badShippingFieldsAreNamed`, `anOverlongAddressAndAMissingShippingAreRefused` |
+| TC-ORD-04 | I ⟲ | Pincode `110001` and mobile `0987654321` are stored as exact strings (v1 stored numbers) | F5-AC4 || `OrderIntegrationTest.mobileAndPincodeAreStoredAsExactStrings` |
+| TC-ORD-05 | I ⟲ | **Only the buyer's cart is emptied**: user B's cart is intact (v1 deleted every cart) | F5-AC6 || `OrderIntegrationTest.onlyTheBuyersCartIsEmptied` |
+| TC-ORD-06 | I | Stock is decremented by each line's quantity | F5-AC7 || `OrderIntegrationTest.placingAnOrderSnapshotsItAndStartsPending` |
+| TC-ORD-07 | I ⟲ | Stock 1, quantity 1 → stock 0 (v1 never reached 0) | F5-AC7 || `OrderIntegrationTest.theLastUnitCanBeBought` |
+| TC-ORD-08 | I ⟲ | Any short line → 409 `INSUFFICIENT_STOCK` with `lines`; no stock changed, no order created, cart intact (v1 ordered partially) | F5-AC5 || `OrderIntegrationTest.anyShortLineRefusesTheWholeOrder` |
+| TC-ORD-09 | I ⟲ | Empty cart → 409 `CART_EMPTY` (v1 reported success) | F5-AC11 || `OrderIntegrationTest.anEmptyCartIsAConflict` |
+| TC-ORD-10 | I | A line with an archived product → 409 `PRODUCT_UNAVAILABLE` | F5-AC15 || `OrderIntegrationTest.anArchivedProductBlocksCheckout` |
+| TC-ORD-11 | I ⟲ | `userId`, prices and `status` in the body are ignored: the order belongs to the session user, with server prices | F5-AC8 || `OrderIntegrationTest.theBodyCannotChooseTheUserPricesOrStatus` |
+| TC-ORD-12 | I | O1–O5 as a guest → 401 | F5-AC16 || `OrderIntegrationTest.guestsAreUnauthenticatedEverywhere` |
+| TC-ORD-13 | K | Two simultaneous checkouts by one user → 1 order; the other gets 409 `CART_EMPTY`; stock decremented once | F5-AC14 || `OrderConcurrencyTest.oneShopperCheckingOutTwiceGetsOneOrder` |
+| TC-ORD-14 | K ⟲ | Two users race for the last unit → one 201, one 409; stock is 0, never negative | F5-AC7 || `OrderConcurrencyTest.twoShoppersRacingForTheLastUnit` |
+| TC-ORD-15 | K | Overlapping carts (A: p1, p2; B: p2, p1) checked out in parallel, 20 rounds → no deadlock or timeout | F5-AC7 || `OrderConcurrencyTest.overlappingCartsNeverDeadlock` |
+| TC-ORD-16 | I | Failure injected after the decrement → rollback, stock unchanged, no order | F5-AC7 || `OrderRollbackIntegrationTest.aFailureAfterTakingStockRollsEverythingBack` |
+| TC-ORD-17 | I | Mail is not sent for a rolled-back order, and sent exactly once after a commit | F5-AC13 || `OrderRollbackIntegrationTest` (both tests) |
+| TC-ORD-18 | I | `GET /api/orders?tab=open|delivered|cancelled` filters correctly; newest first; size 10 | F6-AC1, F6-AC2, F6-AC8 || `OrderIntegrationTest.tabsFilterAndListNewestFirstTenAtATime`, `listParametersAreValidated`, `ordersPreviewTheirFirstTwoItems` |
+| TC-ORD-19 | I | `GET /api/orders/{id}`: own → detail with history; someone else's → 404 | F6-AC7 || `OrderIntegrationTest.ownOrdersHaveDetailsOthersAreNotFound` |
+| TC-ORD-20 | I ⟲ | Changing a product's price after ordering does not change the order's amounts | F6-AC5 || `OrderIntegrationTest.laterPriceChangesDoNotTouchPlacedOrders` |
+| TC-ORD-21 | I | Cancel PENDING → 200 CANCELLED; stock restored; history row with actor SHOPPER | F6-AC6 || `OrderIntegrationTest.cancellingAPendingOrderRestoresStock` |
+| TC-ORD-22 | I | Cancel SHIPPED, DELIVERED or CANCELLED → 409 `ORDER_NOT_CANCELLABLE` | F6-AC6 || `OrderIntegrationTest.onlyPendingOrdersCanBeCancelled` |
+| TC-ORD-23 | I | Cancel someone else's order → 404 | F6-AC6 || `OrderIntegrationTest.someoneElsesOrderCannotBeCancelled` |
+| TC-ORD-24 | C ⟲ | `ShippingForm`: client validation mirrors the server; server field errors mapped; submit disabled while pending; button reads **Place order** | F5-AC4 || `Checkout.test.tsx` (shipping form) |
+| TC-ORD-25 | C | `CheckoutSummary` shows the preview amounts, fee label and formatted "Delivered by" date | F5-AC1, F5-AC2 || `Checkout.test.tsx` (checkout summary) |
+| TC-ORD-26 | C | A 409 shortage shows an alert listing the lines, with a "Review cart" link | F5-AC5 || `Checkout.test.tsx` (stock problems) |
+| TC-ORD-27 | C ⟲ | `OrderCard`: first 2 items, "+N more", totals, real order number (not "841"), progress for open orders, Cancelled badge | F6-AC3, F6-AC4 || `Orders.test.tsx` (OrderCard) |
+| TC-ORD-28 | C | Order detail: timeline; Cancel shown only when cancellable; confirm dialog; `?placed=1` banner | F5-AC10, F6-AC6, F6-AC7 || `Orders.test.tsx` (order detail) |
+| TC-ORD-29 | C | History: `/history` redirects to `/history/shipped`; tab links; Load more | F6-AC1, F6-AC2, F6-AC8 || `Orders.test.tsx` (order history) |
+| TC-ORD-30 | E | Add 2 items → `/booking` → invalid pincode error → fix → Place order → confirmation with number → product page shows the lower stock → badge empty → On Shipping lists the order → cancel → Cancelled tab → stock restored | F5-AC1…14, F6-AC1…7 || `e2e/orders.spec.ts` |
+| TC-ORD-31 | E | Guest opens `/booking` → `/login?next=/booking` → after sign-in, back on `/booking` | F5-AC16 || `e2e/orders.spec.ts` |
 
 ## 7. Administration (Phases 6–7)
 

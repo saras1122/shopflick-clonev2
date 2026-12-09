@@ -122,7 +122,7 @@ Data migration is optional (Q13, F12). The importer would group `books` rows int
 
 | v1 | v2 |
 |---|---|
-| `MONGODB_URI` | `SHOPFLICK_DB_URL` (default `jdbc:h2:file:./data/shopflick` in dev, `jdbc:h2:file:/data/db/shopflick` in Docker), `SHOPFLICK_DB_USER`, `SHOPFLICK_DB_PASSWORD` |
+| `MONGODB_URI` | `SHOPFLICK_DB_URL` (default `jdbc:h2:file:./data/shopflick;LOCK_TIMEOUT=10000` in dev, `jdbc:h2:file:/data/db/shopflick;LOCK_TIMEOUT=10000` in Docker), `SHOPFLICK_DB_USER`, `SHOPFLICK_DB_PASSWORD` |
 | `TOKEN_SECRET_KEY` | `SHOPFLICK_JWT_SECRET` (≥ 32 bytes, required outside `dev`/`test`) |
 | `FRONTEND_URL` (CORS) | Not needed (same origin). `SHOPFLICK_APP_BASE_URL` builds the links in emails |
 | `PORT` | `SERVER_PORT` (default 8080) |

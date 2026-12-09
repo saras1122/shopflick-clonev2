@@ -46,3 +46,60 @@ export type CartDto = {
   totalQuantity: number;
   subtotal: number;
 };
+
+export type OrderStatus = "PENDING" | "SHIPPED" | "IN_TRANSIT" | "DELIVERED" | "CANCELLED";
+
+/** The history tabs (O3): `open` is On Shipping. */
+export type OrderTab = "open" | "delivered" | "cancelled";
+
+export type ShippingDto = { fullName: string; email: string; mobile: string; address: string; pincode: string; city: string };
+
+export type OrderItemDto = {
+  productId: number;
+  name: string;
+  category: string;
+  imageUrl: string | null;
+  unitPrice: number;
+  quantity: number;
+  lineTotal: number;
+};
+
+export type OrderSummaryDto = {
+  id: number;
+  number: string;
+  status: OrderStatus;
+  createdAt: string;
+  itemCount: number;
+  total: number;
+  previewItems: OrderItemDto[];
+};
+
+export type StatusChangeDto = { from: OrderStatus | null; to: OrderStatus; at: string; by: "SHOPPER" | "ADMIN" | "SYSTEM" };
+
+export type OrderDetailDto = OrderSummaryDto & {
+  items: OrderItemDto[];
+  shipping: ShippingDto;
+  subtotal: number;
+  fee: number;
+  feeLabel: string;
+  estimatedDelivery: string;
+  history: StatusChangeDto[];
+  cancellable: boolean;
+};
+
+export type StoreContactDto = { address: string[]; email: string; phones: string[] };
+
+/** O1 (F5-AC1…3). */
+export type CheckoutPreviewDto = {
+  items: CartLineDto[];
+  itemCount: number;
+  subtotal: number;
+  fee: number;
+  feeLabel: string;
+  total: number;
+  estimatedDelivery: string;
+  storeContact: StoreContactDto;
+};
+
+/** One entry of an INSUFFICIENT_STOCK problem's `lines` (F5-AC5). */
+export type ShortageLine = { productId: number; name: string; requested: number; available: number };

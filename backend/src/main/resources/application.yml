@@ -12,7 +12,7 @@ spring:
     virtual:
       enabled: true
   datasource:
-    url: ${SHOPFLICK_DB_URL:jdbc:h2:file:./data/shopflick}
+    url: ${SHOPFLICK_DB_URL:jdbc:h2:file:./data/shopflick;LOCK_TIMEOUT=10000}
     username: ${SHOPFLICK_DB_USER:sa}
     password: ${SHOPFLICK_DB_PASSWORD:}
   jpa:
@@ -73,3 +73,7 @@ shopflick:
     dir: ${SHOPFLICK_IMAGE_DIR:./data/images}
   seed:
     demo: ${SHOPFLICK_SEED_DEMO:false}
+  order:
+    flat-fee: ${SHOPFLICK_ORDER_FLAT_FEE:100}
+    fee-label: ${SHOPFLICK_ORDER_FEE_LABEL:Tax}
+    delivery-days: ${SHOPFLICK_ORDER_DELIVERY_DAYS:5}

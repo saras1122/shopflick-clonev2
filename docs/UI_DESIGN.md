@@ -133,4 +133,4 @@ Screenshots at **360 px** and **1280 px** go in the PR. Check that there is no h
 
 ## 8. Content
 
-Static marketing copy (promo blocks, testimonials, store contact, delivery options) lives in `frontend/src/content/marketing.ts`. Q8 and Q11 decide the final text. The default is v1's text verbatim.
+Static marketing copy (promo blocks, testimonials, delivery options) lives in `frontend/src/content/marketing.ts`. The store contact on `/booking` comes from configuration (`shopflick.order.store-contact`) through `GET /api/checkout/preview` (F5-AC3); its defaults are v1's address, email and phones, without v1's lorem-ipsum paragraph. Q8 and Q11 decide the final text. The default is v1's text verbatim.

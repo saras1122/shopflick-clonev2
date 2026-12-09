@@ -3,6 +3,7 @@ package com.shopflick.cart;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -18,4 +19,9 @@ public interface CartItemRepository extends JpaRepository<CartItem, Long> {
     Optional<CartItem> findByIdAndUserId(Long id, Long userId);
 
     boolean existsByUserIdAndProductId(Long userId, Long productId);
+
+    /** Empties one shopper's cart after checkout; other carts are untouched (F5-AC6). */
+    @Modifying(flushAutomatically = true)
+    @Query("DELETE FROM CartItem ci WHERE ci.userId = :userId")
+    int deleteByUser(@Param("userId") Long userId);
 }

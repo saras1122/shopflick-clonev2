@@ -9,7 +9,7 @@ services:
       SPRING_PROFILES_ACTIVE: prod
       SHOPFLICK_JWT_SECRET: ${SHOPFLICK_JWT_SECRET:?Set SHOPFLICK_JWT_SECRET in .env (see .env.example)}
       SHOPFLICK_COOKIE_SECURE: ${SHOPFLICK_COOKIE_SECURE:-false}
-      SHOPFLICK_DB_URL: jdbc:h2:file:/data/db/shopflick
+      SHOPFLICK_DB_URL: jdbc:h2:file:/data/db/shopflick;LOCK_TIMEOUT=10000
       SHOPFLICK_DB_USER: ${SHOPFLICK_DB_USER:-sa}
       SHOPFLICK_DB_PASSWORD: ${SHOPFLICK_DB_PASSWORD:-}
       SHOPFLICK_IMAGE_DIR: /data/images

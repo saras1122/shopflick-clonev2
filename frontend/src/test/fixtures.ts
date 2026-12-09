@@ -1,4 +1,4 @@
-import type { CartDto, CartLineDto, CategoryDto, PageResponse, ProductDetailDto, ProductSummaryDto } from "@/lib/types";
+import type { CartDto, CartLineDto, CategoryDto, CheckoutPreviewDto, OrderDetailDto, OrderItemDto, OrderSummaryDto, PageResponse, ProductDetailDto, ProductSummaryDto } from "@/lib/types";
 
 let nextId = 1;
 
@@ -82,3 +82,51 @@ export function cart(items: CartLineDto[] = []): CartDto {
 }
 
 export const shopper = { id: 1, name: "Asha", email: "asha@example.com", role: "GENERAL", createdAt: "2026-12-09T10:00:00Z" };
+
+export function orderItem(overrides: Partial<OrderItemDto> = {}): OrderItemDto {
+  return { productId: 7, name: "boAt Airdopes 141", category: "airpodes", imageUrl: null, unitPrice: 1299, quantity: 1, lineTotal: 1299, ...overrides };
+}
+
+export function orderSummary(overrides: Partial<OrderSummaryDto> = {}): OrderSummaryDto {
+  return {
+    id: 5,
+    number: "SF-2026-000005",
+    status: "PENDING",
+    createdAt: "2026-12-09T10:15:00Z",
+    itemCount: 1,
+    total: 1399,
+    previewItems: [orderItem()],
+    ...overrides,
+  };
+}
+
+export function orderDetail(overrides: Partial<OrderDetailDto> = {}): OrderDetailDto {
+  const items = overrides.items ?? [orderItem()];
+  return {
+    ...orderSummary(),
+    items,
+    previewItems: items.slice(0, 2),
+    shipping: { fullName: "Asha Rao", email: "asha@example.com", mobile: "0987654321", address: "12 MG Road", pincode: "110001", city: "Delhi" },
+    subtotal: 1299,
+    fee: 100,
+    feeLabel: "Tax",
+    estimatedDelivery: "2026-12-14",
+    history: [{ from: null, to: "PENDING", at: "2026-12-09T10:15:00Z", by: "SHOPPER" }],
+    cancellable: true,
+    ...overrides,
+  };
+}
+
+export function checkoutPreview(overrides: Partial<CheckoutPreviewDto> = {}): CheckoutPreviewDto {
+  return {
+    items: [cartLine({ quantity: 2, lineTotal: 2598 })],
+    itemCount: 2,
+    subtotal: 2598,
+    fee: 100,
+    feeLabel: "Tax",
+    total: 2698,
+    estimatedDelivery: "2026-12-14",
+    storeContact: { address: ["795 Fake Ave, Door 6", "Wonderland, CA 94107, USA"], email: "info@yourdomain.com", phones: ["+440 875369208"] },
+    ...overrides,
+  };
+}

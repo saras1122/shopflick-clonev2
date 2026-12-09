@@ -8,6 +8,7 @@ import com.shopflick.media.ImageService;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Predicate;
 import java.nio.ByteBuffer;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -103,6 +104,29 @@ public class CatalogService {
             result.put(p.getId(), toSummary(p, thumbnails.get(p.getId())));
         }
         return result;
+    }
+
+    /** Each product's first image id, for order snapshots (F5-AC12). */
+    public Map<Long, UUID> firstImageIds(Collection<Product> list) {
+        return thumbnails(list);
+    }
+
+    /** For checkout: takes the whole quantity or nothing (F5-AC7). Joins the caller's transaction. */
+    @Transactional
+    public boolean takeStock(long productId, int quantity, Instant now) {
+        return products.takeStock(productId, quantity, now) == 1;
+    }
+
+    /** For cancellation: puts the quantity back (F6-AC6). Joins the caller's transaction. */
+    @Transactional
+    public void returnStock(long productId, int quantity, Instant now) {
+        products.returnStock(productId, quantity, now);
+    }
+
+    /** The stock as committed now, for "only N available" messages. */
+    @Transactional(readOnly = true)
+    public int currentStock(long productId) {
+        return products.currentStock(productId);
     }
 
     private List<Long> categoryIds(List<String> slugs) {

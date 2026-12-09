@@ -1,5 +1,6 @@
 package com.shopflick.catalog;
 
+import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -35,4 +37,25 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
               FROM Product p JOIN p.imageIds i
              WHERE INDEX(i) = 0 AND p.id IN :ids""")
     List<FirstImage> findFirstImages(@Param("ids") Collection<Long> ids);
+
+    /**
+     * Takes {@code quantity} units in one conditional statement (F5-AC7): 1 row when the product is active
+     * and has enough stock, 0 otherwise. Two buyers racing for the last unit cannot both get it.
+     */
+    @Modifying(flushAutomatically = true)
+    @Query("""
+            UPDATE Product p SET p.stock = p.stock - :quantity, p.version = p.version + 1, p.updatedAt = :now
+             WHERE p.id = :id AND p.stock >= :quantity AND p.archived = false""")
+    int takeStock(@Param("id") long id, @Param("quantity") int quantity, @Param("now") Instant now);
+
+    /** Puts units back, e.g. when an order is cancelled (F6-AC6). */
+    @Modifying(flushAutomatically = true)
+    @Query("""
+            UPDATE Product p SET p.stock = p.stock + :quantity, p.version = p.version + 1, p.updatedAt = :now
+             WHERE p.id = :id""")
+    int returnStock(@Param("id") long id, @Param("quantity") int quantity, @Param("now") Instant now);
+
+    /** The committed stock now, read past any entity already loaded in this transaction. */
+    @Query("SELECT p.stock FROM Product p WHERE p.id = :id")
+    int currentStock(@Param("id") long id);
 }
