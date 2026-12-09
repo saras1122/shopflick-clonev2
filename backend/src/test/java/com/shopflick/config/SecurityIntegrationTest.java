@@ -45,6 +45,28 @@ class SecurityIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void signedInRequestsStillNeedTheCsrfToken() { // TC-F0-06b (#15): a real session cookie, not user()
+        Cookie session = shopper();
+        assertThat(mvc.post().uri("/api/test-probe").cookie(session)
+                .contentType(MediaType.APPLICATION_JSON).content(BODY))
+                .hasStatus(403)
+                .bodyJson()
+                .hasPathSatisfying("$.code", v -> v.assertThat().isEqualTo("FORBIDDEN"))
+                .hasPathSatisfying("$.detail", v -> v.assertThat().asString().contains("security token"));
+
+        Cookie token = mvc.get().uri("/api/auth/csrf").exchange().getResponse()
+                .getCookie(SecurityConfig.CSRF_COOKIE);
+        assertThat(mvc.post().uri("/api/test-probe").cookie(session, token)
+                .header("X-XSRF-TOKEN", "forged")
+                .contentType(MediaType.APPLICATION_JSON).content(BODY))
+                .hasStatus(403);
+        assertThat(mvc.post().uri("/api/test-probe").cookie(session, token)
+                .header("X-XSRF-TOKEN", token.getValue())
+                .contentType(MediaType.APPLICATION_JSON).content(BODY))
+                .hasStatusOk();
+    }
+
+    @Test
     void csrfEndpointIssuesAReadableLaxCookie() {
         MvcTestResult result = mvc.get().uri("/api/auth/csrf").exchange();
         assertThat(result).hasStatus(204).cookies().containsCookie(SecurityConfig.CSRF_COOKIE);

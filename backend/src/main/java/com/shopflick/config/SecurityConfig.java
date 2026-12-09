@@ -22,7 +22,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationProvider;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
@@ -32,12 +35,13 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
  * Deny by default (governing principles §3.1, F0-AC7): every public route is listed here and
  * everything else needs a signed-in user; {@code /api/admin/**} needs ADMIN. Sessions are
  * stateless: the HS256 token in the {@code SHOPFLICK_SESSION} cookie is checked on every request
- * by the OAuth2 resource server (ADR-0002). A token that fails (expired, tampered, deleted user,
- * issued before a password change) counts as signed out: protected routes answer 401 and public
+ * by a {@link BearerTokenAuthenticationFilter} (ADR-0002). A token that fails (expired, tampered,
+ * deleted user, issued before a password change) counts as signed out: protected routes answer 401 and public
  * routes keep working (F1-AC11).
  *
  * <p>CSRF: the token lives in the readable {@code XSRF-TOKEN} cookie and must be echoed in the
- * {@code X-XSRF-TOKEN} header on every unsafe request. {@code GET /api/auth/csrf} issues it.
+ * {@code X-XSRF-TOKEN} header on every unsafe request, signed in or not. {@code GET /api/auth/csrf}
+ * issues it.
  */
 @Configuration
 @EnableWebSecurity
@@ -67,11 +71,9 @@ public class SecurityConfig {
             .logout(AbstractHttpConfigurer::disable)
             .requestCache(AbstractHttpConfigurer::disable)
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .oauth2ResourceServer(o -> o
-                .bearerTokenResolver(new CookieBearerTokenResolver())
-                .authenticationManagerResolver(request -> sessions)
-                .authenticationEntryPoint((request, response, ex) -> problems.write(
-                    request, response, ErrorCode.UNAUTHENTICATED, "Please sign in to continue.")))
+            // Not oauth2ResourceServer(): that configurer exempts every request carrying a bearer
+            // token from CSRF, and ours travels in a cookie the browser sends on its own (#15).
+            .addFilterBefore(sessionFilter(sessions, problems), AnonymousAuthenticationFilter.class)
             .headers(h -> h
                 .frameOptions(f -> f.deny())
                 .referrerPolicy(r -> r.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)))
@@ -95,6 +97,19 @@ public class SecurityConfig {
                         ? "Your security token is missing or has expired. Reload the page and try again."
                         : "You do not have access to this resource.")));
         return http.build();
+    }
+
+    /**
+     * Reads the session cookie and authenticates it with {@code sessions}. Added by hand rather than
+     * through {@code oauth2ResourceServer()} so cookie-authenticated requests still need the CSRF token.
+     */
+    static BearerTokenAuthenticationFilter sessionFilter(AuthenticationManager sessions, ProblemWriter problems) {
+        BearerTokenAuthenticationConverter converter = new BearerTokenAuthenticationConverter();
+        converter.setBearerTokenResolver(new CookieBearerTokenResolver());
+        BearerTokenAuthenticationFilter filter = new BearerTokenAuthenticationFilter(sessions, converter);
+        filter.setAuthenticationEntryPoint((request, response, ex) -> problems.write(
+                request, response, ErrorCode.UNAUTHENTICATED, "Please sign in to continue."));
+        return filter;
     }
 
     /**

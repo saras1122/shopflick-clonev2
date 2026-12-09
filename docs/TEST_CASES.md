@@ -39,6 +39,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | TC-F0-04 | I | `GET /actuator/health` → 200 `{"status":"UP"}` (guest sees no details) | F0-AC3 | `ActuatorIntegrationTest` |
 | TC-F0-05 | I | A non-public test endpoint → 401 problem JSON for a guest (deny-by-default) | F0-AC7 | `SecurityIntegrationTest` |
 | TC-F0-06 | I | `POST` without `X-XSRF-TOKEN` → 403 `FORBIDDEN` | F0-AC7 | `SecurityIntegrationTest` |
+| TC-F0-06b | I | Signed in with a real session cookie: `POST` without `X-XSRF-TOKEN` or with a forged one → 403; with the cookie's token → 200 (#15) | F0-AC7 | `SecurityIntegrationTest.signedInRequestsStillNeedTheCsrfToken` |
 | TC-F0-07 | I | `dev`: `/v3/api-docs` 200; `prod`: not available | F0-AC6 | `DevProfileIntegrationTest`, `ProdProfileIntegrationTest` |
 | TC-F0-08 | U | ArchUnit rules pass; a deliberately bad fixture (controller returning an entity) is detected | F0-AC8 | `ArchitectureTest` |
 | TC-F0-09 | I | `prod` profile fails to start without `SHOPFLICK_JWT_SECRET` or with one shorter than 32 bytes | F0-AC1 | `StartupValidationTest` |

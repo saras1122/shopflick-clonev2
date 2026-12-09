@@ -206,3 +206,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 | 2026-12-09 | Plan approved, open-question defaults accepted; Phase 1 unblocked |
 | 2026-12-09 | Phase 1 implemented on `feat/2-foundation`, PR #12 in review |
 | 2026-12-09 | PR #12 merged (it also carried the plan docs of #11); Phase 1 done. Phase 2 in PR #13 |
+| 2026-12-09 | #15: session-cookie requests skipped CSRF (found by the Phase 4 cart tests); fixed in `fix/15-csrf-session` with TC-F0-06b |
