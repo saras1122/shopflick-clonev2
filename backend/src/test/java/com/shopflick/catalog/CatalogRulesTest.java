@@ -1,5 +1,6 @@
 package com.shopflick.catalog;
 
+import com.shopflick.common.LikeEscaper;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;

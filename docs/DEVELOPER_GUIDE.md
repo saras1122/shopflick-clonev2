@@ -61,7 +61,7 @@ All configuration comes from environment variables. `.env.example` lists them wi
 | `SHOPFLICK_ADMIN_PASSWORD` | — | 8–72 characters | First admin's password |
 | `SHOPFLICK_DB_URL` | `jdbc:h2:file:./data/shopflick;LOCK_TIMEOUT=10000` | Docker: `jdbc:h2:file:/data/db/shopflick;LOCK_TIMEOUT=10000` | Database. Keep `LOCK_TIMEOUT`: a second checkout by the same shopper waits for the first (F5-AC14) |
 | `SHOPFLICK_DB_USER` / `SHOPFLICK_DB_PASSWORD` | `sa` / empty | set a password in prod | Database credentials |
-| `SHOPFLICK_IMAGE_DIR` | `./data/images` | Docker: `/data/images` | Image storage folder |
+| `SHOPFLICK_IMAGE_DIR` | `./data/images` | Docker: `/data/images` | Image storage folder. Images that no product or order uses are deleted after 24 h by a daily job (`shopflick.images.cleanup-cron`, 03:30 India time; `shopflick.scheduling.enabled: false` turns jobs off) |
 | `SHOPFLICK_SEED_DEMO` | `true` in dev, `false` otherwise | | Load the demo catalogue (F2-AC17) on an empty database. Data: `backend/src/main/resources/seed/`, rebuilt with `node tools/pick-seed.mjs <v1>/frontend/src/assest/products` |
 | `SHOPFLICK_ORDER_FLAT_FEE` | `100` | | Flat fee added to every order (Q5) |
 | `SHOPFLICK_ORDER_FEE_LABEL` | `Tax` | | Label shown for the fee (Q5) |
@@ -133,6 +133,8 @@ Flows to try (they are also the release checklist in [TEST_CASES.md §10](TEST_C
 | Frontend unit + component | `cd frontend && npm test` (`npm run test:coverage` for coverage) | `frontend/coverage/index.html` |
 | E2E | `docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build` then `cd frontend && npm run e2e` | `frontend/playwright-report/index.html` |
 | E2E headed / debugging | `npx playwright test --ui` | |
+
+The admin specs sign in as the first admin from the stack's `.env`. They default to the `.env.example` placeholders, which is what CI uses; if your local `.env` has other values, set `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` before `npm run e2e`.
 
 Where the tests live: backend tests mirror `src/main` under `src/test/java/com/shopflick/<feature>/`. Unit tests are `*Test`, integration tests `*IT`. Frontend tests sit next to the component (`Thing.test.tsx`). E2E specs are in `frontend/e2e/`. Cases are catalogued in [TEST_CASES.md](TEST_CASES.md), and the strategy is in [TEST_STRATEGY.md](TEST_STRATEGY.md).
 

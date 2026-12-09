@@ -3,7 +3,12 @@ package com.shopflick.media;
 import com.shopflick.common.ApiException;
 import com.shopflick.common.ErrorCode;
 import java.time.Clock;
+import java.time.Instant;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -58,6 +63,34 @@ public class ImageService {
             storage.delete(key);
             throw e;
         }
+    }
+
+    /** For product saves (P3/P4): every id must name a stored image, otherwise 404 (F8-AC2). */
+    @Transactional(readOnly = true)
+    public void requireExisting(Collection<UUID> ids) {
+        Set<UUID> wanted = new HashSet<>(ids);
+        if (images.findAllById(wanted).size() != wanted.size()) {
+            throw ApiException.notFound("Image");
+        }
+    }
+
+    /** Ids of images created before {@code cutoff} that nothing uses (T6.07). */
+    @Transactional(readOnly = true)
+    public List<UUID> unusedBefore(Instant cutoff) {
+        return images.findUnusedIds(cutoff).stream().map(UUID::fromString).toList();
+    }
+
+    /**
+     * Deletes the image row if it is still unused and returns its storage key, so the caller can
+     * remove the file once the row is gone. Empty when the image is in use or already deleted.
+     */
+    @Transactional
+    public Optional<String> deleteIfUnused(UUID id) {
+        Optional<String> key = images.findById(id).map(Image::getStorageKey);
+        if (key.isEmpty() || images.deleteIfUnused(id) == 0) {
+            return Optional.empty();
+        }
+        return key;
     }
 
     /** The image with this id; an unknown or malformed id, or a missing file, is a 404. */

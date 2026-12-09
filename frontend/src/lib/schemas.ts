@@ -40,3 +40,44 @@ export const shippingSchema = z.object({
 export type ShippingInput = z.infer<typeof shippingSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type SignUpInput = z.infer<typeof signUpSchema>;
+
+/** Up to two decimals, as the server's @Digits(fraction = 2). */
+const twoDecimals = (value: number) => Math.abs(Math.round(value * 100) - value * 100) < 1e-6;
+
+const money = (missing: string) =>
+  z
+    .number({ error: missing })
+    .min(0, "Must be 0 or more")
+    .max(9_999_999.99, "Must be at most 9,999,999.99")
+    .refine(twoDecimals, "Use at most 2 decimals");
+
+const prices = z.object({ mrp: money("Enter the MRP"), sellingPrice: money("Enter the selling price") });
+
+/** The product form (F8-AC2), mirroring ProductRequest. Images are picked and uploaded separately. */
+export const productSchema = z
+  .object({
+    name: z.string().trim().min(1, "Enter the product name").max(200, "Name must be at most 200 characters"),
+    brand: z.string().trim().min(1, "Enter the brand").max(100, "Brand must be at most 100 characters"),
+    categorySlug: z.string().min(1, "Choose a category"),
+    images: z
+      .array(z.object({ id: z.string(), url: z.string() }))
+      .min(1, "Add at least one image")
+      .max(8, "At most 8 images"),
+    mrp: money("Enter the MRP"),
+    sellingPrice: money("Enter the selling price"),
+    stock: z
+      .number({ error: "Enter the stock" })
+      .min(0, "Must be 0 or more")
+      .max(1_000_000, "Must be at most 1,000,000")
+      // A refinement, not .int(): a failed .int() stops the price check below from running.
+      .refine(Number.isInteger, "Stock must be a whole number"),
+    description: z.string().trim().max(4000, "Description must be at most 4000 characters"),
+  })
+  .refine((data) => data.sellingPrice <= data.mrp, {
+    path: ["sellingPrice"],
+    message: "Selling price must not be more than the MRP",
+    // Checked as soon as both prices are valid, even while other fields still have errors.
+    when: (payload) => prices.safeParse(payload.value).success,
+  });
+
+export type ProductInput = z.infer<typeof productSchema>;

@@ -99,4 +99,10 @@ public class User {
         this.passwordChangedAt = now;
         this.updatedAt = now;
     }
+
+    /** Sets the role; it applies from the user's next request, because sessions reload the user (F7-AC5). */
+    public void changeRole(Role role, Instant now) {
+        this.role = role;
+        this.updatedAt = now;
+    }
 }

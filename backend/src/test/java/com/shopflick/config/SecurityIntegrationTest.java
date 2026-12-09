@@ -30,7 +30,8 @@ class SecurityIntegrationTest extends IntegrationTest {
         assertThat(mvc.get().uri("/api/admin/users").with(user("shopper").roles("GENERAL")))
                 .hasStatus(403)
                 .bodyJson().hasPathSatisfying("$.code", v -> v.assertThat().isEqualTo("FORBIDDEN"));
-        assertThat(mvc.get().uri("/api/admin/users").with(user("boss").roles("ADMIN")))
+        // An admin passes the security layer; this path has no handler, so the answer is 404.
+        assertThat(mvc.get().uri("/api/admin/no-such-page").with(user("boss").roles("ADMIN")))
                 .hasStatus(404);
     }
 
