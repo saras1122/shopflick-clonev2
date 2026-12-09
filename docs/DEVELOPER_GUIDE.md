@@ -59,7 +59,7 @@ All configuration comes from environment variables. `.env.example` lists them wi
 | `SHOPFLICK_COOKIE_SECURE` | `false` dev, `true` prod | set `false` for plain `http://localhost` Docker | `Secure` flag on cookies |
 | `SHOPFLICK_ADMIN_EMAIL` | — | | First admin, created at start-up if missing (F1-AC13) |
 | `SHOPFLICK_ADMIN_PASSWORD` | — | 8–72 characters | First admin's password |
-| `SHOPFLICK_DB_URL` | `jdbc:h2:file:./data/shopflick` | Docker: `jdbc:h2:file:/data/db/shopflick` | Database |
+| `SHOPFLICK_DB_URL` | `jdbc:h2:file:./data/shopflick;LOCK_TIMEOUT=10000` | Docker: `jdbc:h2:file:/data/db/shopflick;LOCK_TIMEOUT=10000` | Database. Keep `LOCK_TIMEOUT`: a second checkout by the same shopper waits for the first (F5-AC14) |
 | `SHOPFLICK_DB_USER` / `SHOPFLICK_DB_PASSWORD` | `sa` / empty | set a password in prod | Database credentials |
 | `SHOPFLICK_IMAGE_DIR` | `./data/images` | Docker: `/data/images` | Image storage folder |
 | `SHOPFLICK_SEED_DEMO` | `true` in dev, `false` otherwise | | Load the demo catalogue (F2-AC17) on an empty database. Data: `backend/src/main/resources/seed/`, rebuilt with `node tools/pick-seed.mjs <v1>/frontend/src/assest/products` |

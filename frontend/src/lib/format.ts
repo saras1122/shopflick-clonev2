@@ -16,3 +16,17 @@ const date = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", 
 export function formatDate(iso: string): string {
   return date.format(new Date(iso));
 }
+
+const dateTime = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Asia/Kolkata",
+});
+
+/** A moment in India, for example "9 Dec 2026, 3:45 pm" (order cards, F6-AC3). */
+export function formatDateTime(iso: string): string {
+  return dateTime.format(new Date(iso));
+}

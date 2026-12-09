@@ -3,8 +3,19 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { api, isApiError } from "./api";
 import { productsApiSearch, type BrowseState } from "./browse-params";
-import type { LoginInput, SignUpInput } from "./schemas";
-import type { CartDto, CategoryDto, PageResponse, ProductDetailDto, ProductSummaryDto, UserDto } from "./types";
+import type { LoginInput, ShippingInput, SignUpInput } from "./schemas";
+import type {
+  CartDto,
+  CategoryDto,
+  CheckoutPreviewDto,
+  OrderDetailDto,
+  OrderSummaryDto,
+  OrderTab,
+  PageResponse,
+  ProductDetailDto,
+  ProductSummaryDto,
+  UserDto,
+} from "./types";
 
 /**
  * Query keys and hooks (ARCHITECTURE §4). Every hook uses a key from queryKeys, so mutations can
@@ -17,7 +28,13 @@ export const queryKeys = {
   product: (id: string) => ["product", id] as const,
   recommendations: (id: string) => ["recommendations", id] as const,
   cart: ["cart"] as const,
+  checkoutPreview: ["checkout-preview"] as const,
+  orders: (tab: OrderTab) => ["orders", tab] as const,
+  order: (id: string) => ["order", id] as const,
 };
+
+/** Page size of the order history (F6-AC8). */
+export const ORDERS_PAGE_SIZE = 10;
 
 /** Page size of the shop and search pages (F2-AC7). */
 export const BROWSE_PAGE_SIZE = 24;
@@ -154,5 +171,68 @@ export function useRemoveCartItem() {
   return useMutation({
     mutationFn: (itemId: number) => api.delete<void>(`/cart/items/${itemId}`),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.cart }),
+  });
+}
+
+/** Stock changed: every catalogue view (cards, product page, recommendations) must ask again. */
+function invalidateStock(queryClient: QueryClient) {
+  for (const key of [["products"], ["product"], ["recommendations"]]) {
+    void queryClient.invalidateQueries({ queryKey: key });
+  }
+}
+
+/** O1. Always fresh: the shopper is about to pay this. */
+export function useCheckoutPreview() {
+  return useQuery({
+    queryKey: queryKeys.checkoutPreview,
+    queryFn: () => api.get<CheckoutPreviewDto>("/checkout/preview"),
+    staleTime: 0,
+  });
+}
+
+/** O2. On success the cart is empty, stock is lower and the new order is cached for its page. */
+export function usePlaceOrder() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (shipping: ShippingInput) => api.post<OrderDetailDto>("/orders", { shipping }),
+    onSuccess: (order) => {
+      queryClient.setQueryData(queryKeys.order(String(order.id)), order);
+      queryClient.setQueryData<CartDto>(queryKeys.cart, { items: [], totalQuantity: 0, subtotal: 0 });
+      queryClient.removeQueries({ queryKey: queryKeys.checkoutPreview });
+      void queryClient.invalidateQueries({ queryKey: ["orders"] });
+      invalidateStock(queryClient);
+    },
+  });
+}
+
+/** O3, ten at a time with "Load more" (F6-AC8). */
+export function useOrders(tab: OrderTab) {
+  return useInfiniteQuery({
+    queryKey: queryKeys.orders(tab),
+    queryFn: ({ pageParam }) =>
+      api.get<PageResponse<OrderSummaryDto>>(`/orders?tab=${tab}&page=${pageParam}&size=${ORDERS_PAGE_SIZE}`),
+    initialPageParam: 0,
+    getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
+  });
+}
+
+/** O4. Someone else's order is a 404 and is not retried. */
+export function useOrder(id: string) {
+  return useQuery({
+    queryKey: queryKeys.order(id),
+    queryFn: () => api.get<OrderDetailDto>(`/orders/${encodeURIComponent(id)}`),
+  });
+}
+
+/** O5. The order comes back CANCELLED and its stock is back on sale. */
+export function useCancelOrder(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post<OrderDetailDto>(`/orders/${encodeURIComponent(id)}/cancel`),
+    onSuccess: (order) => {
+      queryClient.setQueryData(queryKeys.order(id), order);
+      void queryClient.invalidateQueries({ queryKey: ["orders"] });
+      invalidateStock(queryClient);
+    },
   });
 }

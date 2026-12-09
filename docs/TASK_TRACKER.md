@@ -14,8 +14,8 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 12 | 0 | 0 | 0 | ✅ PR [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) |
 | 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 10 | 0 | 0 | 0 | ✅ PR [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) |
 | 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 11 | 0 | 0 | 0 | ✅ PR [#14](https://github.com/saras1122/shopflick-clonev2/pull/14) |
-| 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 0 | 7 | 0 | 0 | 👀 PR (Phase 4) |
-| 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 0 | 0 | 0 | 10 | ⛔ Phase 4 |
+| 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 7 | 0 | 0 | 0 | ✅ PR [#17](https://github.com/saras1122/shopflick-clonev2/pull/17) |
+| 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 0 | 10 | 0 | 0 | 👀 PR (Phase 5) |
 | 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 2, 3 |
 | 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 0 | 0 | 0 | 6 | ⛔ Phases 5, 6 |
 | 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 0 | 0 | 0 | 5 | ⛔ Phases 2, 5 |
@@ -89,28 +89,28 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T4.01 | DB | `V5__cart.sql` | 👀 | Phase 4 PR | |
-| T4.02 | BE | Cart service | 👀 | Phase 4 PR | |
-| T4.03 | BE | Cart controller K1–K4 | 👀 | Phase 4 PR | |
-| T4.04 | FE | Add to Cart / Buy wiring | 👀 | Phase 4 PR | |
-| T4.05 | FE | Cart page | 👀 | Phase 4 PR | |
-| T4.06 | FE | Header cart badge | 👀 | Phase 4 PR | |
-| T4.07 | QA | TC-CART-01…20, E2E cart | 👀 | Phase 4 PR | |
+| T4.01 | DB | `V5__cart.sql` | ✅ | #17 | |
+| T4.02 | BE | Cart service | ✅ | #17 | |
+| T4.03 | BE | Cart controller K1–K4 | ✅ | #17 | |
+| T4.04 | FE | Add to Cart / Buy wiring | ✅ | #17 | |
+| T4.05 | FE | Cart page | ✅ | #17 | |
+| T4.06 | FE | Header cart badge | ✅ | #17 | |
+| T4.07 | QA | TC-CART-01…20, E2E cart | ✅ | #17 | |
 
 ### Phase 5: Checkout and orders (#6)
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T5.01 | DB | `V6__orders.sql` | ⛔ | | Q2 |
-| T5.02 | BE | Pricing, delivery, order-number and status policies | ⛔ | | Q5 |
-| T5.03 | BE | Transactional `placeOrder` | ⛔ | | Q1 |
-| T5.04 | BE | Checkout preview | ⛔ | | |
-| T5.05 | BE | Order controller O2–O5, cancel | ⛔ | | Q2 |
-| T5.06 | BE | Mail gateway + order confirmation | ⛔ | | Q3 |
-| T5.07 | FE | Checkout page | ⛔ | | Q8 |
-| T5.08 | FE | Order history tabs | ⛔ | | |
-| T5.09 | FE | Order detail, cancel, confirmation | ⛔ | | |
-| T5.10 | QA | TC-ORD-U, TC-ORD incl. concurrency, E2E checkout | ⛔ | | |
+| T5.01 | DB | `V6__orders.sql` | 👀 | Phase 5 PR | Q2 |
+| T5.02 | BE | Pricing, delivery, order-number and status policies | 👀 | Phase 5 PR | Q5 |
+| T5.03 | BE | Transactional `placeOrder` | 👀 | Phase 5 PR | Q1 |
+| T5.04 | BE | Checkout preview | 👀 | Phase 5 PR | |
+| T5.05 | BE | Order controller O2–O5, cancel | 👀 | Phase 5 PR | Q2 |
+| T5.06 | BE | Mail gateway + order confirmation | 👀 | Phase 5 PR | Q3 |
+| T5.07 | FE | Checkout page | 👀 | Phase 5 PR | Q8 |
+| T5.08 | FE | Order history tabs | 👀 | Phase 5 PR | |
+| T5.09 | FE | Order detail, cancel, confirmation | 👀 | Phase 5 PR | |
+| T5.10 | QA | TC-ORD-U, TC-ORD incl. concurrency, E2E checkout | 👀 | Phase 5 PR | |
 
 ### Phase 6: Admin: users and products (#7)
 
@@ -209,3 +209,5 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 | 2026-12-09 | PR #14 merged; Phase 3 done. `e2e` is now a required check on `main` |
 | 2026-12-09 | #15: session-cookie requests skipped CSRF (found by the Phase 4 cart tests); fixed in `fix/15-csrf-session` with TC-F0-06b |
 | 2026-12-09 | Phase 4 (cart) in review on `feat/5-cart` |
+| 2026-12-09 | PR #17 merged; Phase 4 done; `v2.0.0-alpha.2` released (Phases 3–4) |
+| 2026-12-09 | Phase 5 (checkout and orders) in review on `feat/6-orders` |
