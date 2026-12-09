@@ -5,7 +5,7 @@ spring:
       # Lets tests count SQL statements (TC-CAT-02).
       hibernate.generate_statistics: true
   datasource:
-    url: jdbc:h2:mem:shopflick;DB_CLOSE_DELAY=-1
+    url: jdbc:h2:mem:shopflick;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
     username: sa
     password: ""
 

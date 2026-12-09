@@ -65,6 +65,16 @@ public class CartService {
         items.delete(owned(userId, itemId));
     }
 
+    /** For checkout: this shopper's lines with their products and categories, oldest first. */
+    public List<CartItem> linesForCheckout(long userId) {
+        return items.findCart(userId);
+    }
+
+    /** After checkout: empties only this shopper's cart (F5-AC6). */
+    public void clear(long userId) {
+        items.deleteByUser(userId);
+    }
+
     /** Another user's line, or an unknown one, is a 404 so ids reveal nothing (F4-AC8). */
     private CartItem owned(long userId, long itemId) {
         return items.findByIdAndUserId(itemId, userId).orElseThrow(() -> ApiException.notFound("Cart item"));
