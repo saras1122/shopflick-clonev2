@@ -179,7 +179,7 @@ public class OrderService {
         return DeliveryEstimator.estimate(now, app.businessZone(), properties.deliveryDays());
     }
 
-    private static OrderDetailDto toDetail(Order order) {
+    static OrderDetailDto toDetail(Order order) {
         List<OrderItemDto> items = order.getItems().stream().map(OrderService::toItem).toList();
         Shipping s = order.getShipping();
         List<StatusChangeDto> history = order.getHistory().stream()
@@ -193,11 +193,11 @@ public class OrderService {
                 OrderStatusPolicy.shopperCanCancel(order.getStatus()));
     }
 
-    private static List<OrderItemDto> firstItems(List<OrderItemDto> items) {
+    static List<OrderItemDto> firstItems(List<OrderItemDto> items) {
         return items.subList(0, Math.min(PREVIEW_ITEMS, items.size()));
     }
 
-    private static OrderItemDto toItem(OrderItem item) {
+    static OrderItemDto toItem(OrderItem item) {
         return new OrderItemDto(item.getProductId(), item.getProductName(), item.getCategorySlug(),
                 item.getImageId() == null ? null : ImageService.url(item.getImageId()), item.getUnitPrice(),
                 item.getQuantity(), item.getLineTotal());

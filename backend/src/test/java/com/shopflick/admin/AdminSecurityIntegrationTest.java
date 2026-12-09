@@ -16,7 +16,7 @@ import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 /**
- * F7-AC1: TC-ADM-U-01, TC-ADM-P-01, TC-IMG-06. The routes come from the application's own
+ * F7-AC1: TC-ADM-U-01, TC-ADM-P-01, TC-IMG-06, TC-ADM-O-01, TC-ANL-01. The routes come from the application's own
  * mappings, so an admin endpoint added later is covered without touching this test.
  */
 class AdminSecurityIntegrationTest extends IntegrationTest {
@@ -52,7 +52,10 @@ class AdminSecurityIntegrationTest extends IntegrationTest {
                 "GET /api/admin/users", "PATCH /api/admin/users/1/role",
                 "GET /api/admin/products", "GET /api/admin/products/1", "POST /api/admin/products",
                 "PUT /api/admin/products/1", "POST /api/admin/products/1/archive",
-                "POST /api/admin/products/1/unarchive", "POST /api/admin/images");
+                "POST /api/admin/products/1/unarchive", "POST /api/admin/images",
+                "GET /api/admin/orders", "GET /api/admin/orders/1", "PATCH /api/admin/orders/1/status",
+                "GET /api/admin/analytics/sales", "GET /api/admin/analytics/cities",
+                "GET /api/admin/analytics/categories", "GET /api/admin/analytics/revenue");
 
         Cookie shopper = shopper();
         SoftAssertions soft = new SoftAssertions();

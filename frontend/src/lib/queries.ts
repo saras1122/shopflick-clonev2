@@ -12,13 +12,20 @@ import { api, isApiError } from "./api";
 import { productsApiSearch, type BrowseState } from "./browse-params";
 import type { LoginInput, ShippingInput, SignUpInput } from "./schemas";
 import type {
+  AdminOrderDetailDto,
+  AdminOrderFilters,
+  AdminOrderSummaryDto,
   AdminProductDto,
   AdminProductFilters,
+  AnalyticsDto,
+  AnalyticsKind,
+  AnalyticsRange,
   CartDto,
   CategoryDto,
   CheckoutPreviewDto,
   ImageDto,
   OrderDetailDto,
+  OrderStatus,
   OrderSummaryDto,
   OrderTab,
   PageResponse,
@@ -45,11 +52,15 @@ export const queryKeys = {
   order: (id: string) => ["order", id] as const,
   adminUsers: (q: string, page: number) => ["admin-users", q, page] as const,
   adminProducts: (filters: AdminProductFilters) => ["admin-products", filters] as const,
+  adminOrders: (filters: AdminOrderFilters) => ["admin-orders", filters] as const,
+  adminOrder: (id: number) => ["admin-order", id] as const,
+  analytics: (kind: AnalyticsKind, range: AnalyticsRange) => ["analytics", kind, range] as const,
 };
 
 /** Page size of the admin users table (F7-AC6) and the admin product grid (F8-AC1). */
 export const ADMIN_USERS_PAGE_SIZE = 20;
 export const ADMIN_PRODUCTS_PAGE_SIZE = 24;
+export const ADMIN_ORDERS_PAGE_SIZE = 20;
 
 /** Page size of the order history (F6-AC8). */
 export const ORDERS_PAGE_SIZE = 10;
@@ -330,4 +341,53 @@ export function uploadImage(file: File): Promise<ImageDto> {
   const body = new FormData();
   body.append("file", file);
   return api.post<ImageDto>("/admin/images", body);
+}
+
+/** R1 (F9-AC1, F9-AC2). */
+export function useAdminOrders(filters: AdminOrderFilters) {
+  return useQuery({
+    queryKey: queryKeys.adminOrders(filters),
+    queryFn: () => {
+      const params = new URLSearchParams({ page: String(filters.page), size: String(ADMIN_ORDERS_PAGE_SIZE) });
+      if (filters.q) params.set("q", filters.q);
+      filters.statuses.forEach((status) => params.append("status", status));
+      return api.get<PageResponse<AdminOrderSummaryDto>>(`/admin/orders?${params}`);
+    },
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** R2 (F9-AC3). Always fresh: the admin is about to change it. */
+export function useAdminOrder(id: number | null) {
+  return useQuery({
+    queryKey: queryKeys.adminOrder(id ?? 0),
+    queryFn: () => api.get<AdminOrderDetailDto>(`/admin/orders/${id}`),
+    enabled: id !== null,
+    staleTime: 0,
+  });
+}
+
+/** R3 (F9-AC4): the list, the shopper's views, stock and analytics all ask again. */
+export function useChangeOrderStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, status, version }: { id: number; status: OrderStatus; version: number }) =>
+      api.patch<AdminOrderDetailDto>(`/admin/orders/${id}/status`, { status, version }),
+    onSuccess: (order) => {
+      queryClient.setQueryData(queryKeys.adminOrder(order.id), order);
+      for (const key of [["admin-orders"], ["orders"], ["order"], ["analytics"]]) {
+        void queryClient.invalidateQueries({ queryKey: key });
+      }
+      invalidateStock(queryClient);
+    },
+  });
+}
+
+/** N1–N4 (F10). */
+export function useAnalytics<T extends AnalyticsDto>(kind: AnalyticsKind, range: AnalyticsRange) {
+  return useQuery({
+    queryKey: queryKeys.analytics(kind, range),
+    queryFn: () => api.get<T>(`/admin/analytics/${kind}?range=${range}`),
+    placeholderData: keepPreviousData,
+  });
 }

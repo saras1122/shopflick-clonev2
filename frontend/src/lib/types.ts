@@ -125,3 +125,25 @@ export type ProductRequest = {
 
 /** P1 filters; `archived` absent means both. */
 export type AdminProductFilters = { q: string; category: string; archived: "" | "true" | "false"; page: number };
+
+/** R1 row (F9-AC1). */
+export type CustomerDto = { id: number; name: string | null; email: string | null };
+export type AdminOrderSummaryDto = OrderSummaryDto & { customer: CustomerDto; city: string; pincode: string };
+
+/** R2/R3 (F9-AC3…5): `allowedStatuses` are the moves the server will accept now. */
+export type AdminOrderDetailDto = Omit<OrderDetailDto, "previewItems" | "cancellable"> & {
+  customer: CustomerDto;
+  version: number;
+  allowedStatuses: OrderStatus[];
+};
+
+export type AdminOrderFilters = { q: string; statuses: OrderStatus[]; page: number };
+
+/** N1–N4 (API_SPEC §6.4). */
+export type AnalyticsRange = "7d" | "30d" | "12m" | "5y";
+export type SalesDto = { range: AnalyticsRange; buckets: { label: string; orders: number; units: number }[] };
+export type CitiesDto = { range: AnalyticsRange; slices: { label: string; orders: number }[] };
+export type CategoriesDto = { range: AnalyticsRange; slices: { label: string; units: number }[] };
+export type RevenueDto = { range: AnalyticsRange; buckets: { label: string; revenue: number }[] };
+export type AnalyticsKind = "sales" | "cities" | "categories" | "revenue";
+export type AnalyticsDto = SalesDto | CitiesDto | CategoriesDto | RevenueDto;

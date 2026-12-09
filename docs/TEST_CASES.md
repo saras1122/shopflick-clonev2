@@ -214,7 +214,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | TC-ADM-U-05 | I | Changing your own role → 409 `SELF_ROLE_CHANGE` | F7-AC5 || `AdminUserIntegrationTest.adminsCannotChangeTheirOwnRole`, `RoleChangePolicyTest` |
 | TC-ADM-U-06 | I | Demoting the last admin → 409 `LAST_ADMIN`; with 2 admins, demoting one works | F7-AC5 || `AdminUserIntegrationTest.theLastAdminStays`, `AdminConcurrencyTest.twoAdminsDemotingEachOtherLeaveOneAdmin`, `RoleChangePolicyTest` |
 | TC-ADM-U-07 | I | Invalid role → 400; unknown user → 404 | F7-AC5 || `AdminUserIntegrationTest.badRolesAndUnknownUsers` |
-| TC-ADM-U-08 | C ⟲ | Admin layout: shopper sees "No access"; admin sees sidebar with name and ADMIN; `/admin-panel` → `all-users`; deep link `/admin-panel/profit` renders (v1 always redirected) | F7-AC2 || `AdminShell.test.tsx` (deep link checked with `all-products`; `/admin-panel/profit` arrives with its page in Phase 7) |
+| TC-ADM-U-08 | C ⟲ | Admin layout: shopper sees "No access"; admin sees sidebar with name and ADMIN; `/admin-panel` → `all-users`; deep link `/admin-panel/profit` renders (v1 always redirected) | F7-AC2 || `AdminShell.test.tsx` (deep link to `/admin-panel/profit`) |
 | TC-ADM-U-09 | C | Users table columns; date shown as `9 December 2026`; role dialog confirm → mutation → row updates | F7-AC4 || `AllUsers.test.tsx` |
 | TC-ADM-U-10 | E | Admin promotes a shopper → the shopper reloads and sees ADMIN; drawer works at 360 px | F7-AC3…5 || `e2e/admin-users.spec.ts` |
 
@@ -260,41 +260,41 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-ADM-O-01 | I ⟲ | R1–R3: guest 401, shopper 403 (v1 `adminOrder` was public) | F7-AC1 | |
-| TC-ADM-O-02 | I | Newest first, 20 per page, with customer, city, pincode, item count, total | F9-AC1 | |
-| TC-ADM-O-03 | I | Filter by one or several statuses | F9-AC2 | |
-| TC-ADM-O-04 | I | Search by order number and by customer email | F9-AC2 | |
-| TC-ADM-O-05 | I | Detail includes items, shipping details and history | F9-AC3 | |
-| TC-ADM-O-06 | I | PENDING → SHIPPED → 200; history row with actor ADMIN and the admin's id | F9-AC4, F9-AC6 | |
-| TC-ADM-O-07 | I | Skipping PENDING → DELIVERED is allowed | F9-AC5 | |
-| TC-ADM-O-08 | I ⟲ | DELIVERED → SHIPPED and CANCELLED → PENDING → 409 `INVALID_STATUS_TRANSITION` (v1 allowed any value) | F9-AC5 | |
-| TC-ADM-O-09 | I | Admin cancels a SHIPPED order → CANCELLED, stock restored | F9-AC6 | |
-| TC-ADM-O-10 | I | A stale `version` → 409 `CONCURRENT_UPDATE` | F9-AC4 | |
-| TC-ADM-O-11 | I | A status change moves the order between the shopper's tabs | F6-AC1 | |
-| TC-ADM-O-12 | C ⟲ | The status dialog offers only allowed targets; saving refreshes the table (v1 did not refetch) | F9-AC4, F9-AC5 | |
-| TC-ADM-O-13 | C | When the last row of a filtered last page changes status, the table steps back a page | F9-AC1 | |
-| TC-ADM-O-14 | E | Admin ships then delivers an order → the shopper sees it under Delivered with the progress complete | F9-AC4, F6-AC1, F6-AC4 | |
+| TC-ADM-O-01 | I ⟲ | R1–R3: guest 401, shopper 403 (v1 `adminOrder` was public) | F7-AC1 | `AdminSecurityIntegrationTest` (generated from every `/api/admin/**` route) |
+| TC-ADM-O-02 | I | Newest first, 20 per page, with customer, city, pincode, item count, total | F9-AC1 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-03 | I | Filter by one or several statuses | F9-AC2 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-04 | I | Search by order number and by customer email | F9-AC2 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-05 | I | Detail includes items, shipping details and history | F9-AC3 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-06 | I | PENDING → SHIPPED → 200; history row with actor ADMIN and the admin's id | F9-AC4, F9-AC6 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-07 | I | Skipping PENDING → DELIVERED is allowed | F9-AC5 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-08 | I ⟲ | DELIVERED → SHIPPED and CANCELLED → PENDING → 409 `INVALID_STATUS_TRANSITION` (v1 allowed any value) | F9-AC5 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-09 | I | Admin cancels a SHIPPED order → CANCELLED, stock restored | F9-AC6 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-10 | I | A stale `version` → 409 `CONCURRENT_UPDATE` | F9-AC4 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-11 | I | A status change moves the order between the shopper's tabs | F6-AC1 | `AdminOrderIntegrationTest` |
+| TC-ADM-O-12 | C ⟲ | The status dialog offers only allowed targets; saving refreshes the table (v1 did not refetch) | F9-AC4, F9-AC5 | `AdminOrders.test.tsx` |
+| TC-ADM-O-13 | C | When the last row of a filtered last page changes status, the table steps back a page | F9-AC1 | `AdminOrders.test.tsx` |
+| TC-ADM-O-14 | E | Admin ships then delivers an order → the shopper sees it under Delivered with the progress complete | F9-AC4, F6-AC1, F6-AC4 | `e2e/admin-orders.spec.ts` |
 
 ### 7.5 Analytics
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-ANL-01 | I | N1–N4: guest 401, shopper 403 | F10-AC7, F7-AC1 | |
-| TC-ANL-02 | I | Unknown `range` → 400 | F10-AC2 | |
-| TC-ANL-03 | I ⟲ | Sales `7d`: exactly 7 daily buckets ending today (IST), zeros filled (v1 showed all dates) | F10-AC2, F10-AC3 | |
-| TC-ANL-04 | I ⟲ | Sales `30d`: 30 buckets of real data (v1 showed dummy data) | F10-AC2 | |
-| TC-ANL-05 | I ⟲ | Sales `12m`: 12 monthly `YYYY-MM` buckets of real data | F10-AC2 | |
-| TC-ANL-06 | I ⟲ | Sales `5y`: 5 yearly buckets of real data | F10-AC2 | |
-| TC-ANL-07 | I | Cancelled orders are excluded from all four views | F10-AC3 | |
-| TC-ANL-08 | I | Sales `units` = Σ `item_count` | F10-AC3 | |
-| TC-ANL-09 | I | IST edge: an order at `18:29Z` counts on that IST day; `18:31Z` on the next | F10-AC2 | |
-| TC-ANL-10 | I | Cities: `"Pune"` and `" pune "` merge; top 10 + "Other" | F10-AC4 | |
-| TC-ANL-11 | I ⟲ | Categories: units from item snapshots; a later change of the product's category does not move past sales | F10-AC5 | |
-| TC-ANL-12 | I ⟲ | Revenue = Σ subtotal (fee excluded); later price changes do not alter it; each line counted once (v1 double-counted the first line of a day and ignored quantity) | F10-AC6 | |
-| TC-ANL-13 | U | `BucketFiller` fills gaps and orders the labels | F10-AC2 | |
-| TC-ANL-14 | C | `AnalyticsView`: switching the range refetches; pie, bar and table render; the empty state reads "No orders in this period" | F10-AC7 | |
-| TC-ANL-15 | P | With 10,000 orders, each endpoint p95 < 500 ms | F10-AC8 | |
-| TC-ANL-16 | E | After orders are placed, the 4 analytics pages at v1 paths show the data, with the labels from F10-AC1 | F10-AC1 | |
+| TC-ANL-01 | I | N1–N4: guest 401, shopper 403 | F10-AC7, F7-AC1 | `AdminSecurityIntegrationTest` (generated from every `/api/admin/**` route) |
+| TC-ANL-02 | I | Unknown `range` → 400 | F10-AC2 | `AnalyticsIntegrationTest` |
+| TC-ANL-03 | I ⟲ | Sales `7d`: exactly 7 daily buckets ending today (IST), zeros filled (v1 showed all dates) | F10-AC2, F10-AC3 | `AnalyticsIntegrationTest` |
+| TC-ANL-04 | I ⟲ | Sales `30d`: 30 buckets of real data (v1 showed dummy data) | F10-AC2 | `AnalyticsIntegrationTest` |
+| TC-ANL-05 | I ⟲ | Sales `12m`: 12 monthly `YYYY-MM` buckets of real data | F10-AC2 | `AnalyticsIntegrationTest` |
+| TC-ANL-06 | I ⟲ | Sales `5y`: 5 yearly buckets of real data | F10-AC2 | `AnalyticsIntegrationTest` |
+| TC-ANL-07 | I | Cancelled orders are excluded from all four views | F10-AC3 | `AnalyticsIntegrationTest` |
+| TC-ANL-08 | I | Sales `units` = Σ `item_count` | F10-AC3 | `AnalyticsIntegrationTest` |
+| TC-ANL-09 | I | IST edge: an order at `18:29Z` counts on that IST day; `18:31Z` on the next | F10-AC2 | `AnalyticsIntegrationTest` |
+| TC-ANL-10 | I | Cities: `"Pune"` and `" pune "` merge; top 10 + "Other" | F10-AC4 | `AnalyticsIntegrationTest` |
+| TC-ANL-11 | I ⟲ | Categories: units from item snapshots; a later change of the product's category does not move past sales | F10-AC5 | `AnalyticsIntegrationTest` |
+| TC-ANL-12 | I ⟲ | Revenue = Σ subtotal (fee excluded); later price changes do not alter it; each line counted once (v1 double-counted the first line of a day and ignored quantity) | F10-AC6 | `AnalyticsIntegrationTest` |
+| TC-ANL-13 | U | `BucketFiller` fills gaps and orders the labels | F10-AC2 | `BucketFillerTest` |
+| TC-ANL-14 | C | `AnalyticsView`: switching the range refetches; pie, bar and table render; the empty state reads "No orders in this period" | F10-AC7 | `AnalyticsView.test.tsx` |
+| TC-ANL-15 | P | With 10,000 orders, each endpoint p95 < 500 ms | F10-AC8 | `AnalyticsPerformanceTest` (10,000 orders, p95 < 500 ms) |
+| TC-ANL-16 | E | After orders are placed, the 4 analytics pages at v1 paths show the data, with the labels from F10-AC1 | F10-AC1 | `e2e/admin-orders.spec.ts` |
 
 ## 8. Password reset (Phase 8)
 

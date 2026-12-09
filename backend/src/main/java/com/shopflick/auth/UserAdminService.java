@@ -5,6 +5,9 @@ import com.shopflick.common.ErrorCode;
 import com.shopflick.common.LikeEscaper;
 import com.shopflick.common.PageResponse;
 import java.time.Clock;
+import java.util.Collection;
+import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -38,6 +41,11 @@ public class UserAdminService {
         Page<User> result = text.isEmpty() ? users.findAll(pageable)
                 : users.search(LikeEscaper.contains(text), pageable);
         return PageResponse.of(result, AuthService::toDto);
+    }
+
+    /** Name and email of each user, read in one query (admin order list, R1). Unknown ids are left out. */
+    public Map<Long, UserDto> contacts(Collection<Long> ids) {
+        return users.findAllById(ids).stream().collect(Collectors.toMap(User::getId, AuthService::toDto));
     }
 
     /** U2: refuses a change to your own role and the demotion of the last admin (F7-AC5). */
