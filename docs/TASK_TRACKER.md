@@ -1,0 +1,205 @@
+# ShopFlick v2: Task Tracker
+
+This tracker holds the live status of every task in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Update it in the same PR that changes a task's status (Definition of Done, [Principles §7](GOVERNING_PRINCIPLES.md#7-definition-of-done)). GitHub issues hold the discussion; this file holds the overview.
+
+**Legend:** ✅ Done · 🔄 In progress · 👀 In review (PR open) · ⏳ Pending · ⛔ Blocked (reason in Notes)
+
+_Last updated: 2026-12-09, by the Phase 0 PR._
+
+## 1. Dashboard
+
+| Phase | Issue | Tasks | ✅ | 🔄/👀 | ⏳ | ⛔ | Status |
+|---|---|---|---|---|---|---|---|
+| 0. Analysis and plan | [#1](https://github.com/saras1122/shopflick-clonev2/issues/1) | 8 | 7 | 0 | 0 | 1 | 👀 PR [#11](https://github.com/saras1122/shopflick-clonev2/pull/11) awaiting approval |
+| 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 0 | 0 | 0 | 12 | ⛔ Waiting on plan approval |
+| 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 0 | 0 | 0 | 10 | ⛔ Phase 1 |
+| 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 0 | 0 | 0 | 11 | ⛔ Phase 1 |
+| 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 0 | 0 | 0 | 7 | ⛔ Phases 2, 3 |
+| 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 0 | 0 | 0 | 10 | ⛔ Phase 4 |
+| 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 2, 3 |
+| 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 0 | 0 | 0 | 6 | ⛔ Phases 5, 6 |
+| 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 0 | 0 | 0 | 5 | ⛔ Phases 2, 5 |
+| 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 7, 8 |
+| **Total** | | **85** | **7** | **0** | **0** | **78** | |
+
+## 2. Tasks
+
+### Phase 0: Analysis and plan (#1)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T0.01 | DOC | Re-verify existing-system docs against v1 source | ✅ | #11 | Additions recorded in existing-system/README |
+| T0.02 | DOC | Feature parity matrix | ✅ | #11 | 103 rows |
+| T0.03 | DOC | PRD, governing principles, software factory | ✅ | #11 | 139 acceptance criteria |
+| T0.04 | DOC | Stack analysis, architecture, API, DB, UI, ADRs | ✅ | #11 | ADR 0001–0008 |
+| T0.05 | DOC | Plan, tracker, test strategy and cases, dev guide, open questions | ✅ | #11 | 237 test cases |
+| T0.06 | INF | GitHub repo, labels, milestone, templates, branch protection | ✅ | — | Done through the GitHub API |
+| T0.07 | INF | Phase issues #2–#10 | ✅ | — | Labelled `status:awaiting-approval` |
+| T0.08 | — | Owner approves the plan and answers Q1–Q17 | ⛔ | — | Waiting on the owner ([OPEN_QUESTIONS.md](OPEN_QUESTIONS.md)) |
+
+### Phase 1: Foundation (#2)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T1.01 | BE | Spring Boot 4.2 project, profiles, `AppProperties` | ⛔ | | Plan approval |
+| T1.02 | BE | Problem-details error handling, `PageResponse` | ⛔ | | |
+| T1.03 | BE | Request id filter, logging config | ⛔ | | |
+| T1.04 | BE | Security skeleton, CSRF, headers | ⛔ | | |
+| T1.05 | BE | Actuator, springdoc (dev), `Clock` | ⛔ | | |
+| T1.06 | DB | H2 + Flyway per profile | ⛔ | | Q15 |
+| T1.07 | QA | Integration test base, ArchUnit, JaCoCo gate | ⛔ | | |
+| T1.08 | FE | Next.js 16 app, Tailwind tokens, test tooling, rewrites | ⛔ | | |
+| T1.09 | FE | `api.ts`, providers, layout shell, 404, `QueryState` | ⛔ | | |
+| T1.10 | INF | Dockerfiles, Compose, `.env.example` | ⛔ | | |
+| T1.11 | INF | CI workflow + required checks | ⛔ | | |
+| T1.12 | DOC | Verify DEVELOPER_GUIDE on a clean clone | ⛔ | | |
+
+### Phase 2: Accounts and sessions (#3)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T2.01 | DB | `V1__users.sql` | ⛔ | | |
+| T2.02 | BE | User entity, registration service | ⛔ | | Q4 |
+| T2.03 | BE | JWT, session cookies, token resolver, user loader | ⛔ | | |
+| T2.04 | BE | Auth controller (register, login, logout, me) | ⛔ | | |
+| T2.05 | BE | Login lockout | ⛔ | | |
+| T2.06 | BE | Admin bootstrap | ⛔ | | |
+| T2.07 | FE | Session hooks, header Login/Logout | ⛔ | | |
+| T2.08 | FE | Login and sign-up pages | ⛔ | | |
+| T2.09 | FE | `proxy.ts` route guard | ⛔ | | |
+| T2.10 | QA | TC-AUTH-01…22, E2E auth | ⛔ | | |
+
+### Phase 3: Catalogue and storefront (#4)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T3.01 | DB | `V2`–`V4` categories, images, products | ⛔ | | |
+| T3.02 | BE | Catalogue entities, search service | ⛔ | | |
+| T3.03 | BE | Catalogue controller C1–C4 | ⛔ | | |
+| T3.04 | BE | Image storage + `GET /api/images/{id}` | ⛔ | | Q6 |
+| T3.05 | BE | Demo catalogue seeder + seed picker | ⛔ | | Q7 |
+| T3.06 | FE | Header, footer, search box, fonts, formatters | ⛔ | | Q9 |
+| T3.07 | FE | Home page sections | ⛔ | | Q8 |
+| T3.08 | FE | Product card, product browser, shop/search pages | ⛔ | | |
+| T3.09 | FE | Product page | ⛔ | | Q10, Q11 |
+| T3.10 | FE | v1 route compatibility, 404 | ⛔ | | |
+| T3.11 | QA | TC-CAT, TC-UI, E2E browse, axe, e2e CI job | ⛔ | | |
+
+### Phase 4: Cart (#5)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T4.01 | DB | `V5__cart.sql` | ⛔ | | |
+| T4.02 | BE | Cart service | ⛔ | | |
+| T4.03 | BE | Cart controller K1–K4 | ⛔ | | |
+| T4.04 | FE | Add to Cart / Buy wiring | ⛔ | | |
+| T4.05 | FE | Cart page | ⛔ | | |
+| T4.06 | FE | Header cart badge | ⛔ | | |
+| T4.07 | QA | TC-CART-01…20, E2E cart | ⛔ | | |
+
+### Phase 5: Checkout and orders (#6)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T5.01 | DB | `V6__orders.sql` | ⛔ | | Q2 |
+| T5.02 | BE | Pricing, delivery, order-number and status policies | ⛔ | | Q5 |
+| T5.03 | BE | Transactional `placeOrder` | ⛔ | | Q1 |
+| T5.04 | BE | Checkout preview | ⛔ | | |
+| T5.05 | BE | Order controller O2–O5, cancel | ⛔ | | Q2 |
+| T5.06 | BE | Mail gateway + order confirmation | ⛔ | | Q3 |
+| T5.07 | FE | Checkout page | ⛔ | | Q8 |
+| T5.08 | FE | Order history tabs | ⛔ | | |
+| T5.09 | FE | Order detail, cancel, confirmation | ⛔ | | |
+| T5.10 | QA | TC-ORD-U, TC-ORD incl. concurrency, E2E checkout | ⛔ | | |
+
+### Phase 6: Admin: users and products (#7)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T6.01 | BE | Admin users U1–U2 | ⛔ | | |
+| T6.02 | BE | Image upload I1 | ⛔ | | Q6 |
+| T6.03 | BE | Admin products P1–P6 | ⛔ | | Q12 |
+| T6.04 | FE | Admin layout and guard | ⛔ | | |
+| T6.05 | FE | All users page | ⛔ | | |
+| T6.06 | FE | All products page, product form, image picker | ⛔ | | |
+| T6.07 | BE | Orphan image cleanup job | ⛔ | | |
+| T6.08 | QA | TC-ADM-U, TC-ADM-P, TC-IMG, E2E admin products | ⛔ | | |
+
+### Phase 7: Admin: orders and analytics (#8)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T7.01 | BE | Admin orders R1–R3 | ⛔ | | |
+| T7.02 | BE | Analytics service N1–N4 | ⛔ | | |
+| T7.03 | BE | Demo order generator (perf data) | ⛔ | | |
+| T7.04 | FE | Orders admin page | ⛔ | | |
+| T7.05 | FE | Analytics views (4 pages) | ⛔ | | |
+| T7.06 | QA | TC-ADM-O, TC-ANL, perf check, E2E admin orders | ⛔ | | |
+
+### Phase 8: Password reset (#9)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T8.01 | DB | `V7__password_reset.sql` | ⛔ | | |
+| T8.02 | BE | Password reset service, A6–A7 | ⛔ | | Q3 |
+| T8.03 | BE | Token purge job | ⛔ | | |
+| T8.04 | FE | Forgot / reset password pages | ⛔ | | |
+| T8.05 | QA | TC-PWD-01…14, E2E reset | ⛔ | | |
+
+### Phase 9: Hardening and release (#10)
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T9.01 | QA | Parity sweep (every matrix row → passing test) | ⛔ | | |
+| T9.02 | QA | Accessibility audit | ⛔ | | |
+| T9.03 | QA | Security review, authorization matrix, scanning | ⛔ | | |
+| T9.04 | QA | Performance (k6, Lighthouse) | ⛔ | | |
+| T9.05 | INF | Backup/restore drill, release image tagging | ⛔ | | Q16 |
+| T9.06 | DOC | Final docs, CHANGES_FROM_V1 | ⛔ | | |
+| T9.07 | BE | Optional v1 data importer (F12) | ⛔ | | Only if Q13 = yes |
+| T9.08 | — | Owner acceptance, tag `v2.0.0` | ⛔ | | |
+
+## 3. Open questions status
+
+| Q | Topic | Blocks | Answer |
+|---|---|---|---|
+| Q1 | Checkout all-or-nothing | T5.03 | pending (default: all-or-nothing) |
+| Q2 | Order status model, cancel | T5.01, T5.05 | pending (default: per order, forward-only, shopper cancels while Pending) |
+| Q3 | Email | T5.06, T8.02 | pending (default: logged) |
+| Q4 | Password policy | T2.02 | pending (default: 8–72) |
+| Q5 | Flat ₹100 fee and label | T5.02 | pending (default: keep, "Tax") |
+| Q6 | Image storage | T3.04, T6.02 | pending (default: local volume) |
+| Q7 | Demo seed from v1 images | T3.05 | pending (default: curated subset) |
+| Q8 | Marketing copy | T3.07, T5.07 | pending (default: v1 text) |
+| Q9 | Fonts | T3.06 | pending (default: Josefin Sans) |
+| Q10 | Star rating | T3.09 | pending (default: drop) |
+| Q11 | Delivery options text | T3.09 | pending (default: keep) |
+| Q12 | Product archive | T6.03 | pending (default: archive/unarchive) |
+| Q13 | Migrate v1 data | T9.07 | pending (default: no) |
+| Q14 | Repo visibility | — | pending (applied: public) |
+| Q15 | H2 in production | T1.06 | pending (default: yes) |
+| Q16 | Hosting | T9.05 | pending (default: Compose only) |
+| Q17 | Other v1 API consumers | T1.01 | pending (default: none) |
+
+## 4. Parity coverage
+
+How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Phase 9 fills in the "Verified" column with test links.
+
+| Phase | Rows | Verified |
+|---|---|---|
+| 1 | P-97…P-101 (5) | 0 |
+| 2 | P-06, P-12…P-28 (18) | 0 |
+| 3 | P-01…P-11 except P-06, P-29…P-56, P-96, P-103 (40) | 0 |
+| 4 | P-57…P-66 (10) | 0 |
+| 5 | P-67…P-87 (21) | 0 |
+| 6 | P-88…P-92 (5) | 0 |
+| 7 | P-93…P-95 (3) | 0 |
+| 8 | P-25 (shared with 2) | 0 |
+| 9 | P-102 (dead code dropped) + all rows verified | 0 |
+| **Total** | **103** | **0** |
+
+## 5. Change log
+
+| Date | Change |
+|---|---|
+| 2026-12-09 | Tracker created with Phase 0. Phases 1–9 blocked on plan approval |
