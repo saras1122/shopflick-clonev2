@@ -1,0 +1,18 @@
+# Normalise line endings to LF in the repository; Windows checkouts convert as configured.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.jfif binary
+*.avif binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.mv.db binary
