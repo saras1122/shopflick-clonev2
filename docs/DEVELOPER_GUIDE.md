@@ -169,7 +169,7 @@ CI runs this drill on every change (the `docker` job: sign up, back up, wipe, re
 ### Releases and checks outside CI
 
 - A `v*` tag (for example `v2.0.0-rc.1`) runs `release.yml`, which pushes `ghcr.io/saras1122/shopflick-clonev2-backend:<version>` and `-frontend:<version>`; final versions also get `latest`.
-- Dependabot opens weekly update PRs (Maven, npm, Actions, Docker); CodeQL scans Java and TypeScript on every PR.
+- CodeQL scans Java and TypeScript on every PR. Dependabot version updates are off (owner decision, 2026-12-10); dependencies are updated by hand.
 - `node tools/check-parity.mjs --write` refreshes the parity matrix's "Verified by" column after a test case is added; CI fails while it is stale.
 - Performance targets that CI does not time: `k6 run tools/perf/shop.js` against the running stack, and Lighthouse on `/` ([RELEASE_READINESS](RELEASE_READINESS.md)).
 
