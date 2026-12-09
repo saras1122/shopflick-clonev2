@@ -13,7 +13,6 @@ Phase 9 ([issue #10](https://github.com/saras1122/shopflick-clonev2/issues/10)) 
 | Performance | Analytics p95 < 500 ms with 10,000 orders (`AnalyticsPerformanceTest`) |
 | Reliability | The Docker job restarts the stack on its volume and runs the backup/restore drill of [DEVELOPER_GUIDE §8](DEVELOPER_GUIDE.md#8-operations) (sign up, back up, wipe, restore, sign in) |
 | Maintainability | JaCoCo and Vitest coverage gates, ArchUnit rules, Conventional Commits |
-| Release | A `v*` tag builds and pushes `ghcr.io/saras1122/shopflick-clonev2-backend` and `-frontend` images with that version (`release.yml`) |
 
 ## 2. Deviations for the owner to accept
 
