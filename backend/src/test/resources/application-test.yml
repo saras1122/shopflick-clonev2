@@ -1,5 +1,9 @@
 # Automated tests: in-memory database, fixed secret, plain-http cookies.
 spring:
+  jpa:
+    properties:
+      # Lets tests count SQL statements (TC-CAT-02).
+      hibernate.generate_statistics: true
   datasource:
     url: jdbc:h2:mem:shopflick;DB_CLOSE_DELAY=-1
     username: sa
@@ -9,3 +13,12 @@ shopflick:
   auth:
     jwt-secret: test-only-secret-0123456789-abcdefghij
     cookie-secure: false
+  images:
+    dir: target/test-images
+  seed:
+    demo: false
+
+logging:
+  level:
+    # Statistics are on for TC-CAT-02; their per-session summary is noise in test output.
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN

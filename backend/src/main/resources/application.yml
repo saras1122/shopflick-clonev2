@@ -69,3 +69,7 @@ shopflick:
   admin:
     email: ${SHOPFLICK_ADMIN_EMAIL:}
     password: ${SHOPFLICK_ADMIN_PASSWORD:}
+  images:
+    dir: ${SHOPFLICK_IMAGE_DIR:./data/images}
+  seed:
+    demo: ${SHOPFLICK_SEED_DEMO:false}

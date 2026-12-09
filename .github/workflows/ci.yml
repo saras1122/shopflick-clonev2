@@ -80,22 +80,38 @@ jobs:
           test "$status" = "204"
           status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:3000/api/orders)
           test "$status" = "401"
-      - uses: actions/setup-node@v5
-        with:
-          node-version: "26"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Playwright smoke tests
-        working-directory: frontend
-        run: |
-          npm ci --no-audit --no-fund
-          npx playwright install --with-deps chromium
-          npm run e2e
       - name: Data volume survives down/up
         run: |
           docker compose down
           docker volume ls --format '{{.Name}}' | grep -q 'shopflick-data$'
           docker compose up --detach --wait --wait-timeout 180
+      - name: Backend logs
+        if: failure()
+        run: docker compose logs backend
+      - name: Stop the stack
+        if: always()
+        run: docker compose down --volumes
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and start the stack (demo catalogue seeded)
+        run: |
+          cp .env.example .env
+          docker compose up --build --detach --wait --wait-timeout 300
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Playwright at 1280 and 360 px, with axe
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm run e2e
       - name: Backend logs
         if: failure()
         run: docker compose logs backend

@@ -62,7 +62,7 @@ All configuration comes from environment variables. `.env.example` lists them wi
 | `SHOPFLICK_DB_URL` | `jdbc:h2:file:./data/shopflick` | Docker: `jdbc:h2:file:/data/db/shopflick` | Database |
 | `SHOPFLICK_DB_USER` / `SHOPFLICK_DB_PASSWORD` | `sa` / empty | set a password in prod | Database credentials |
 | `SHOPFLICK_IMAGE_DIR` | `./data/images` | Docker: `/data/images` | Image storage folder |
-| `SHOPFLICK_SEED_DEMO` | `true` in dev, `false` otherwise | | Load the demo catalogue (F2-AC17) |
+| `SHOPFLICK_SEED_DEMO` | `true` in dev, `false` otherwise | | Load the demo catalogue (F2-AC17) on an empty database. Data: `backend/src/main/resources/seed/`, rebuilt with `node tools/pick-seed.mjs <v1>/frontend/src/assest/products` |
 | `SHOPFLICK_ORDER_FLAT_FEE` | `100` | | Flat fee added to every order (Q5) |
 | `SHOPFLICK_ORDER_FEE_LABEL` | `Tax` | | Label shown for the fee (Q5) |
 | `SHOPFLICK_ORDER_DELIVERY_DAYS` | `5` | | Delivery estimate offset (F5-AC2) |
