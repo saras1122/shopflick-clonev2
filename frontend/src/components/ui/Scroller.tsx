@@ -3,7 +3,11 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 
-/** A horizontal, snap-scrolling list with previous/next buttons (CategoryStrip, ProductScroller). */
+/**
+ * A horizontal, snap-scrolling list with previous/next buttons (CategoryStrip, ProductScroller). The
+ * list is positioned so absolutely positioned descendants (sr-only text) stay inside its clipping and
+ * never widen the page.
+ */
 export function Scroller({ label, children }: { label: string; children: ReactNode }) {
   const list = useRef<HTMLUListElement>(null);
 
@@ -23,7 +27,7 @@ export function Scroller({ label, children }: { label: string; children: ReactNo
       >
         <ChevronLeft aria-hidden="true" size={20} />
       </button>
-      <ul ref={list} aria-label={label} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-3 [scrollbar-width:thin]">
+      <ul ref={list} aria-label={label} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-3 [scrollbar-width:thin]">
         {children}
       </ul>
       <button

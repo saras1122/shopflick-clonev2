@@ -1,13 +1,12 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { expectNoSeriousA11yIssues } from "./a11y";
 
 // TC-F0-10: the stack is up and the /api rewrite reaches the backend.
 test("home page renders and has no serious accessibility violations", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("link", { name: "ShopFlick home" })).toBeVisible();
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+  await expectNoSeriousA11yIssues(page);
 });
 
 test("the /api rewrite reaches the backend and issues a CSRF cookie", async ({ request }) => {

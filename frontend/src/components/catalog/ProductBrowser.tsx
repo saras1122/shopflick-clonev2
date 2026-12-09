@@ -3,7 +3,7 @@
 import { SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { startTransition, useOptimistic, useState } from "react";
 import { Drawer } from "@/components/ui/Drawer";
 import { QueryState } from "@/components/ui/QueryState";
 import { browseSearch, readBrowse, type BrowseState } from "@/lib/browse-params";
@@ -16,7 +16,8 @@ type Mode = "category" | "search";
 
 /**
  * The shop and search pages (F2-AC3…10). The URL holds the whole state; this component only reads
- * it and pushes new URLs, so a reload or Back shows the same results.
+ * it and pushes new URLs, so a reload or Back shows the same results. The filter controls show the
+ * new choice at once (an optimistic copy of the state) while the navigation commits.
  */
 export function ProductBrowser({ mode }: { mode: Mode }) {
   const router = useRouter();
@@ -29,18 +30,25 @@ export function ProductBrowser({ mode }: { mode: Mode }) {
   const products = useProductPages(state);
   const categories = useCategories();
 
+  const [selected, showSelected] = useOptimistic(state);
+
   function update(next: BrowseState) {
-    router.push(`${pathname}${browseSearch(next, mode === "search")}`, { scroll: false });
+    startTransition(() => {
+      showSelected(next);
+      router.push(`${pathname}${browseSearch(next, mode === "search")}`, { scroll: false });
+    });
   }
-  const onSort = (sort: ProductSort) => update({ ...state, sort });
+  const onSort = (sort: ProductSort) => update({ ...selected, sort });
   const onToggleCategory = (slug: string) =>
     update({
-      ...state,
-      categories: state.categories.includes(slug) ? state.categories.filter((c) => c !== slug) : [...state.categories, slug],
+      ...selected,
+      categories: selected.categories.includes(slug)
+        ? selected.categories.filter((c) => c !== slug)
+        : [...selected.categories, slug],
     });
 
   const total = products.data?.pages[0]?.totalItems;
-  const filters = <BrowseFilters state={state} categories={categories.data} onSort={onSort} onToggleCategory={onToggleCategory} />;
+  const filters = <BrowseFilters state={selected} categories={categories.data} onSort={onSort} onToggleCategory={onToggleCategory} />;
 
   return (
     <div className="mx-auto max-w-7xl px-3 py-6 md:px-6">

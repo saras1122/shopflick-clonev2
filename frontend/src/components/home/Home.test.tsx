@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -182,7 +182,8 @@ describe("Reveal", () => {
 
   it("is visible without IntersectionObserver", async () => {
     render(<Reveal>content</Reveal>);
-    expect(await screen.findByText("content")).toHaveClass("opacity-100");
+    // The fallback reveals on the next tick, so wait for the class rather than for the text.
+    await waitFor(() => expect(screen.getByText("content")).toHaveClass("opacity-100"));
   });
 
   it("does not animate under reduced motion", () => {

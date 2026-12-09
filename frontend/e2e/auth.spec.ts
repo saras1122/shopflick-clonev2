@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { expectNoSeriousA11yIssues } from "./a11y";
 
 const PASSWORD = "Password1";
 
@@ -70,7 +70,6 @@ test("guarded pages send guests to login with next", async ({ page }) => {
 test("login and sign-up pages have no serious accessibility violations", async ({ page }) => {
   for (const path of ["/login", "/sign-up"]) {
     await page.goto(path);
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical"), path).toEqual([]);
+    await expectNoSeriousA11yIssues(page, path);
   }
 });

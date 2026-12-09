@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectNoSeriousA11yIssues } from "./a11y";
 
 // Phase 3 journeys against the demo catalogue (seeded with SHOPFLICK_SEED_DEMO=true).
 // Next 16 keeps the previous route mounted but hidden, so locators are limited to visible elements.
@@ -8,11 +8,6 @@ const visible = (locator: Locator) => locator.filter({ visible: true });
 
 function isNarrow(page: Page) {
   return (page.viewportSize()?.width ?? 1280) < 1024;
-}
-
-async function expectNoSeriousA11yIssues(page: Page) {
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 }
 
 /** The filter controls: the sidebar at ≥ 1024 px, a drawer below. */
