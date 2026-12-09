@@ -185,6 +185,7 @@ stateDiagram-v2
 |---|---|---|
 | `MethodArgumentNotValidException`, `ConstraintViolationException`, malformed JSON | 400 | `VALIDATION_FAILED` (+ `errors[]`) |
 | Unauthenticated | 401 | `UNAUTHENTICATED` |
+| Wrong email or password at sign-in | 401 | `BAD_CREDENTIALS` (one message for both cases) |
 | `AccessDeniedException` | 403 | `FORBIDDEN` |
 | `ApiException.notFound` (including someone else's resource) | 404 | `NOT_FOUND` |
 | `ApiException.conflict` | 409 | `EMAIL_TAKEN`, `CART_ITEM_EXISTS`, `OUT_OF_STOCK`, `INSUFFICIENT_STOCK`, `CART_EMPTY`, `PRODUCT_UNAVAILABLE`, `ORDER_NOT_CANCELLABLE`, `INVALID_STATUS_TRANSITION`, `SELF_ROLE_CHANGE`, `LAST_ADMIN`, `CONCURRENT_UPDATE` |

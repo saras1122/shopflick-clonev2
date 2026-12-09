@@ -14,12 +14,13 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Typed application settings ({@code shopflick.*}). Validated at start-up, so a bad
  * configuration stops the application instead of failing later (DEVELOPER_GUIDE §3).
- * Later phases add their own groups (admin, orders, images, mail).
+ * Later phases add their own groups (orders, images, mail).
  */
 @Validated
 @ConfigurationProperties(prefix = "shopflick")
 public record AppProperties(
         @Valid @NotNull Auth auth,
+        @Valid @NotNull @DefaultValue Admin admin,
         @NotNull @DefaultValue("Asia/Kolkata") ZoneId businessZone,
         @NotBlank @DefaultValue("http://localhost:3000") String appBaseUrl) {
 
@@ -39,6 +40,19 @@ public record AppProperties(
         @Override
         public String toString() {
             return "Auth[jwtSecret=***, cookieSecure=" + cookieSecure + ", sessionTtl=" + sessionTtl + "]";
+        }
+    }
+
+    /** First admin, created at start-up when both values are set (F1-AC13). */
+    public record Admin(String email, String password) {
+
+        public boolean isConfigured() {
+            return email != null && !email.isBlank() && password != null && !password.isBlank();
+        }
+
+        @Override
+        public String toString() {
+            return "Admin[email=" + email + ", password=***]";
         }
     }
 }

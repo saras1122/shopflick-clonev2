@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll } from "vitest";
 import { server } from "./server";
 
 function clearCookies() {
+  if (typeof document === "undefined") return;
   for (const part of document.cookie.split("; ")) {
     const name = part.split("=")[0];
     if (name) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;

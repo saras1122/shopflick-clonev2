@@ -46,7 +46,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ResponseEntity<ProblemDetail> handleApi(ApiException ex, HttpServletRequest request) {
         ProblemDetail problem = Problems.create(ex.code(), ex.getMessage(), request);
         ex.properties().forEach(problem::setProperty);
-        return ResponseEntity.status(ex.code().status()).body(problem);
+        ResponseEntity.BodyBuilder response = ResponseEntity.status(ex.code().status());
+        ex.headers().forEach((name, value) -> response.header(name, value));
+        return response.body(problem);
     }
 
     @ExceptionHandler(ConstraintViolationException.class)

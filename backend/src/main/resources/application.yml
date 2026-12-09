@@ -66,3 +66,6 @@ shopflick:
     jwt-secret: ${SHOPFLICK_JWT_SECRET:}
     cookie-secure: ${SHOPFLICK_COOKIE_SECURE:true}
     session-ttl: 8h
+  admin:
+    email: ${SHOPFLICK_ADMIN_EMAIL:}
+    password: ${SHOPFLICK_ADMIN_PASSWORD:}

@@ -13,6 +13,7 @@ public class ApiException extends RuntimeException {
 
     private final ErrorCode code;
     private final Map<String, Object> properties = new LinkedHashMap<>();
+    private final Map<String, String> headers = new LinkedHashMap<>();
 
     public ApiException(ErrorCode code, String detail) {
         super(detail);
@@ -33,11 +34,21 @@ public class ApiException extends RuntimeException {
         return this;
     }
 
+    /** Adds a response header (for example {@code Retry-After}). */
+    public ApiException withHeader(String name, String value) {
+        headers.put(name, value);
+        return this;
+    }
+
     public ErrorCode code() {
         return code;
     }
 
     public Map<String, Object> properties() {
         return Collections.unmodifiableMap(properties);
+    }
+
+    public Map<String, String> headers() {
+        return Collections.unmodifiableMap(headers);
     }
 }
