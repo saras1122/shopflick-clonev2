@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build: Maven wrapper inside a JDK image; dependencies are cached in their own layer.
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /src
 COPY mvnw pom.xml ./
 COPY .mvn .mvn
@@ -9,7 +9,7 @@ COPY src src
 RUN ./mvnw -B -q -DskipTests package && cp target/shopflick-api-*.jar /app.jar
 
 # Run: JRE only, non-root user, data on the /data volume.
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 RUN addgroup -S shopflick && adduser -S shopflick -G shopflick \
     && mkdir -p /data/db /data/images && chown -R shopflick:shopflick /data
 WORKDIR /app
