@@ -9,17 +9,17 @@ function uniqueEmail(prefix: string) {
 
 async function signUp(page: Page, name: string, email: string) {
   await page.goto("/sign-up");
-  await page.getByLabel("Name").fill(name);
-  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Name", { exact: true }).fill(name);
+  await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
-  await page.getByLabel("Confirm password").fill(PASSWORD);
+  await page.getByLabel("Confirm password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign Up" }).click();
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByText("Account created. Please sign in.")).toBeVisible();
 }
 
 async function signIn(page: Page, email: string) {
-  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Login" }).click();
 }
@@ -51,7 +51,7 @@ test("sign up, sign in, keep the session on reload, sign out, then switch users"
 test("wrong password shows one message", async ({ page }) => {
   await page.goto("/login");
   await signIn(page, uniqueEmail("nobody"));
-  await expect(page.getByRole("alert")).toHaveText("Email or password is incorrect");
+  await expect(page.locator("form").getByRole("alert")).toHaveText("Email or password is incorrect");
 });
 
 test("guarded pages send guests to login with next", async ({ page }) => {
