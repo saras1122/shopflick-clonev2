@@ -15,6 +15,9 @@ export const RANGES: { value: AnalyticsRange; label: string }[] = [
   { value: "5y", label: "Last 5 Years" },
 ];
 
+// The charts are aria-hidden (the table carries the numbers), so Recharts' keyboard layer is turned off:
+// focusable content inside aria-hidden fails WCAG 4.1.2 (axe aria-hidden-focus).
+
 /** Categorical slots in fixed order (validated for colour-blind separation); "Other" is always grey. */
 const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"];
 const OTHER_COLOR = "#9ca3af";
@@ -115,8 +118,8 @@ export function AnalyticsView({ kind, title, description }: Props) {
                 <figure className="rounded-[var(--radius-card)] border border-gray-200 bg-white p-4" aria-hidden="true">
                   <figcaption className="mb-2 text-sm font-semibold">{main.name}: share</figcaption>
                   <ResponsiveContainer width="100%" height={300}>
-                    <PieChart>
-                      <Pie data={slices} dataKey="value" nameKey="label" innerRadius="45%" outerRadius="80%" stroke={SURFACE} strokeWidth={2} isAnimationActive={false}>
+                    <PieChart accessibilityLayer={false}>
+                      <Pie rootTabIndex={-1} data={slices} dataKey="value" nameKey="label" innerRadius="45%" outerRadius="80%" stroke={SURFACE} strokeWidth={2} isAnimationActive={false}>
                         {slices.map((slice, index) => (
                           <Cell key={slice.label} fill={slice.label === "Other" ? OTHER_COLOR : SERIES[index % SERIES.length]} />
                         ))}
@@ -129,7 +132,7 @@ export function AnalyticsView({ kind, title, description }: Props) {
                 <figure className="rounded-[var(--radius-card)] border border-gray-200 bg-white p-4" aria-hidden="true">
                   <figcaption className="mb-2 text-sm font-semibold">{series.map((s) => s.name).join(" and ")}</figcaption>
                   <ResponsiveContainer width="100%" height={300}>
-                    <BarChart data={bars} barGap={2}>
+                    <BarChart data={bars} barGap={2} accessibilityLayer={false}>
                       <CartesianGrid vertical={false} stroke={GRID} />
                       <XAxis dataKey="label" tick={{ fontSize: 12, fill: AXIS }} tickLine={false} axisLine={{ stroke: GRID }} interval="preserveStartEnd" />
                       <YAxis

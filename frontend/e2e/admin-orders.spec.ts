@@ -4,19 +4,26 @@ import { signIn, signInAsAdmin, signUp, uniqueEmail } from "./session";
 
 // TC-ADM-O-14 and TC-ANL-16. Buys one unit of the best-stocked product, so it never meets cart.spec or orders.spec.
 
-/** Calls the API from inside the page as the app does: fresh CSRF cookie, echoed in the header. */
+/**
+ * Calls the API from inside the page as the app's apiFetch does: fresh CSRF cookie echoed in the header,
+ * and on a 403 one more try with a new token (the page's own requests can rotate the cookie meanwhile).
+ */
 async function apiCall<T>(page: Page, method: "POST" | "PATCH", path: string, data: unknown): Promise<T> {
   const result = await page.evaluate(
     async ({ method, path, data }) => {
-      await fetch("/api/auth/csrf", { credentials: "same-origin" });
-      const cookie = document.cookie.split("; ").find((c) => c.startsWith("XSRF-TOKEN="));
-      const token = cookie ? decodeURIComponent(cookie.slice("XSRF-TOKEN=".length)) : "";
-      const response = await fetch(path, {
-        method,
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json", "X-XSRF-TOKEN": token },
-        body: JSON.stringify(data),
-      });
+      const send = async () => {
+        await fetch("/api/auth/csrf", { credentials: "same-origin" });
+        const cookie = document.cookie.split("; ").find((c) => c.startsWith("XSRF-TOKEN="));
+        const token = cookie ? decodeURIComponent(cookie.slice("XSRF-TOKEN=".length)) : "";
+        return fetch(path, {
+          method,
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-XSRF-TOKEN": token },
+          body: JSON.stringify(data),
+        });
+      };
+      let response = await send();
+      if (response.status === 403) response = await send();
       return { status: response.status, body: await response.text() };
     },
     { method, path, data },
@@ -43,7 +50,9 @@ test("TC-ADM-O-14, TC-ANL-16: admin ships and delivers an order; the shopper and
   const email = uniqueEmail("admin-orders");
   await signUp(page, "Status Shopper", email);
   await signIn(page, email);
-  await expect(page.getByRole("button", { name: "Logout" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Logout" }).filter({ visible: true })).toBeVisible();
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
   await apiCall(page, "POST", "/api/cart/items", { productId: best.id });
   const order = await apiCall<{ number: string }>(page, "POST", "/api/orders", {
     shipping: { fullName: "Status Shopper", email, mobile: "0987654321", address: "12 MG Road", pincode: "110001", city },
