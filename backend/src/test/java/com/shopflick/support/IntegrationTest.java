@@ -1,6 +1,13 @@
 package com.shopflick.support;
 
+import com.shopflick.auth.JwtService;
+import com.shopflick.auth.Role;
+import com.shopflick.auth.SessionCookies;
+import com.shopflick.auth.User;
+import com.shopflick.auth.UserRepository;
 import com.shopflick.config.SecurityConfig;
+import java.time.Instant;
+import java.util.concurrent.atomic.AtomicInteger;
 import jakarta.servlet.http.Cookie;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,6 +17,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
@@ -18,8 +27,7 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 /**
  * Base for full-stack tests: real Spring context, in-memory H2 with the Flyway migrations, and
  * MockMvc through the whole filter chain (request id, security, CSRF). Every test starts with
- * empty tables, so tests never depend on each other. User and session-cookie helpers arrive
- * with Phase 2 (accounts).
+ * empty tables, so tests never depend on each other, and the clock is reset to the real time.
  *
  * <p>Use {@link #xsrf()} for unsafe requests, not Spring Security's {@code csrf()} post-processor:
  * that one swaps the CSRF repository inside the cached context, and later tests then stop
@@ -28,7 +36,11 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Import(TestClockConfig.class)
 public abstract class IntegrationTest {
+
+    public static final String PASSWORD = "Password1";
+    private static final AtomicInteger SEQ = new AtomicInteger();
 
     /** Tables filled by migrations (reference data) that survive between tests. */
     private static final List<String> REFERENCE_TABLES = List.of("FLYWAY_SCHEMA_HISTORY", "CATEGORIES");
@@ -39,8 +51,21 @@ public abstract class IntegrationTest {
     @Autowired
     protected JdbcTemplate jdbc;
 
+    @Autowired
+    protected MutableClock clock;
+
+    @Autowired
+    protected UserRepository userRepository;
+
+    @Autowired
+    protected JwtService jwtService;
+
+    @Autowired
+    protected PasswordEncoder passwordEncoder;
+
     @BeforeEach
     void cleanDatabase() {
+        clock.set(Instant.now());
         List<String> tables = jdbc.queryForList(
                 "SELECT table_name FROM information_schema.tables "
                         + "WHERE table_schema = 'PUBLIC' AND table_type = 'BASE TABLE'",
@@ -63,5 +88,27 @@ public abstract class IntegrationTest {
             request.addHeader("X-XSRF-TOKEN", token);
             return request;
         };
+    }
+
+    protected User createUser(Role role) {
+        return createUser("user" + SEQ.incrementAndGet() + "@example.com", role);
+    }
+
+    protected User createUser(String email, Role role) {
+        return userRepository.save(new User("Test " + role, email, passwordEncoder.encode(PASSWORD), role,
+                clock.instant().minusSeconds(60)));
+    }
+
+    /** A valid session cookie for {@code user}, as sign-in would set it. */
+    protected Cookie sessionFor(User user) {
+        return new Cookie(SessionCookies.NAME, jwtService.issue(user.getId()));
+    }
+
+    protected Cookie shopper() {
+        return sessionFor(createUser(Role.GENERAL));
+    }
+
+    protected Cookie admin() {
+        return sessionFor(createUser(Role.ADMIN));
     }
 }
