@@ -32,7 +32,7 @@ Maven is **not** needed: use the wrapper `./mvnw` (`mvnw.cmd` on Windows).
 ```bash
 git clone https://github.com/saras1122/shopflick-clonev2.git
 cd shopflick-clonev2
-cp .env.example .env            # then edit: set SHOPFLICK_JWT_SECRET and the admin email/password
+cp .env.example .env            # works as is on localhost; set your own secret and admin before sharing
 docker compose up --build       # first build takes a few minutes
 ```
 

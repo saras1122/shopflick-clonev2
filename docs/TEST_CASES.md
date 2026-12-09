@@ -33,17 +33,17 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-F0-01 | I | `GET /api/does-not-exist` → 404 `application/problem+json` with `code=NOT_FOUND`, `requestId` | F0-AC4 | |
-| TC-F0-02 | I | Malformed JSON body → 400 `VALIDATION_FAILED`, no stack trace | F0-AC4 | |
-| TC-F0-03 | I | Incoming `X-Request-Id` is echoed; when absent, one is generated; it appears in the captured log line | F0-AC9 | |
-| TC-F0-04 | I | `GET /actuator/health` → 200 `{"status":"UP"}` (guest sees no details) | F0-AC3 | |
-| TC-F0-05 | I | A non-public test endpoint → 401 problem JSON for a guest (deny-by-default) | F0-AC7 | |
-| TC-F0-06 | I | `POST` without `X-XSRF-TOKEN` → 403 `FORBIDDEN` | F0-AC7 | |
-| TC-F0-07 | I | `dev`: `/v3/api-docs` 200; `prod`: not available | F0-AC6 | |
-| TC-F0-08 | U | ArchUnit rules pass; a deliberately bad fixture (controller returning an entity) is detected | F0-AC8 | |
-| TC-F0-09 | I | `prod` profile fails to start without `SHOPFLICK_JWT_SECRET` or with one shorter than 32 bytes | F0-AC1 | |
-| TC-F0-10 | E | `docker compose up`: `/` → 200, `/api/auth/csrf` through the frontend origin → 204; data survives `down`/`up` | F0-AC5 | |
-| TC-F0-11 | — | Gate check: a throw-away PR with a failing test shows the `backend` job red and GitHub blocks the merge; `main` rejects a direct push | F0-AC2 | |
+| TC-F0-01 | I | Signed in: `GET /api/does-not-exist` → 404 `application/problem+json` with `code=NOT_FOUND`, `requestId` | F0-AC4 | `ErrorHandlingIntegrationTest` |
+| TC-F0-02 | I | Malformed JSON body → 400 `VALIDATION_FAILED`, no stack trace | F0-AC4 | `ErrorHandlingIntegrationTest` |
+| TC-F0-03 | I | Incoming `X-Request-Id` is echoed; when absent, one is generated; it appears in the captured log line | F0-AC9 | `RequestIdIntegrationTest` |
+| TC-F0-04 | I | `GET /actuator/health` → 200 `{"status":"UP"}` (guest sees no details) | F0-AC3 | `ActuatorIntegrationTest` |
+| TC-F0-05 | I | A non-public test endpoint → 401 problem JSON for a guest (deny-by-default) | F0-AC7 | `SecurityIntegrationTest` |
+| TC-F0-06 | I | `POST` without `X-XSRF-TOKEN` → 403 `FORBIDDEN` | F0-AC7 | `SecurityIntegrationTest` |
+| TC-F0-07 | I | `dev`: `/v3/api-docs` 200; `prod`: not available | F0-AC6 | `DevProfileIntegrationTest`, `ProdProfileIntegrationTest` |
+| TC-F0-08 | U | ArchUnit rules pass; a deliberately bad fixture (controller returning an entity) is detected | F0-AC8 | `ArchitectureTest` |
+| TC-F0-09 | I | `prod` profile fails to start without `SHOPFLICK_JWT_SECRET` or with one shorter than 32 bytes | F0-AC1 | `StartupValidationTest` |
+| TC-F0-10 | E | `docker compose up`: `/` → 200, `/api/auth/csrf` through the frontend origin → 204; data survives `down`/`up` | F0-AC5 | `e2e/smoke.spec.ts` + CI `docker` job |
+| TC-F0-11 | — | Gate check: a throw-away PR with a failing test shows the `backend` job red and GitHub blocks the merge; `main` rejects a direct push | F0-AC2 | branch protection (manual check after merge) |
 
 ## 2. Accounts and sessions (Phase 2)
 

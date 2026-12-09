@@ -192,6 +192,8 @@ stateDiagram-v2
 | Unsupported image type | 415 | `UNSUPPORTED_MEDIA_TYPE` |
 | Login lockout | 429 | `TOO_MANY_ATTEMPTS` (+ `Retry-After`) |
 | `DataIntegrityViolationException` on a unique key (race) | 409 | mapped by constraint name (e.g. `uk_users_email` → `EMAIL_TAKEN`) |
+| Other framework errors (no route, wrong method, wrong media type) | 404 / 405 / 406 / 415 | `NOT_FOUND`, `METHOD_NOT_ALLOWED`, `NOT_ACCEPTABLE`, `UNSUPPORTED_MEDIA_TYPE`; any other 4xx → `BAD_REQUEST` |
+| `DataIntegrityViolationException` with an unknown constraint | 409 | `CONFLICT` |
 | Anything else | 500 | `INTERNAL_ERROR` (no stack trace in the body; logged with `requestId`) |
 
 ## 4. Frontend design ([ADR-0007](adr/0007-frontend-data-fetching.md))

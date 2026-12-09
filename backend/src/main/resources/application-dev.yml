@@ -1,0 +1,23 @@
+# Local development. These defaults are for your machine only, never for a shared server.
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.shopflick: DEBUG
+
+shopflick:
+  auth:
+    jwt-secret: ${SHOPFLICK_JWT_SECRET:dev-only-secret-not-for-real-use-0123456789}
+    cookie-secure: ${SHOPFLICK_COOKIE_SECURE:false}

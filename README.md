@@ -21,12 +21,14 @@ ShopFlick is a single-store web shop for consumer electronics and shoes, priced 
 - **Shoppers:** sign up and sign in, keep a cart that respects stock, check out with shipping details (no online payment), track orders (On Shipping / Delivered / Cancelled), cancel a pending order, reset a forgotten password.
 - **Admins:** manage users and roles, products and images, order status, and see sales, city, category and revenue analytics.
 
-## Quick start (once Phase 1 is done)
+## Quick start
 
 ```bash
-cp .env.example .env        # set SHOPFLICK_JWT_SECRET and the admin email/password
+cp .env.example .env        # works as is on localhost; set your own secret before sharing
 docker compose up --build   # then open http://localhost:3000
 ```
+
+Without Docker: `cd backend && ./mvnw spring-boot:run` and, in another terminal, `cd frontend && npm ci && npm run dev`.
 
 Details, local development without Docker, and tests: [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md).
 

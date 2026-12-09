@@ -11,7 +11,7 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | Phase | Issue | Tasks | ✅ | 🔄/👀 | ⏳ | ⛔ | Status |
 |---|---|---|---|---|---|---|---|
 | 0. Analysis and plan | [#1](https://github.com/saras1122/shopflick-clonev2/issues/1) | 8 | 8 | 0 | 0 | 0 | ✅ PR [#11](https://github.com/saras1122/shopflick-clonev2/pull/11) |
-| 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 0 | 0 | 12 | 0 | ⏳ Next |
+| 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 0 | 12 | 0 | 0 | 👀 PR [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) |
 | 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 0 | 0 | 0 | 10 | ⛔ Phase 1 |
 | 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 0 | 0 | 0 | 11 | ⛔ Phase 1 |
 | 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 0 | 0 | 0 | 7 | ⛔ Phases 2, 3 |
@@ -41,18 +41,18 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T1.01 | BE | Spring Boot 4.2 project, profiles, `AppProperties` | ⏳ | | |
-| T1.02 | BE | Problem-details error handling, `PageResponse` | ⏳ | | |
-| T1.03 | BE | Request id filter, logging config | ⏳ | | |
-| T1.04 | BE | Security skeleton, CSRF, headers | ⏳ | | |
-| T1.05 | BE | Actuator, springdoc (dev), `Clock` | ⏳ | | |
-| T1.06 | DB | H2 + Flyway per profile | ⏳ | | Q15 |
-| T1.07 | QA | Integration test base, ArchUnit, JaCoCo gate | ⏳ | | |
-| T1.08 | FE | Next.js 16 app, Tailwind tokens, test tooling, rewrites | ⏳ | | |
-| T1.09 | FE | `api.ts`, providers, layout shell, 404, `QueryState` | ⏳ | | |
-| T1.10 | INF | Dockerfiles, Compose, `.env.example` | ⏳ | | |
-| T1.11 | INF | CI workflow + required checks | ⏳ | | |
-| T1.12 | DOC | Verify DEVELOPER_GUIDE on a clean clone | ⏳ | | |
+| T1.01 | BE | Spring Boot 4.2 project, profiles, `AppProperties` | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | oauth2 resource-server starter moves to T2.03 (first use) |
+| T1.02 | BE | Problem-details error handling, `PageResponse` | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | adds generic codes METHOD_NOT_ALLOWED, NOT_ACCEPTABLE, BAD_REQUEST, CONFLICT |
+| T1.03 | BE | Request id filter, logging config | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
+| T1.04 | BE | Security skeleton, CSRF, headers | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
+| T1.05 | BE | Actuator, springdoc (dev), `Clock` | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
+| T1.06 | DB | H2 + Flyway per profile | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | Q15 |
+| T1.07 | QA | Integration test base, ArchUnit, JaCoCo gate | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | user/cookie helpers arrive with T2.03 |
+| T1.08 | FE | Next.js 16 app, Tailwind tokens, test tooling, rewrites | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
+| T1.09 | FE | `api.ts`, providers, layout shell, 404, `QueryState` | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
+| T1.10 | INF | Dockerfiles, Compose, `.env.example` | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | |
+| T1.11 | INF | CI workflow + required checks | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | make the three jobs required once CI is green on the PR |
+| T1.12 | DOC | Verify DEVELOPER_GUIDE on a clean clone | 👀 | [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) | Docker stack verified by the CI `docker` job (Docker Desktop did not start locally) |
 
 ### Phase 2: Accounts and sessions (#3)
 
@@ -204,3 +204,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 |---|---|
 | 2026-12-09 | Tracker created with Phase 0. Phases 1–9 blocked on plan approval |
 | 2026-12-09 | Plan approved, open-question defaults accepted; Phase 1 unblocked |
+| 2026-12-09 | Phase 1 implemented on `feat/2-foundation`, PR #12 in review |

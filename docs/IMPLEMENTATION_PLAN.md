@@ -81,7 +81,7 @@ Phases 2 and 3 can run in parallel after Phase 1, and so can Phases 6 and 5. Est
 
 | Task | Tag | Description | Depends | AC |
 |---|---|---|---|---|
-| T1.01 | BE | Spring Boot 4.2 project: `pom.xml` (webmvc, data-jpa, flyway, security, oauth2-resource-server, validation, actuator, h2, springdoc 3.2.1; test starters; JaCoCo 0.8.16; ArchUnit 1.5.1), Maven wrapper, `ShopflickApplication`, profiles `dev`/`test`/`prod`, `AppProperties` (`@ConfigurationProperties` + `@Validated`; fails start-up on a missing or short JWT secret outside dev/test) | — | F0-AC1 |
+| T1.01 | BE | Spring Boot 4.2 project: `pom.xml` (webmvc, data-jpa, flyway, security, validation, actuator, h2console, h2, springdoc 3.2.1; test starters; JaCoCo 0.8.16; ArchUnit 1.5.1; the oauth2 resource-server starter is added in T2.03, where it is first used), Maven wrapper, `ShopflickApplication`, profiles `dev`/`test`/`prod`, `AppProperties` (`@ConfigurationProperties` + `@Validated`; fails start-up on a missing or short JWT secret outside dev/test) | — | F0-AC1 |
 | T1.02 | BE | `common`: `ApiException`, `ErrorCode`, `GlobalExceptionHandler` (RFC 9457 with `code` + `requestId` + `errors[]`), `PageResponse`, 404 problem for unknown `/api/**`, constraint-name → error-code mapping | T1.01 | F0-AC4 |
 | T1.03 | BE | `RequestIdFilter` (MDC, response header), Logback config (text in dev, JSON in prod), no bodies logged | T1.01 | F0-AC9 |
 | T1.04 | BE | `SecurityConfig` skeleton: stateless, deny-by-default, problem-JSON 401/403 entry points, `CookieCsrfTokenRepository`, `GET /api/auth/csrf`, security headers | T1.02 | F0-AC7 |
@@ -110,7 +110,7 @@ Phases 2 and 3 can run in parallel after Phase 1, and so can Phases 6 and 5. Est
 |---|---|---|---|---|
 | T2.01 | DB | `V1__users.sql` | T1.06 | F1-AC3 |
 | T2.02 | BE | `User` entity, `UserRepository`, `AuthService.register` (trim/lower-case email, BCrypt(10), role GENERAL, duplicate → 409 incl. race via `uk_users_email`), `RegisterRequest` with `@PasswordsMatch` class-level constraint | T2.01 | F1-AC1…6 |
-| T2.03 | BE | `JwtService` (Nimbus HS256 encode/decode, `sub`, `iat`, `exp` = 8 h), `SessionCookies` (set/clear with identical attributes), `CookieBearerTokenResolver`, `SessionUserConverter` (loads user; rejects missing user or `iat` < `password_changed_at`) | T2.02 | F1-AC8, F1-AC11 |
+| T2.03 | BE | Add `spring-boot-starter-security-oauth2-resource-server`. `JwtService` (Nimbus HS256 encode/decode, `sub`, `iat`, `exp` = 8 h), `SessionCookies` (set/clear with identical attributes), `CookieBearerTokenResolver`, `SessionUserConverter` (loads user; rejects missing user or `iat` < `password_changed_at`) | T2.02 | F1-AC8, F1-AC11 |
 | T2.04 | BE | `AuthController`: register, login, logout, me. `UserDto` only (no hash) | T2.03 | F1-AC1, F1-AC8, F1-AC9, F1-AC12, F1-AC14 |
 | T2.05 | BE | `LoginAttemptService` (Caffeine, bounded, 5 failures / 15 min, `Retry-After`) | T2.04 | F1-AC10 |
 | T2.06 | BE | `AdminBootstrap` (`ApplicationRunner`, idempotent, password from env, never logged) | T2.02 | F1-AC13 |

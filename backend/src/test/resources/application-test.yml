@@ -1,0 +1,11 @@
+# Automated tests: in-memory database, fixed secret, plain-http cookies.
+spring:
+  datasource:
+    url: jdbc:h2:mem:shopflick;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+shopflick:
+  auth:
+    jwt-secret: test-only-secret-0123456789-abcdefghij
+    cookie-secure: false

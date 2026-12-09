@@ -1,0 +1,10 @@
+# Docker / production. SHOPFLICK_JWT_SECRET is required (>= 32 bytes) or start-up fails.
+spring:
+  datasource:
+    url: ${SHOPFLICK_DB_URL:jdbc:h2:file:/data/db/shopflick}
+
+logging:
+  structured:
+    format:
+      # One JSON object per line, MDC (requestId) included.
+      console: ecs
