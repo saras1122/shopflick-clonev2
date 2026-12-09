@@ -13,7 +13,7 @@ ShopFlick is a single-store web shop for consumer electronics and shoes, priced 
 
 ## Status
 
-**Phases 1–9 are built; `v2.0.0` waits for the owner's acceptance** ([release readiness](docs/RELEASE_READINESS.md)). What changed for users is in [docs/CHANGES_FROM_V1.md](docs/CHANGES_FROM_V1.md); progress is tracked in [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md).
+**`v2.0.0` is released (2026-12-10): phases 1–9 are built and accepted** ([release readiness](docs/RELEASE_READINESS.md)). What changed for users is in [docs/CHANGES_FROM_V1.md](docs/CHANGES_FROM_V1.md); progress is tracked in [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md).
 
 ## What it does
 

@@ -37,4 +37,8 @@ npx lighthouse http://localhost:3000/ --preset=desktop --only-categories=perform
 
 ## 4. Owner acceptance (T9.08)
 
+**Accepted by the owner on 2026-12-10:** deviations D1–D6 accepted, and the release approved without a separate checklist walk-through ([issue #10](https://github.com/saras1122/shopflick-clonev2/issues/10)). `v2.0.0-rc.1` and `v2.0.0` were tagged from the merge of this phase.
+
+The procedure, for later releases:
+
 Walk through the [release acceptance checklist](TEST_CASES.md#10-release-acceptance-checklist) on `v2.0.0-rc.1`, try sign-in, add to cart, checkout and order history with NVDA (D3), and accept or reject D1–D6. After that, `v2.0.0` is tagged.

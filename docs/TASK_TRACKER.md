@@ -19,8 +19,8 @@ _Last updated: 2026-12-10, by the Phase 9 PR._
 | 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 8 | 0 | 0 | 0 | ✅ PR [#19](https://github.com/saras1122/shopflick-clonev2/pull/19) |
 | 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 6 | 0 | 0 | 0 | ✅ PR [#20](https://github.com/saras1122/shopflick-clonev2/pull/20) |
 | 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 5 | 0 | 0 | 0 | ✅ PR [#21](https://github.com/saras1122/shopflick-clonev2/pull/21) |
-| 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 0 | 6 | 2 | 0 | 👀 PR (Phase 9); T9.07 skipped, T9.08 owner |
-| **Total** | | **85** | **77** | **6** | **2** | **0** | |
+| 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 7 | 0 | 1 | 0 | ✅ PR [#22](https://github.com/saras1122/shopflick-clonev2/pull/22), `v2.0.0`; T9.07 not built (Q13) |
+| **Total** | | **85** | **84** | **0** | **1** | **0** | |
 
 ## 2. Tasks
 
@@ -150,14 +150,14 @@ _Last updated: 2026-12-10, by the Phase 9 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T9.01 | QA | Parity sweep (every matrix row → passing test) | 👀 | Phase 9 PR | |
-| T9.02 | QA | Accessibility audit | 👀 | Phase 9 PR | |
-| T9.03 | QA | Security review, authorization matrix, scanning | 👀 | Phase 9 PR | |
-| T9.04 | QA | Performance (k6, Lighthouse) | 👀 | Phase 9 PR | |
-| T9.05 | INF | Backup/restore drill, release image tagging | 👀 | Phase 9 PR | Q16 |
-| T9.06 | DOC | Final docs, CHANGES_FROM_V1 | 👀 | Phase 9 PR | |
+| T9.01 | QA | Parity sweep (every matrix row → passing test) | ✅ | #22 | |
+| T9.02 | QA | Accessibility audit | ✅ | #22 | |
+| T9.03 | QA | Security review, authorization matrix, scanning | ✅ | #22 | |
+| T9.04 | QA | Performance (k6, Lighthouse) | ✅ | #22 | |
+| T9.05 | INF | Backup/restore drill, release image tagging | ✅ | #22 | Q16 |
+| T9.06 | DOC | Final docs, CHANGES_FROM_V1 | ✅ | #22 | |
 | T9.07 | BE | Optional v1 data importer (F12) | ⏳ | | Not built: Q13 = no (deviation D6) |
-| T9.08 | — | Owner acceptance, tag `v2.0.0` | ⏳ | | Owner walks [RELEASE_READINESS](RELEASE_READINESS.md) |
+| T9.08 | — | Owner acceptance, tag `v2.0.0` | ✅ | #22 | Accepted 2026-12-10 ([RELEASE_READINESS §4](RELEASE_READINESS.md#4-owner-acceptance-t908)) |
 
 ## 3. Open questions status
 
@@ -219,3 +219,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | Phase 8 (password reset) in review on `feat/9-password-reset` |
 | 2026-12-10 | PR #21 merged; Phase 8 done |
 | 2026-12-10 | Phase 9 (hardening and release) in review on `chore/10-hardening-release` |
+| 2026-12-10 | Owner accepted deviations D1–D6; PR #22 merged; `v2.0.0-rc.1` and `v2.0.0` tagged |
