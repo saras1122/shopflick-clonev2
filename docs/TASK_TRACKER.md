@@ -12,8 +12,8 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 |---|---|---|---|---|---|---|---|
 | 0. Analysis and plan | [#1](https://github.com/saras1122/shopflick-clonev2/issues/1) | 8 | 8 | 0 | 0 | 0 | ✅ PR [#11](https://github.com/saras1122/shopflick-clonev2/pull/11) |
 | 1. Foundation | [#2](https://github.com/saras1122/shopflick-clonev2/issues/2) | 12 | 12 | 0 | 0 | 0 | ✅ PR [#12](https://github.com/saras1122/shopflick-clonev2/pull/12) |
-| 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 0 | 10 | 0 | 0 | 👀 PR [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) |
-| 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 0 | 0 | 0 | 11 | ⛔ Phase 1 |
+| 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 10 | 0 | 0 | 0 | ✅ PR [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) |
+| 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 0 | 11 | 0 | 0 | 👀 PR (Phase 3) |
 | 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 0 | 0 | 0 | 7 | ⛔ Phases 2, 3 |
 | 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 0 | 0 | 0 | 10 | ⛔ Phase 4 |
 | 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 2, 3 |
@@ -58,32 +58,32 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T2.01 | DB | `V1__users.sql` | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
-| T2.02 | BE | User entity, registration service | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | Q4 |
-| T2.03 | BE | JWT, session cookies, token resolver, user loader | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | Invalid tokens fall back to anonymous, so a stale cookie never blocks public routes |
-| T2.04 | BE | Auth controller (register, login, logout, me) | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
-| T2.05 | BE | Login lockout | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | Caffeine, 10,000 keys, sliding 15-min window |
-| T2.06 | BE | Admin bootstrap | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
-| T2.07 | FE | Session hooks, header Login/Logout | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
-| T2.08 | FE | Login and sign-up pages | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
-| T2.09 | FE | `proxy.ts` route guard | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
-| T2.10 | QA | TC-AUTH-01…22, E2E auth | 👀 | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | E2E runs in the CI docker job |
+| T2.01 | DB | `V1__users.sql` | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
+| T2.02 | BE | User entity, registration service | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | Q4 |
+| T2.03 | BE | JWT, session cookies, token resolver, user loader | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | Invalid tokens fall back to anonymous, so a stale cookie never blocks public routes |
+| T2.04 | BE | Auth controller (register, login, logout, me) | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
+| T2.05 | BE | Login lockout | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | Caffeine, 10,000 keys, sliding 15-min window |
+| T2.06 | BE | Admin bootstrap | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
+| T2.07 | FE | Session hooks, header Login/Logout | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
+| T2.08 | FE | Login and sign-up pages | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
+| T2.09 | FE | `proxy.ts` route guard | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | |
+| T2.10 | QA | TC-AUTH-01…22, E2E auth | ✅ | [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) | E2E runs in the CI docker job |
 
 ### Phase 3: Catalogue and storefront (#4)
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T3.01 | DB | `V2`–`V4` categories, images, products | ⛔ | | |
-| T3.02 | BE | Catalogue entities, search service | ⛔ | | |
-| T3.03 | BE | Catalogue controller C1–C4 | ⛔ | | |
-| T3.04 | BE | Image storage + `GET /api/images/{id}` | ⛔ | | Q6 |
-| T3.05 | BE | Demo catalogue seeder + seed picker | ⛔ | | Q7 |
-| T3.06 | FE | Header, footer, search box, fonts, formatters | ⛔ | | Q9 |
-| T3.07 | FE | Home page sections | ⛔ | | Q8 |
-| T3.08 | FE | Product card, product browser, shop/search pages | ⛔ | | |
-| T3.09 | FE | Product page | ⛔ | | Q10, Q11 |
-| T3.10 | FE | v1 route compatibility, 404 | ⛔ | | |
-| T3.11 | QA | TC-CAT, TC-UI, E2E browse, axe, e2e CI job | ⛔ | | |
+| T3.01 | DB | `V2`–`V4` categories, images, products | 👀 | Phase 3 PR | |
+| T3.02 | BE | Catalogue entities, search service | 👀 | Phase 3 PR | |
+| T3.03 | BE | Catalogue controller C1–C4 | 👀 | Phase 3 PR | |
+| T3.04 | BE | Image storage + `GET /api/images/{id}` | 👀 | Phase 3 PR | Q6 |
+| T3.05 | BE | Demo catalogue seeder + seed picker | 👀 | Phase 3 PR | Q7 |
+| T3.06 | FE | Header, footer, search box, fonts, formatters | 👀 | Phase 3 PR | Q9 |
+| T3.07 | FE | Home page sections | 👀 | Phase 3 PR | Q8 |
+| T3.08 | FE | Product card, product browser, shop/search pages | 👀 | Phase 3 PR | |
+| T3.09 | FE | Product page | 👀 | Phase 3 PR | Q10, Q11 |
+| T3.10 | FE | v1 route compatibility, 404 | 👀 | Phase 3 PR | |
+| T3.11 | QA | TC-CAT, TC-UI, E2E browse, axe, e2e CI job | 👀 | Phase 3 PR | |
 
 ### Phase 4: Cart (#5)
 

@@ -1,9 +1,24 @@
-/** Placeholder home page for the foundation phase. The real home page (F3) replaces it in Phase 3. */
+import { BannerCarousel } from "@/components/home/BannerCarousel";
+import { CategoryStrip } from "@/components/home/CategoryStrip";
+import { PromoBlock } from "@/components/home/PromoBlock";
+import { TopShoes, TrendingShoes } from "@/components/home/ShoeSections";
+import { Testimonials } from "@/components/home/Testimonials";
+import promo1 from "@/assets/home/promo-1.jpg";
+import promo2 from "@/assets/home/promo-2.jpg";
+import { promos } from "@/content/marketing";
+
+/** Home (F3-AC8…13), sections in v1's order. */
 export default function HomePage() {
   return (
-    <section className="mx-auto max-w-3xl px-4 py-16 text-center">
-      <h1 className="font-display text-4xl font-bold">Welcome to ShopFlick</h1>
-      <p className="mt-4 text-muted">The new ShopFlick is being built. The catalogue opens soon.</p>
-    </section>
+    <>
+      <h1 className="sr-only">ShopFlick: shop electronics, shoes and more</h1>
+      <BannerCarousel />
+      <CategoryStrip />
+      <PromoBlock promo={promos[0]} image={promo1} />
+      <PromoBlock promo={promos[1]} image={promo2} reverse />
+      <TopShoes />
+      <TrendingShoes />
+      <Testimonials />
+    </>
   );
 }

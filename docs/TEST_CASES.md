@@ -76,49 +76,49 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-CAT-01 | I | `/api/categories` → 13 in v1 order; `productCount` counts active products only; `imageUrl` from the newest active product; `null` when none | F2-AC1, F2-AC2 | |
-| TC-CAT-02 | I ⟲ | Categories endpoint issues exactly one SQL statement (Hibernate statistics; v1 was N+1) | F2-AC1 | |
-| TC-CAT-03 | I | Default list: active only, newest first, `size` 24, `PageResponse` fields | F2-AC5, F2-AC7 | |
-| TC-CAT-04 | I | One and several `category` params (OR) | F2-AC3 | |
-| TC-CAT-05 | I | `price_asc`, `price_desc`, `newest`; ties ordered by id desc | F2-AC5 | |
-| TC-CAT-06 | I | `q` matches a name substring, case-insensitive | F2-AC8 | |
-| TC-CAT-07 | I | `q` matches the category slug and label | F2-AC8 | |
-| TC-CAT-08 | I ⟲ | `q` = `%`, `_`, `\` matched literally; `(` gives no error (v1 regex crashed) | F2-AC8 | |
-| TC-CAT-09 | I | Empty `q` → all active products | F2-AC8 | |
-| TC-CAT-10 | I | `q` and `category` are AND-ed | F2-AC8 | |
-| TC-CAT-11 | I | `size=101`, `page=-1`, unknown `sort`, unknown category slug → 400 | F2-AC5, F2-AC7 | |
-| TC-CAT-12 | I | Archived products are excluded from list, search, category counts and recommendations | F2-AC18 | |
-| TC-CAT-13 | I | `/api/products/{id}`: active → detail with ordered images and description; archived → 404 for guest and shopper | F2-AC12, F2-AC18 | |
-| TC-CAT-14 | I | Unknown id → 404; malformed id `abc` → 404 (not 400/500) | F2-AC19 | |
-| TC-CAT-15 | I ⟲ | Recommendations: same category, never the product itself, ≤ limit, active only | F2-AC16 | |
-| TC-CAT-16 | I | `/api/images/{id}`: bytes, content type, `Cache-Control … immutable`, `ETag`; `If-None-Match` → 304; unknown → 404 | F8-AC5 | |
-| TC-CAT-17 | I | Seeder: `dev` seeds the demo catalogue; a restart adds nothing; `prod` without the flag seeds nothing | F2-AC17 | |
-| TC-CAT-18 | U | `LikeEscaper` escapes `%`, `_`, `\` | F2-AC8 | |
-| TC-CAT-19 | C | `ProductCard`: brand, name, `formatINR` price; MRP struck through only when higher; **Not Available** at stock 0 | F2-AC11 | |
-| TC-CAT-20 | C ⟲ | `ProductBrowser`: URL state (`category[]`, `sort`, `q`) read and written; "N results"; Load more appends; empty and error/retry states; filter drawer below lg; sort kept after a filter change | F2-AC3…7, F2-AC10 | |
-| TC-CAT-21 | C ⟲ | `SearchBox`: debounced 300 ms; `a&b` → `q=a%26b`; clearing → `/search`; keeps `category`/`sort` | F2-AC9 | |
-| TC-CAT-22 | C ⟲ | `ProductGallery`: thumbnail switches the image; zoom only with a fine pointer; lightbox on touch, Esc closes; description `"<b>x</b>"` renders literally; real description, not v1's hard-coded text | F2-AC12, F2-AC13 | |
-| TC-CAT-23 | C ⟲ | Product page: at stock 0 buttons are disabled and **Not Available** shows; delivery block text; recommended links are `/product/<id>` | F2-AC14…16 | |
-| TC-CAT-24 | E | Browse journey: home → category tile → add a second category → sort price ↑ → product → recommended product → search "air" → product → Back returns to the results with `q` intact | F2-AC3…16 | |
+| TC-CAT-01 | I | `/api/categories` → 13 in v1 order; `productCount` counts active products only; `imageUrl` from the newest active product; `null` when none | F2-AC1, F2-AC2 || `CatalogIntegrationTest` |
+| TC-CAT-02 | I ⟲ | Categories endpoint issues exactly one SQL statement (Hibernate statistics; v1 was N+1) | F2-AC1 || `CatalogIntegrationTest` |
+| TC-CAT-03 | I | Default list: active only, newest first, `size` 24, `PageResponse` fields | F2-AC5, F2-AC7 || `CatalogIntegrationTest` |
+| TC-CAT-04 | I | One and several `category` params (OR) | F2-AC3 || `CatalogIntegrationTest` |
+| TC-CAT-05 | I | `price_asc`, `price_desc`, `newest`; ties ordered by id desc | F2-AC5 || `CatalogIntegrationTest` |
+| TC-CAT-06 | I | `q` matches a name substring, case-insensitive | F2-AC8 || `CatalogIntegrationTest` |
+| TC-CAT-07 | I | `q` matches the category slug and label | F2-AC8 || `CatalogIntegrationTest` |
+| TC-CAT-08 | I ⟲ | `q` = `%`, `_`, `\` matched literally; `(` gives no error (v1 regex crashed) | F2-AC8 || `CatalogIntegrationTest` |
+| TC-CAT-09 | I | Empty `q` → all active products | F2-AC8 || `CatalogIntegrationTest` |
+| TC-CAT-10 | I | `q` and `category` are AND-ed | F2-AC8 || `CatalogIntegrationTest` |
+| TC-CAT-11 | I | `size=101`, `page=-1`, unknown `sort`, unknown category slug → 400 | F2-AC5, F2-AC7 || `CatalogIntegrationTest` |
+| TC-CAT-12 | I | Archived products are excluded from list, search, category counts and recommendations | F2-AC18 || `CatalogIntegrationTest` |
+| TC-CAT-13 | I | `/api/products/{id}`: active → detail with ordered images and description; archived → 404 for guest and shopper | F2-AC12, F2-AC18 || `CatalogIntegrationTest` |
+| TC-CAT-14 | I | Unknown id → 404; malformed id `abc` → 404 (not 400/500) | F2-AC19 || `CatalogIntegrationTest` |
+| TC-CAT-15 | I ⟲ | Recommendations: same category, never the product itself, ≤ limit, active only | F2-AC16 || `CatalogIntegrationTest` |
+| TC-CAT-16 | I | `/api/images/{id}`: bytes, content type, `Cache-Control … immutable`, `ETag`; `If-None-Match` → 304; unknown → 404 | F8-AC5 || `ImageIntegrationTest`, `ImageFormatTest` |
+| TC-CAT-17 | I | Seeder: `dev` seeds the demo catalogue; a restart adds nothing; `prod` without the flag seeds nothing | F2-AC17 || `CatalogSeederIntegrationTest` |
+| TC-CAT-18 | U | `LikeEscaper` escapes `%`, `_`, `\` | F2-AC8 || `CatalogRulesTest` |
+| TC-CAT-19 | C | `ProductCard`: brand, name, `formatINR` price; MRP struck through only when higher; **Not Available** at stock 0 | F2-AC11 || `ProductCard.test.tsx` |
+| TC-CAT-20 | C ⟲ | `ProductBrowser`: URL state (`category[]`, `sort`, `q`) read and written; "N results"; Load more appends; empty and error/retry states; filter drawer below lg; sort kept after a filter change | F2-AC3…7, F2-AC10 || `ProductBrowser.test.tsx` |
+| TC-CAT-21 | C ⟲ | `SearchBox`: debounced 300 ms; `a&b` → `q=a%26b`; clearing → `/search`; keeps `category`/`sort` | F2-AC9 || `SearchBox.test.tsx` |
+| TC-CAT-22 | C ⟲ | `ProductGallery`: thumbnail switches the image; zoom only with a fine pointer; lightbox on touch, Esc closes; description `"<b>x</b>"` renders literally; real description, not v1's hard-coded text | F2-AC12, F2-AC13 || `ProductView.test.tsx` (gallery) |
+| TC-CAT-23 | C ⟲ | Product page: at stock 0 buttons are disabled and **Not Available** shows; delivery block text; recommended links are `/product/<id>` | F2-AC14…16 || `ProductView.test.tsx` |
+| TC-CAT-24 | E | Browse journey: home → category tile → add a second category → sort price ↑ → product → recommended product → search "air" → product → Back returns to the results with `q` intact | F2-AC3…16 || `e2e/browse.spec.ts` |
 
 ## 4. Storefront UI (Phase 3)
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-UI-01 | C ⟲ | Header: HOME, ORDERS, CART, SHOES; SHOES → `/product-category?category=shoes` (v1 went to the admin panel) | F3-AC1, F3-AC2 | |
-| TC-UI-02 | C ⟲ | ADMIN link rendered only for an ADMIN session | F3-AC3 | |
-| TC-UI-03 | C | Mobile nav: opens drawer, traps focus, Esc closes, route change closes | F3-AC4 | |
-| TC-UI-04 | C | Footer links all resolve to existing routes; icons render | F3-AC5 | |
-| TC-UI-05 | C | Toaster announces through `aria-live` | F3-AC6 | |
-| TC-UI-06 | E | Unknown URL → 404 page with a link home | F3-AC7 | |
-| TC-UI-07 | C | `BannerCarousel`: 5 slides, advances every 12 s (fake timers), prev/next, pauses on hover/focus, no auto-advance under reduced motion | F3-AC8 | |
-| TC-UI-08 | C | `CategoryStrip`: categories with 0 products hidden; scroll buttons; correct links | F3-AC9 | |
-| TC-UI-09 | C | Promo blocks and testimonials render from `content/marketing.ts` | F3-AC10 | |
-| TC-UI-10 | C | "Top Shoes" shows at most 6 shoe cards | F3-AC11 | |
-| TC-UI-11 | C | "What's Trending" scroller renders shoes | F3-AC12 | |
-| TC-UI-12 | C | `useInView` animations are off under `prefers-reduced-motion` | F3-AC13 | |
-| TC-UI-13 | U | `formatINR(1299)` → `₹1,299.00`; `formatINR(1234567.5)` → `₹12,34,567.50`; `formatINR(0)` → `₹0.00` | F3-AC14 | |
-| TC-UI-14 | E | Every v1 path in [UI_DESIGN §2](UI_DESIGN.md#2-route-map) renders or redirects as specified (guests on guarded paths → login) | F3-AC15 | |
+| TC-UI-01 | C ⟲ | Header: HOME, ORDERS, CART, SHOES; SHOES → `/product-category?category=shoes` (v1 went to the admin panel) | F3-AC1, F3-AC2 || `SiteLayout.test.tsx` |
+| TC-UI-02 | C ⟲ | ADMIN link rendered only for an ADMIN session | F3-AC3 || `SiteLayout.test.tsx` |
+| TC-UI-03 | C | Mobile nav: opens drawer, traps focus, Esc closes, route change closes | F3-AC4 || `SiteLayout.test.tsx` |
+| TC-UI-04 | C | Footer links all resolve to existing routes; icons render | F3-AC5 || `SiteLayout.test.tsx` |
+| TC-UI-05 | C | Toaster announces through `aria-live` | F3-AC6 || `SiteLayout.test.tsx` |
+| TC-UI-06 | E | Unknown URL → 404 page with a link home | F3-AC7 || `e2e/browse.spec.ts`, `NotFoundView.test.tsx` |
+| TC-UI-07 | C | `BannerCarousel`: 5 slides, advances every 12 s (fake timers), prev/next, pauses on hover/focus, no auto-advance under reduced motion | F3-AC8 || `Home.test.tsx` |
+| TC-UI-08 | C | `CategoryStrip`: categories with 0 products hidden; scroll buttons; correct links | F3-AC9 || `Home.test.tsx` |
+| TC-UI-09 | C | Promo blocks and testimonials render from `content/marketing.ts` | F3-AC10 || `Home.test.tsx` |
+| TC-UI-10 | C | "Top Shoes" shows at most 6 shoe cards | F3-AC11 || `Home.test.tsx` |
+| TC-UI-11 | C | "What's Trending" scroller renders shoes | F3-AC12 || `Home.test.tsx` |
+| TC-UI-12 | C | `useInView` animations are off under `prefers-reduced-motion` | F3-AC13 || `Home.test.tsx` |
+| TC-UI-13 | U | `formatINR(1299)` → `₹1,299.00`; `formatINR(1234567.5)` → `₹12,34,567.50`; `formatINR(0)` → `₹0.00` | F3-AC14 || `format.test.ts` |
+| TC-UI-14 | E | Every v1 path in [UI_DESIGN §2](UI_DESIGN.md#2-route-map) renders or redirects as specified (guests on guarded paths → login) | F3-AC15 || `e2e/browse.spec.ts` (public paths + guest redirects; signed-in pages extend it in Phases 4–8) |
 
 ## 5. Cart (Phase 4)
 

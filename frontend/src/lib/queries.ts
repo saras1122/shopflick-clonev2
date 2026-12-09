@@ -1,9 +1,10 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, isApiError } from "./api";
+import { productsApiSearch, type BrowseState } from "./browse-params";
 import type { LoginInput, SignUpInput } from "./schemas";
-import type { UserDto } from "./types";
+import type { CategoryDto, PageResponse, ProductDetailDto, ProductSummaryDto, UserDto } from "./types";
 
 /**
  * Query keys and hooks (ARCHITECTURE §4). Every hook uses a key from queryKeys, so mutations can
@@ -11,7 +12,16 @@ import type { UserDto } from "./types";
  */
 export const queryKeys = {
   session: ["session"] as const,
+  categories: ["categories"] as const,
+  products: (state: BrowseState, size: number) => ["products", state, size] as const,
+  product: (id: string) => ["product", id] as const,
+  recommendations: (id: string) => ["recommendations", id] as const,
 };
+
+/** Page size of the shop and search pages (F2-AC7). */
+export const BROWSE_PAGE_SIZE = 24;
+
+const CATALOGUE_STALE_MS = 60_000;
 
 /** A5. Signed out is `null`, not an error. */
 export async function fetchSession(): Promise<UserDto | null> {
@@ -53,5 +63,52 @@ export function useLogout() {
       queryClient.clear();
       queryClient.setQueryData(queryKeys.session, null);
     },
+  });
+}
+
+/** C1. */
+export function useCategories() {
+  return useQuery({
+    queryKey: queryKeys.categories,
+    queryFn: () => api.get<CategoryDto[]>("/categories"),
+    staleTime: 5 * CATALOGUE_STALE_MS,
+  });
+}
+
+/** C2, one page at a time with "Load more" (F2-AC7). */
+export function useProductPages(state: BrowseState, size = BROWSE_PAGE_SIZE) {
+  return useInfiniteQuery({
+    queryKey: queryKeys.products(state, size),
+    queryFn: ({ pageParam }) => api.get<PageResponse<ProductSummaryDto>>(`/products${productsApiSearch(state, pageParam, size)}`),
+    initialPageParam: 0,
+    getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
+    staleTime: CATALOGUE_STALE_MS,
+  });
+}
+
+/** C2, the first page only: home page sections. */
+export function useProducts(state: BrowseState, size: number) {
+  return useQuery({
+    queryKey: queryKeys.products(state, size),
+    queryFn: () => api.get<PageResponse<ProductSummaryDto>>(`/products${productsApiSearch(state, 0, size)}`),
+    staleTime: CATALOGUE_STALE_MS,
+  });
+}
+
+/** C3. A 404 is not retried; the page shows the not-found view (F2-AC19). */
+export function useProduct(id: string) {
+  return useQuery({
+    queryKey: queryKeys.product(id),
+    queryFn: () => api.get<ProductDetailDto>(`/products/${encodeURIComponent(id)}`),
+    staleTime: CATALOGUE_STALE_MS,
+  });
+}
+
+/** C4. */
+export function useRecommendations(id: string) {
+  return useQuery({
+    queryKey: queryKeys.recommendations(id),
+    queryFn: () => api.get<ProductSummaryDto[]>(`/products/${encodeURIComponent(id)}/recommendations`),
+    staleTime: CATALOGUE_STALE_MS,
   });
 }

@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 test("home page renders and has no serious accessibility violations", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("link", { name: "ShopFlick" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "ShopFlick home" })).toBeVisible();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 });

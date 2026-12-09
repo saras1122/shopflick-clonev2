@@ -100,7 +100,7 @@ v1's brand text and link columns. Links go to `/`, `/product-category`, `/cart` 
 
 | Page | Pattern |
 |---|---|
-| Home | Banner → "Shop by category" strip → promo block 1 → "Top Shoes" grid (6) → promo block 2 → "What's Trending" scroller → "Happy Customers". Order as in v1 |
+| Home | Banner → "Shop by category" strip → promo block 1 → promo block 2 → "Top Shoes" grid (6) → "What's Trending" scroller → "Happy Customers". Order as in v1 (`Home.js`) |
 | Shop / search | Left filter column (Sort by: newest / price ↑ / price ↓; Category checkboxes), results header "N results", 2/3/4/5-column grid at sm/md/lg/xl |
 | Product | Gallery left (thumbnails vertical ≥ lg, horizontal below), info right: brand pill, name, category, selling price (large) and MRP struck through, Add to Cart (outline) + Buy (filled), **Delivery options** block (default text: "Free delivery on all orders · 15 days free return", Q11), Description, then "Recommended products" scroller |
 | Cart | Lines left, sticky summary right (stacked on mobile): Total quantity, Total price, **Proceed to checkout** |
