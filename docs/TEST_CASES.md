@@ -49,28 +49,28 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-AUTH-01 | I | Register valid → 201 `UserDto` (no password fields), no session cookie set | F1-AC1, F1-AC14 | |
-| TC-AUTH-02 | I ⟲ | Confirm ≠ password → 400 with `errors[confirmPassword]` | F1-AC2 | |
-| TC-AUTH-03 | I | Field table: blank / 101-char name, bad email, 7-char password, 73-byte password (25 Hindi chars) → 400 per field | F1-AC1, F1-AC5 | |
-| TC-AUTH-04 | I ⟲ | `"  Asha@Example.COM "` is stored as `asha@example.com`; sign-in with `ASHA@example.com` works | F1-AC3 | |
-| TC-AUTH-05 | I ⟲ | Duplicate email in different case → 409 `EMAIL_TAKEN` (v1 said `"error"`) | F1-AC4 | |
-| TC-AUTH-06 | K | Two simultaneous registrations with one email → exactly one 201 and one 409, no 500 | F1-AC4 | |
-| TC-AUTH-07 | I | Body `role: "ADMIN"` → user saved as `GENERAL` | F1-AC6 | |
-| TC-AUTH-08 | I | Login → 200; cookie `HttpOnly; SameSite=Lax; Path=/; Max-Age=28800`; `Secure` in `prod`, not in `dev` | F1-AC8 | |
-| TC-AUTH-09 | I ⟲ | Wrong password and unknown email → both 401 with identical bodies (ignoring `requestId`) | F1-AC8 | |
-| TC-AUTH-10 | I | `/me` with a valid cookie → 200 user; without one → 401 | F1-AC9 | |
-| TC-AUTH-11 | I ⟲ | Token 8 h + 1 s old (`MutableClock`) → 401 on `/api/cart` and `/me` (v1 let it through) | F1-AC11 | |
-| TC-AUTH-12 | I ⟲ | Tampered signature, `alg: none`, garbage cookie → 401, never 500 | F1-AC11 | |
-| TC-AUTH-13 | I | Token of a deleted user → 401 | F1-AC11 | |
-| TC-AUTH-14 | I | Token issued before `password_changed_at` → 401 | F1-AC11 | |
-| TC-AUTH-15 | I | 5 failures → 6th returns 429 + `Retry-After`; allowed again after 15 min; a success resets the count | F1-AC10 | |
-| TC-AUTH-16 | U | `LoginAttemptService` stays within its maximum size; entries expire | F1-AC10 | |
-| TC-AUTH-17 | I ⟲ | Logout → 204 and `Set-Cookie` with `Max-Age=0` and the same Path/SameSite/HttpOnly/Secure; afterwards `/me` → 401 | F1-AC12 | |
-| TC-AUTH-18 | I | `AdminBootstrap`: creates the admin when the env vars are set; a second run changes nothing; nothing when unset; an existing user with that email is left unchanged (warning logged) | F1-AC13 | |
-| TC-AUTH-19 | I ⟲ | No auth or user response contains `password`, `$2a$` or a JWT pattern (reflection over DTO records + response scan) | F1-AC14 | |
-| TC-AUTH-20 | C | `safeNext`: `/cart` kept; `//evil.com`, `https://evil.com`, `/\evil`, empty → `/` | F1-AC15 | |
-| TC-AUTH-21 | C | Login form: show/hide, field errors, 401 and 429 messages, redirect to `next`. Sign-up form: client-side mismatch, server 409 under email, success toast → `/login` | F1-AC1, F1-AC2, F1-AC4, F1-AC7, F1-AC8 | |
-| TC-AUTH-22 | E | Sign up → sign in → reload keeps the session → logout → Login shown → sign in as another user: no cart/orders from the first user | F1-AC7, F1-AC9, F1-AC12 | |
+| TC-AUTH-01 | I | Register valid → 201 `UserDto` (no password fields), no session cookie set | F1-AC1, F1-AC14 | `AuthIntegrationTest` |
+| TC-AUTH-02 | I ⟲ | Confirm ≠ password → 400 with `errors[confirmPassword]` | F1-AC2 | `AuthIntegrationTest` |
+| TC-AUTH-03 | I | Field table: blank / 101-char name, bad email, 7-char password, 73-byte password (25 Hindi chars) → 400 per field | F1-AC1, F1-AC5 | `AuthIntegrationTest` |
+| TC-AUTH-04 | I ⟲ | `"  Asha@Example.COM "` is stored as `asha@example.com`; sign-in with `ASHA@example.com` works | F1-AC3 | `AuthIntegrationTest` |
+| TC-AUTH-05 | I ⟲ | Duplicate email in different case → 409 `EMAIL_TAKEN` (v1 said `"error"`) | F1-AC4 | `AuthIntegrationTest` |
+| TC-AUTH-06 | K | Two simultaneous registrations with one email → exactly one 201 and one 409, no 500 | F1-AC4 | `AuthIntegrationTest` |
+| TC-AUTH-07 | I | Body `role: "ADMIN"` → user saved as `GENERAL` | F1-AC6 | `AuthIntegrationTest` |
+| TC-AUTH-08 | I | Login → 200; cookie `HttpOnly; SameSite=Lax; Path=/; Max-Age=28800`; `Secure` in `prod`, not in `dev` | F1-AC8 | `AuthIntegrationTest` |
+| TC-AUTH-09 | I ⟲ | Wrong password and unknown email → both 401 with identical bodies (ignoring `requestId`) | F1-AC8 | `AuthIntegrationTest` |
+| TC-AUTH-10 | I | `/me` with a valid cookie → 200 user; without one → 401 | F1-AC9 | `AuthIntegrationTest` |
+| TC-AUTH-11 | I ⟲ | Token 8 h + 1 s old (`MutableClock`) → 401 on `/api/cart` and `/me` (v1 let it through) | F1-AC11 | `AuthIntegrationTest` |
+| TC-AUTH-12 | I ⟲ | Tampered signature, `alg: none`, garbage cookie → 401, never 500 | F1-AC11 | `AuthIntegrationTest` |
+| TC-AUTH-13 | I | Token of a deleted user → 401 | F1-AC11 | `AuthIntegrationTest` |
+| TC-AUTH-14 | I | Token issued before `password_changed_at` → 401 | F1-AC11 | `AuthIntegrationTest` |
+| TC-AUTH-15 | I | 5 failures → 6th returns 429 + `Retry-After`; allowed again after 15 min; a success resets the count | F1-AC10 | `AuthIntegrationTest` |
+| TC-AUTH-16 | U | `LoginAttemptService` stays within its maximum size; entries expire | F1-AC10 | `LoginAttemptServiceTest` |
+| TC-AUTH-17 | I ⟲ | Logout → 204 and `Set-Cookie` with `Max-Age=0` and the same Path/SameSite/HttpOnly/Secure; afterwards `/me` → 401 | F1-AC12 | `AuthIntegrationTest` |
+| TC-AUTH-18 | I | `AdminBootstrap`: creates the admin when the env vars are set; a second run changes nothing; nothing when unset; an existing user with that email is left unchanged (warning logged) | F1-AC13 | `AdminBootstrapIntegrationTest` |
+| TC-AUTH-19 | I ⟲ | No auth or user response contains `password`, `$2a$` or a JWT pattern (reflection over DTO records + response scan) | F1-AC14 | `NoSecretsIntegrationTest` |
+| TC-AUTH-20 | C | `safeNext`: `/cart` kept; `//evil.com`, `https://evil.com`, `/\evil`, empty → `/` | F1-AC15 | `safe-next.test.ts` |
+| TC-AUTH-21 | C | Login form: show/hide, field errors, 401 and 429 messages, redirect to `next`. Sign-up form: client-side mismatch, server 409 under email, success toast → `/login` | F1-AC1, F1-AC2, F1-AC4, F1-AC7, F1-AC8 | `LoginForm.test.tsx`, `SignUpForm.test.tsx` |
+| TC-AUTH-22 | E | Sign up → sign in → reload keeps the session → logout → Login shown → sign in as another user: no cart/orders from the first user | F1-AC7, F1-AC9, F1-AC12 | `e2e/auth.spec.ts` |
 
 ## 3. Catalogue (Phase 3)
 
