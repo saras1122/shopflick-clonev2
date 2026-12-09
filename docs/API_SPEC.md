@@ -133,20 +133,20 @@ Validation for `ShippingDto` (O2): `fullName` 1–100; `email` valid, ≤ 254; `
 
 | # | Method & path | Request | Success | Errors |
 |---|---|---|---|---|
-| U1 | `GET /api/admin/users` | `q` (name/email contains), `page`, `size` (default 20) | `200` `PageResponse<UserDto>` (newest first) | `400` |
-| U2 | `PATCH /api/admin/users/{id}/role` | `{role}` | `200` `UserDto` | `400`, `404`, `409` SELF_ROLE_CHANGE, `409` LAST_ADMIN |
+| U1 | `GET /api/admin/users` | `q` (name/email contains, case-insensitive, ≤ 100), `page`, `size` (default 20, max 50) | `200` `PageResponse<UserDto>` (newest first) | `400` |
+| U2 | `PATCH /api/admin/users/{id}/role` | `{role}` | `200` `UserDto`; the role applies from that user's next request | `400`, `404`, `409` SELF_ROLE_CHANGE, `409` LAST_ADMIN (admin rows are locked, so two admins demoting each other leave one) |
 
 ### 6.2 Products and images
 
 | # | Method & path | Request | Success | Errors |
 |---|---|---|---|---|
-| P1 | `GET /api/admin/products` | `q`, `category`, `archived` (`true`/`false`/absent = all), `page`, `size` (default 24) | `200` `PageResponse<AdminProductDto>` (`ProductDetailDto` + `archived`, `updatedAt`) | `400` |
+| P1 | `GET /api/admin/products` | `q` (name/brand contains), `category` (one slug), `archived` (`true`/`false`/absent = all), `page`, `size` (default 24, max 100) | `200` `PageResponse<AdminProductDto>` (`ProductDetailDto` + `archived`, `version`, `updatedAt`; newest first) | `400` (also an unknown category) |
 | P2 | `GET /api/admin/products/{id}` | — | `200` `AdminProductDto` (archived included) | `404` |
-| P3 | `POST /api/admin/products` | `ProductRequest` | `201` `AdminProductDto` | `400`, `404` an image id does not exist |
-| P4 | `PUT /api/admin/products/{id}` | `ProductRequest` + `version` | `200` `AdminProductDto` | `400`, `404`, `409` CONCURRENT_UPDATE |
-| P5 | `POST /api/admin/products/{id}/archive` | — | `200` `AdminProductDto` | `404` |
+| P3 | `POST /api/admin/products` | `ProductRequest` | `201` `AdminProductDto` + `Location` | `400` (field errors; unknown `categorySlug`; an image listed twice), `404` an image id does not exist |
+| P4 | `PUT /api/admin/products/{id}` | `ProductRequest` + `version` | `200` `AdminProductDto` | `400`, `404`, `409` CONCURRENT_UPDATE (another admin saved, or a checkout took stock, since `version` was read) |
+| P5 | `POST /api/admin/products/{id}/archive` | — | `200` `AdminProductDto` (repeating it is harmless) | `404` |
 | P6 | `POST /api/admin/products/{id}/unarchive` | — | `200` `AdminProductDto` | `404` |
-| I1 | `POST /api/admin/images` | multipart `file` | `201` `{id, url, contentType, sizeBytes}` | `400` no file, `413` FILE_TOO_LARGE (> 5 MB), `415` UNSUPPORTED_MEDIA_TYPE (content is not JPEG/PNG/WebP) |
+| I1 | `POST /api/admin/images` | multipart `file` (one per request) | `201` `{id, url, contentType, sizeBytes}` + `Location` | `400` no file or an empty one, `413` FILE_TOO_LARGE (> 5 MB), `415` UNSUPPORTED_MEDIA_TYPE (content is not JPEG/PNG/WebP, whatever the name or declared type) |
 
 ```ts
 type ProductRequest = {
@@ -156,10 +156,12 @@ type ProductRequest = {
   imageIds: string[];    // 1–8, existing image ids, order = display order
   mrp: number;           // ≥ 0, ≤ 9,999,999.99
   sellingPrice: number;  // ≥ 0, ≤ mrp
-  stock: number;         // integer 0–1,000,000
-  description?: string;  // ≤ 4000
+  stock: number;         // integer 0–1,000,000 (1.5 is a 400, never rounded)
+  description?: string;  // ≤ 4000; blank means none
   version?: number;      // required on PUT
 };
+// Any other field (id, archived, createdAt…) is ignored. Prices are stored with two decimals.
+// Images nothing uses for 24 h are deleted by a daily job (T6.07).
 ```
 
 ### 6.3 Orders

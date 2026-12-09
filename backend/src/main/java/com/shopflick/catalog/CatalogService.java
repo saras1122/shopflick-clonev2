@@ -1,5 +1,6 @@
 package com.shopflick.catalog;
 
+import com.shopflick.common.LikeEscaper;
 import com.shopflick.auth.Role;
 import com.shopflick.auth.SessionUser;
 import com.shopflick.common.ApiException;

@@ -32,3 +32,15 @@ export async function signIn(page: Page, email: string) {
   await field(page, "Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Login" }).filter({ visible: true }).click();
 }
+
+/**
+ * The first admin from the stack's .env. CI copies .env.example, whose placeholder values are the
+ * defaults here; a local stack with other values sets E2E_ADMIN_EMAIL and E2E_ADMIN_PASSWORD.
+ */
+export async function signInAsAdmin(page: Page) {
+  await page.goto("/login");
+  await field(page, "Email").fill(process.env.E2E_ADMIN_EMAIL ?? "admin@example.com");
+  await field(page, "Password").fill(process.env.E2E_ADMIN_PASSWORD ?? "change-me-please");
+  await page.getByRole("button", { name: "Login" }).filter({ visible: true }).click();
+  await expect(page.getByRole("button", { name: "Logout" }).filter({ visible: true })).toBeVisible();
+}

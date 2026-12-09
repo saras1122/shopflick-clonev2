@@ -91,6 +91,28 @@ public class Product {
         this.updatedAt = now;
     }
 
+    public void unarchive(Instant now) {
+        this.archived = false;
+        this.updatedAt = now;
+    }
+
+    /** An admin edit (P4): every editable field at once; id, archived and createdAt never change here. */
+    public void update(Category category, String name, String brand, String description, BigDecimal mrp,
+            BigDecimal sellingPrice, int stock, List<UUID> imageIds, Instant now) {
+        this.category = category;
+        this.name = name;
+        this.brand = brand;
+        this.description = description;
+        this.mrp = mrp;
+        this.sellingPrice = sellingPrice;
+        this.stock = stock;
+        if (!this.imageIds.equals(imageIds)) {
+            this.imageIds.clear();
+            this.imageIds.addAll(imageIds);
+        }
+        this.updatedAt = now;
+    }
+
     public Long getId() {
         return id;
     }

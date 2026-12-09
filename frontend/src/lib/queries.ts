@@ -1,19 +1,31 @@
 "use client";
 
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { api, isApiError } from "./api";
 import { productsApiSearch, type BrowseState } from "./browse-params";
 import type { LoginInput, ShippingInput, SignUpInput } from "./schemas";
 import type {
+  AdminProductDto,
+  AdminProductFilters,
   CartDto,
   CategoryDto,
   CheckoutPreviewDto,
+  ImageDto,
   OrderDetailDto,
   OrderSummaryDto,
   OrderTab,
   PageResponse,
   ProductDetailDto,
+  ProductRequest,
   ProductSummaryDto,
+  Role,
   UserDto,
 } from "./types";
 
@@ -31,7 +43,13 @@ export const queryKeys = {
   checkoutPreview: ["checkout-preview"] as const,
   orders: (tab: OrderTab) => ["orders", tab] as const,
   order: (id: string) => ["order", id] as const,
+  adminUsers: (q: string, page: number) => ["admin-users", q, page] as const,
+  adminProducts: (filters: AdminProductFilters) => ["admin-products", filters] as const,
 };
+
+/** Page size of the admin users table (F7-AC6) and the admin product grid (F8-AC1). */
+export const ADMIN_USERS_PAGE_SIZE = 20;
+export const ADMIN_PRODUCTS_PAGE_SIZE = 24;
 
 /** Page size of the order history (F6-AC8). */
 export const ORDERS_PAGE_SIZE = 10;
@@ -235,4 +253,81 @@ export function useCancelOrder(id: string) {
       invalidateStock(queryClient);
     },
   });
+}
+
+/** U1 (F7-AC6). Keeps the previous page on screen while the next one loads. */
+export function useAdminUsers(q: string, page: number) {
+  return useQuery({
+    queryKey: queryKeys.adminUsers(q, page),
+    queryFn: () => {
+      const params = new URLSearchParams({ page: String(page), size: String(ADMIN_USERS_PAGE_SIZE) });
+      if (q) params.set("q", q);
+      return api.get<PageResponse<UserDto>>(`/admin/users?${params}`);
+    },
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** U2 (F7-AC5). The changed row is updated in every cached page. */
+export function useChangeRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, role }: { id: number; role: Role }) => api.patch<UserDto>(`/admin/users/${id}/role`, { role }),
+    onSuccess: (user) => {
+      queryClient.setQueriesData<PageResponse<UserDto>>({ queryKey: ["admin-users"] }, (old) =>
+        old ? { ...old, items: old.items.map((u) => (u.id === user.id ? user : u)) } : old,
+      );
+    },
+  });
+}
+
+/** P1 (F8-AC1). */
+export function useAdminProducts(filters: AdminProductFilters) {
+  return useQuery({
+    queryKey: queryKeys.adminProducts(filters),
+    queryFn: () => {
+      const params = new URLSearchParams({ page: String(filters.page), size: String(ADMIN_PRODUCTS_PAGE_SIZE) });
+      if (filters.q) params.set("q", filters.q);
+      if (filters.category) params.set("category", filters.category);
+      if (filters.archived) params.set("archived", filters.archived);
+      return api.get<PageResponse<AdminProductDto>>(`/admin/products?${params}`);
+    },
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** After a product changes, the admin grid and every storefront view ask again (F8-AC8). */
+function invalidateCatalogue(queryClient: QueryClient) {
+  for (const key of [["admin-products"], ["products"], ["product"], ["recommendations"], ["categories"], ["cart"]]) {
+    void queryClient.invalidateQueries({ queryKey: key });
+  }
+}
+
+/** P3 without `id`, P4 with it (F8-AC2, F8-AC3). */
+export function useSaveProduct() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, product }: { id?: number; product: ProductRequest }) =>
+      id === undefined
+        ? api.post<AdminProductDto>("/admin/products", product)
+        : api.put<AdminProductDto>(`/admin/products/${id}`, product),
+    onSuccess: () => invalidateCatalogue(queryClient),
+  });
+}
+
+/** P5/P6 (F8-AC9). */
+export function useSetArchived() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, archived }: { id: number; archived: boolean }) =>
+      api.post<AdminProductDto>(`/admin/products/${id}/${archived ? "archive" : "unarchive"}`),
+    onSuccess: () => invalidateCatalogue(queryClient),
+  });
+}
+
+/** I1 (F8-AC4): one file per request. */
+export function uploadImage(file: File): Promise<ImageDto> {
+  const body = new FormData();
+  body.append("file", file);
+  return api.post<ImageDto>("/admin/images", body);
 }

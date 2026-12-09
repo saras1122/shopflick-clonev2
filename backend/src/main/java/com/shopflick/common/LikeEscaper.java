@@ -1,4 +1,4 @@
-package com.shopflick.catalog;
+package com.shopflick.common;
 
 import java.util.Locale;
 

@@ -1,4 +1,4 @@
-import type { CartDto, CartLineDto, CategoryDto, CheckoutPreviewDto, OrderDetailDto, OrderItemDto, OrderSummaryDto, PageResponse, ProductDetailDto, ProductSummaryDto } from "@/lib/types";
+import type { AdminProductDto, CartDto, CartLineDto, CategoryDto, CheckoutPreviewDto, OrderDetailDto, OrderItemDto, OrderSummaryDto, PageResponse, ProductDetailDto, ProductSummaryDto } from "@/lib/types";
 
 let nextId = 1;
 
@@ -129,4 +129,10 @@ export function checkoutPreview(overrides: Partial<CheckoutPreviewDto> = {}): Ch
     storeContact: { address: ["795 Fake Ave, Door 6", "Wonderland, CA 94107, USA"], email: "info@yourdomain.com", phones: ["+440 875369208"] },
     ...overrides,
   };
+}
+
+export const adminUser = { id: 99, name: "Meera Admin", email: "meera@example.com", role: "ADMIN", createdAt: "2026-12-01T10:00:00Z" };
+
+export function adminProduct(overrides: Partial<AdminProductDto> = {}): AdminProductDto {
+  return { ...detail(overrides), archived: false, version: 3, updatedAt: "2026-12-09T10:00:00Z", ...overrides };
 }

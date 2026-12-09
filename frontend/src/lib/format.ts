@@ -30,3 +30,10 @@ const dateTime = new Intl.DateTimeFormat("en-IN", {
 export function formatDateTime(iso: string): string {
   return dateTime.format(new Date(iso));
 }
+
+const longDate = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+
+/** A date written out in India, for example "9 December 2026" (admin users table, F7-AC4). */
+export function formatLongDate(iso: string): string {
+  return longDate.format(new Date(iso));
+}

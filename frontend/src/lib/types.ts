@@ -103,3 +103,25 @@ export type CheckoutPreviewDto = {
 
 /** One entry of an INSUFFICIENT_STOCK problem's `lines` (F5-AC5). */
 export type ShortageLine = { productId: number; name: string; requested: number; available: number };
+
+/** I1 response (F8-AC4). */
+export type ImageDto = { id: string; url: string; contentType: string; sizeBytes: number };
+
+/** P1–P6: a product as admins see it, archived ones included (F8). */
+export type AdminProductDto = ProductDetailDto & { archived: boolean; version: number; updatedAt: string };
+
+/** P3/P4 body. The server validates it again and decides everything it stores. */
+export type ProductRequest = {
+  name: string;
+  brand: string;
+  categorySlug: string;
+  imageIds: string[];
+  mrp: number;
+  sellingPrice: number;
+  stock: number;
+  description?: string;
+  version?: number;
+};
+
+/** P1 filters; `archived` absent means both. */
+export type AdminProductFilters = { q: string; category: string; archived: "" | "true" | "false"; page: number };

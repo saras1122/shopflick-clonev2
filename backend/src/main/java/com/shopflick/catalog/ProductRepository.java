@@ -38,6 +38,14 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
              WHERE INDEX(i) = 0 AND p.id IN :ids""")
     List<FirstImage> findFirstImages(@Param("ids") Collection<Long> ids);
 
+    /** Every image of each listed product, in display order (admin list, P1). */
+    @Query("""
+            SELECT new com.shopflick.catalog.ProductImageRow(p.id, i, INDEX(i))
+              FROM Product p JOIN p.imageIds i
+             WHERE p.id IN :ids
+             ORDER BY p.id, INDEX(i)""")
+    List<ProductImageRow> findImageRows(@Param("ids") Collection<Long> ids);
+
     /**
      * Takes {@code quantity} units in one conditional statement (F5-AC7): 1 row when the product is active
      * and has enough stock, 0 otherwise. Two buyers racing for the last unit cannot both get it.

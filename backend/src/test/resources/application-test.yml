@@ -17,6 +17,9 @@ shopflick:
     dir: target/test-images
   seed:
     demo: false
+  scheduling:
+    # Tests run scheduled jobs directly (OrphanImageCleanupTest).
+    enabled: false
 
 logging:
   level:

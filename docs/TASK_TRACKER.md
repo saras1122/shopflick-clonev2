@@ -15,12 +15,12 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | 2. Accounts and sessions | [#3](https://github.com/saras1122/shopflick-clonev2/issues/3) | 10 | 10 | 0 | 0 | 0 | ✅ PR [#13](https://github.com/saras1122/shopflick-clonev2/pull/13) |
 | 3. Catalogue and storefront | [#4](https://github.com/saras1122/shopflick-clonev2/issues/4) | 11 | 11 | 0 | 0 | 0 | ✅ PR [#14](https://github.com/saras1122/shopflick-clonev2/pull/14) |
 | 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 7 | 0 | 0 | 0 | ✅ PR [#17](https://github.com/saras1122/shopflick-clonev2/pull/17) |
-| 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 0 | 10 | 0 | 0 | 👀 PR (Phase 5) |
-| 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 2, 3 |
+| 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 10 | 0 | 0 | 0 | ✅ PR [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) |
+| 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 0 | 8 | 0 | 0 | 👀 PR (Phase 6) |
 | 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 0 | 0 | 0 | 6 | ⛔ Phases 5, 6 |
 | 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 0 | 0 | 0 | 5 | ⛔ Phases 2, 5 |
 | 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 7, 8 |
-| **Total** | | **85** | **8** | **0** | **12** | **65** | |
+| **Total** | | **85** | **58** | **8** | **0** | **19** | |
 
 ## 2. Tasks
 
@@ -101,29 +101,29 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T5.01 | DB | `V6__orders.sql` | 👀 | Phase 5 PR | Q2 |
-| T5.02 | BE | Pricing, delivery, order-number and status policies | 👀 | Phase 5 PR | Q5 |
-| T5.03 | BE | Transactional `placeOrder` | 👀 | Phase 5 PR | Q1 |
-| T5.04 | BE | Checkout preview | 👀 | Phase 5 PR | |
-| T5.05 | BE | Order controller O2–O5, cancel | 👀 | Phase 5 PR | Q2 |
-| T5.06 | BE | Mail gateway + order confirmation | 👀 | Phase 5 PR | Q3 |
-| T5.07 | FE | Checkout page | 👀 | Phase 5 PR | Q8 |
-| T5.08 | FE | Order history tabs | 👀 | Phase 5 PR | |
-| T5.09 | FE | Order detail, cancel, confirmation | 👀 | Phase 5 PR | |
-| T5.10 | QA | TC-ORD-U, TC-ORD incl. concurrency, E2E checkout | 👀 | Phase 5 PR | |
+| T5.01 | DB | `V6__orders.sql` | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | Q2 |
+| T5.02 | BE | Pricing, delivery, order-number and status policies | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | Q5 |
+| T5.03 | BE | Transactional `placeOrder` | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | Q1 |
+| T5.04 | BE | Checkout preview | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | |
+| T5.05 | BE | Order controller O2–O5, cancel | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | Q2 |
+| T5.06 | BE | Mail gateway + order confirmation | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | Q3 |
+| T5.07 | FE | Checkout page | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | Q8 |
+| T5.08 | FE | Order history tabs | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | |
+| T5.09 | FE | Order detail, cancel, confirmation | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | |
+| T5.10 | QA | TC-ORD-U, TC-ORD incl. concurrency, E2E checkout | ✅ | [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) | |
 
 ### Phase 6: Admin: users and products (#7)
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T6.01 | BE | Admin users U1–U2 | ⛔ | | |
-| T6.02 | BE | Image upload I1 | ⛔ | | Q6 |
-| T6.03 | BE | Admin products P1–P6 | ⛔ | | Q12 |
-| T6.04 | FE | Admin layout and guard | ⛔ | | |
-| T6.05 | FE | All users page | ⛔ | | |
-| T6.06 | FE | All products page, product form, image picker | ⛔ | | |
-| T6.07 | BE | Orphan image cleanup job | ⛔ | | |
-| T6.08 | QA | TC-ADM-U, TC-ADM-P, TC-IMG, E2E admin products | ⛔ | | |
+| T6.01 | BE | Admin users U1–U2 | 👀 | Phase 6 PR | |
+| T6.02 | BE | Image upload I1 | 👀 | Phase 6 PR | Q6 |
+| T6.03 | BE | Admin products P1–P6 | 👀 | Phase 6 PR | Q12 |
+| T6.04 | FE | Admin layout and guard | 👀 | Phase 6 PR | |
+| T6.05 | FE | All users page | 👀 | Phase 6 PR | |
+| T6.06 | FE | All products page, product form, image picker | 👀 | Phase 6 PR | |
+| T6.07 | BE | Orphan image cleanup job | 👀 | Phase 6 PR | |
+| T6.08 | QA | TC-ADM-U, TC-ADM-P, TC-IMG, E2E admin products | 👀 | Phase 6 PR | |
 
 ### Phase 7: Admin: orders and analytics (#8)
 
@@ -211,3 +211,5 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 | 2026-12-09 | Phase 4 (cart) in review on `feat/5-cart` |
 | 2026-12-09 | PR #17 merged; Phase 4 done; `v2.0.0-alpha.2` released (Phases 3–4) |
 | 2026-12-09 | Phase 5 (checkout and orders) in review on `feat/6-orders` |
+| 2026-12-09 | PR #18 merged; Phase 5 done (`v2.0.0-beta.1` follows Phase 7) |
+| 2026-12-09 | Phase 6 (admin users and products) in review on `feat/7-admin-users-products` |

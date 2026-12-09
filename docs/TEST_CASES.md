@@ -207,54 +207,54 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-ADM-U-01 | I ⟲ | `GET /api/admin/users`: guest 401, shopper 403, admin 200 (v1: any cookie) | F7-AC1 | |
-| TC-ADM-U-02 | I | 20 per page, newest first; search by name and by email | F7-AC6 | |
-| TC-ADM-U-03 | I ⟲ | No password hash in the response | F1-AC14 | |
-| TC-ADM-U-04 | I | GENERAL → ADMIN → 200; that user's next request already has admin access | F7-AC5 | |
-| TC-ADM-U-05 | I | Changing your own role → 409 `SELF_ROLE_CHANGE` | F7-AC5 | |
-| TC-ADM-U-06 | I | Demoting the last admin → 409 `LAST_ADMIN`; with 2 admins, demoting one works | F7-AC5 | |
-| TC-ADM-U-07 | I | Invalid role → 400; unknown user → 404 | F7-AC5 | |
-| TC-ADM-U-08 | C ⟲ | Admin layout: shopper sees "No access"; admin sees sidebar with name and ADMIN; `/admin-panel` → `all-users`; deep link `/admin-panel/profit` renders (v1 always redirected) | F7-AC2 | |
-| TC-ADM-U-09 | C | Users table columns; date shown as `9 December 2026`; role dialog confirm → mutation → row updates | F7-AC4 | |
-| TC-ADM-U-10 | E | Admin promotes a shopper → the shopper reloads and sees ADMIN; drawer works at 360 px | F7-AC3…5 | |
+| TC-ADM-U-01 | I ⟲ | `GET /api/admin/users`: guest 401, shopper 403, admin 200 (v1: any cookie) | F7-AC1 || `AdminSecurityIntegrationTest` (every `/api/admin/**` route, from the mappings) |
+| TC-ADM-U-02 | I | 20 per page, newest first; search by name and by email | F7-AC6 || `AdminUserIntegrationTest.listsTwentyNewestFirst`, `searchesNameAndEmailIgnoringCase` |
+| TC-ADM-U-03 | I ⟲ | No password hash in the response | F1-AC14 || `AdminUserIntegrationTest.neverReturnsPasswordHashes` |
+| TC-ADM-U-04 | I | GENERAL → ADMIN → 200; that user's next request already has admin access | F7-AC5 || `AdminUserIntegrationTest.aPromotionAppliesOnTheNextRequest` |
+| TC-ADM-U-05 | I | Changing your own role → 409 `SELF_ROLE_CHANGE` | F7-AC5 || `AdminUserIntegrationTest.adminsCannotChangeTheirOwnRole`, `RoleChangePolicyTest` |
+| TC-ADM-U-06 | I | Demoting the last admin → 409 `LAST_ADMIN`; with 2 admins, demoting one works | F7-AC5 || `AdminUserIntegrationTest.theLastAdminStays`, `AdminConcurrencyTest.twoAdminsDemotingEachOtherLeaveOneAdmin`, `RoleChangePolicyTest` |
+| TC-ADM-U-07 | I | Invalid role → 400; unknown user → 404 | F7-AC5 || `AdminUserIntegrationTest.badRolesAndUnknownUsers` |
+| TC-ADM-U-08 | C ⟲ | Admin layout: shopper sees "No access"; admin sees sidebar with name and ADMIN; `/admin-panel` → `all-users`; deep link `/admin-panel/profit` renders (v1 always redirected) | F7-AC2 || `AdminShell.test.tsx` (deep link checked with `all-products`; `/admin-panel/profit` arrives with its page in Phase 7) |
+| TC-ADM-U-09 | C | Users table columns; date shown as `9 December 2026`; role dialog confirm → mutation → row updates | F7-AC4 || `AllUsers.test.tsx` |
+| TC-ADM-U-10 | E | Admin promotes a shopper → the shopper reloads and sees ADMIN; drawer works at 360 px | F7-AC3…5 || `e2e/admin-users.spec.ts` |
 
 ### 7.2 Products
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-ADM-P-01 | I ⟲ | P1–P6: guest 401, shopper 403 (v1: permission check never awaited) | F7-AC1 | |
-| TC-ADM-P-02 | I | Create valid → 201 with images in the given order | F8-AC2 | |
-| TC-ADM-P-03 | I | Selling price > MRP → 400 (the DB check holds too) | F8-AC2 | |
-| TC-ADM-P-04 | I | Unknown category slug → 400 | F8-AC2 | |
-| TC-ADM-P-05 | I | Field table: name blank/201 chars, brand blank, 0 or 9 images, negative price, stock -1 or 1.5, description 4001 chars → 400 | F8-AC2, F8-AC10 | |
-| TC-ADM-P-06 | I | An unknown image id → 404 | F8-AC2 | |
-| TC-ADM-P-07 | I ⟲ | Mass assignment: `id`, `archived`, `createdAt` in the body are ignored | F8-AC2 | |
-| TC-ADM-P-08 | I | Update → 200; a stale `version` → 409 `CONCURRENT_UPDATE` | F8-AC3 | |
-| TC-ADM-P-09 | K | Two admins update one product at once → one 200, one 409 | F8-AC3 | |
-| TC-ADM-P-10 | I | Update an unknown product → 404 | F8-AC3 | |
-| TC-ADM-P-11 | I | Archive → hidden from C1/C2/C4, and C3 → 404 for shoppers; unarchive restores it | F8-AC9 | |
-| TC-ADM-P-12 | I | An archived product still appears in existing order details | F8-AC9 | |
-| TC-ADM-P-13 | I | P1 lists archived products with the flag; filters `q`, `category`, `archived` | F8-AC1 | |
-| TC-ADM-P-14 | C | `ProductForm` validation mirrors the server; server errors mapped to fields | F8-AC10 | |
-| TC-ADM-P-15 | C ⟲ | `ImagePicker`: choosing 3 files at once uploads all 3; choosing 10 keeps 8 and names the 2 skipped; wrong type/size gets a per-file message; remove works; first image is the thumbnail | F8-AC6 | |
-| TC-ADM-P-16 | C ⟲ | Thumbnail click opens the lightbox (v1's `DisplayImage` was empty); Esc closes; focus returns | F8-AC7 | |
-| TC-ADM-P-17 | C | After a save, product queries are invalidated (spy) | F8-AC8 | |
-| TC-ADM-P-18 | E | Create a product with 2 images → it shows in its category and in search → edit the price → the shop shows the new price → archive → gone from the shop | F8-AC1…9 | |
+| TC-ADM-P-01 | I ⟲ | P1–P6: guest 401, shopper 403 (v1: permission check never awaited) | F7-AC1 || `AdminSecurityIntegrationTest` |
+| TC-ADM-P-02 | I | Create valid → 201 with images in the given order | F8-AC2 || `AdminProductIntegrationTest.createsAProductWithImagesInOrder` |
+| TC-ADM-P-03 | I | Selling price > MRP → 400 (the DB check holds too) | F8-AC2 || `AdminProductIntegrationTest.sellingPriceAboveMrpIsRejected` |
+| TC-ADM-P-04 | I | Unknown category slug → 400 | F8-AC2 || `AdminProductIntegrationTest.anUnknownCategoryIsAFieldError` |
+| TC-ADM-P-05 | I | Field table: name blank/201 chars, brand blank, 0 or 9 images, negative price, stock -1 or 1.5, description 4001 chars → 400 | F8-AC2, F8-AC10 || `AdminProductIntegrationTest.badFieldsAreNamed` (15 cases), `missingFieldsAreNamed` |
+| TC-ADM-P-06 | I | An unknown image id → 404 | F8-AC2 || `AdminProductIntegrationTest.imagesMustExistAndNotRepeat` |
+| TC-ADM-P-07 | I ⟲ | Mass assignment: `id`, `archived`, `createdAt` in the body are ignored | F8-AC2 || `AdminProductIntegrationTest.onlyWhitelistedFieldsBind` |
+| TC-ADM-P-08 | I | Update → 200; a stale `version` → 409 `CONCURRENT_UPDATE` | F8-AC3 || `AdminProductIntegrationTest.updatesWithTheCurrentVersionOnly`, `aCheckoutTakingStockAlsoMakesAnOpenFormStale` |
+| TC-ADM-P-09 | K | Two admins update one product at once → one 200, one 409 | F8-AC3 || `AdminConcurrencyTest.twoAdminsSavingOneProductGetOneSuccessAndOneConflict` |
+| TC-ADM-P-10 | I | Update an unknown product → 404 | F8-AC3 || `AdminProductIntegrationTest.unknownProductsAre404` |
+| TC-ADM-P-11 | I | Archive → hidden from C1/C2/C4, and C3 → 404 for shoppers; unarchive restores it | F8-AC9 || `AdminProductIntegrationTest.archivingHidesFromTheShopAndUnarchivingRestores` |
+| TC-ADM-P-12 | I | An archived product still appears in existing order details | F8-AC9 || `AdminProductIntegrationTest.ordersStillShowArchivedProducts` |
+| TC-ADM-P-13 | I | P1 lists archived products with the flag; filters `q`, `category`, `archived` | F8-AC1 || `AdminProductIntegrationTest.listsEverythingWithFilters` |
+| TC-ADM-P-14 | C | `ProductForm` validation mirrors the server; server errors mapped to fields | F8-AC10 || `ProductForm.test.tsx` › ProductForm |
+| TC-ADM-P-15 | C ⟲ | `ImagePicker`: choosing 3 files at once uploads all 3; choosing 10 keeps 8 and names the 2 skipped; wrong type/size gets a per-file message; remove works; first image is the thumbnail | F8-AC6 || `ProductForm.test.tsx` › ImagePicker |
+| TC-ADM-P-16 | C ⟲ | Thumbnail click opens the lightbox (v1's `DisplayImage` was empty); Esc closes; focus returns | F8-AC7 || `ProductForm.test.tsx` › image preview |
+| TC-ADM-P-17 | C | After a save, product queries are invalidated (spy) | F8-AC8 || `ProductForm.test.tsx` › useSaveProduct |
+| TC-ADM-P-18 | E | Create a product with 2 images → it shows in its category and in search → edit the price → the shop shows the new price → archive → gone from the shop | F8-AC1…9 || `e2e/admin-products.spec.ts` |
 
 ### 7.3 Images
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-IMG-01 | I | Upload a valid JPEG, PNG and WebP → 201 `{id, url, contentType, sizeBytes}` | F8-AC4 | |
-| TC-IMG-02 | I | A text file named `.jpg` → 415 | F8-AC4 | |
-| TC-IMG-03 | I | GIF and SVG → 415 | F8-AC4 | |
-| TC-IMG-04 | I | Over 5 MB → 413 `FILE_TOO_LARGE` problem JSON | F8-AC4 | |
-| TC-IMG-05 | I | No file → 400 | F8-AC4 | |
-| TC-IMG-06 | I ⟲ | Guest 401, shopper 403 (v1 allowed anonymous uploads through the unsigned preset) | F7-AC1 | |
-| TC-IMG-07 | U | `ImageTypeSniffer` magic-byte table (JPEG `FFD8FF`, PNG `89504E47`, WebP `RIFF…WEBP`) | F8-AC4 | |
-| TC-IMG-08 | U | `FileSystemImageStorage`: the key is generated, never derived from the file name; `../../x` cannot escape the folder | F8-AC4 | |
-| TC-IMG-09 | I | Cleanup: unused images older than 24 h are deleted (file + row); images used by products or order items, and anything newer, are kept | T6.07 | |
-| TC-IMG-10 | I | Served with the stored content type and `X-Content-Type-Options: nosniff` | F8-AC5 | |
+| TC-IMG-01 | I | Upload a valid JPEG, PNG and WebP → 201 `{id, url, contentType, sizeBytes}` | F8-AC4 || `AdminImageIntegrationTest.acceptsJpegPngAndWebp` |
+| TC-IMG-02 | I | A text file named `.jpg` → 415 | F8-AC4 || `AdminImageIntegrationTest.textNamedJpgIsRejected` |
+| TC-IMG-03 | I | GIF and SVG → 415 | F8-AC4 || `AdminImageIntegrationTest.gifAndSvgAreRejected` |
+| TC-IMG-04 | I | Over 5 MB → 413 `FILE_TOO_LARGE` problem JSON | F8-AC4 || `AdminImageIntegrationTest.overFiveMegabytesIs413` |
+| TC-IMG-05 | I | No file → 400 | F8-AC4 || `AdminImageIntegrationTest.aMissingFileIs400` |
+| TC-IMG-06 | I ⟲ | Guest 401, shopper 403 (v1 allowed anonymous uploads through the unsigned preset) | F7-AC1 || `AdminSecurityIntegrationTest` |
+| TC-IMG-07 | U | `ImageTypeSniffer` magic-byte table (JPEG `FFD8FF`, PNG `89504E47`, WebP `RIFF…WEBP`) | F8-AC4 || `ImageFormatTest` |
+| TC-IMG-08 | U | `FileSystemImageStorage`: the key is generated, never derived from the file name; `../../x` cannot escape the folder | F8-AC4 || `ImageFormatTest.storageKeysCannotLeaveTheRoot`, `ImageIntegrationTest.storageKeysAreServerGenerated` |
+| TC-IMG-09 | I | Cleanup: unused images older than 24 h are deleted (file + row); images used by products or order items, and anything newer, are kept | T6.07 || `OrphanImageCleanupTest` |
+| TC-IMG-10 | I | Served with the stored content type and `X-Content-Type-Options: nosniff` | F8-AC5 || `AdminImageIntegrationTest.uploadsAreServedWithTheirTypeAndNosniff` |
 
 ### 7.4 Orders
 

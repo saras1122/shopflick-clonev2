@@ -28,10 +28,18 @@ spring:
   h2:
     console:
       enabled: false
+  servlet:
+    multipart:
+      # I1 (F8-AC4): one image of at most 5 MB. Anything larger is a 413 FILE_TOO_LARGE problem.
+      max-file-size: 5MB
+      max-request-size: 6MB
 
 server:
   port: ${PORT:8080}
   shutdown: graceful
+  tomcat:
+    # Read the rest of an oversized upload so the client gets the 413 problem, not a reset connection.
+    max-swallow-size: 10MB
   error:
     include-stacktrace: never
     include-message: never
@@ -71,6 +79,10 @@ shopflick:
     password: ${SHOPFLICK_ADMIN_PASSWORD:}
   images:
     dir: ${SHOPFLICK_IMAGE_DIR:./data/images}
+    cleanup-cron: "0 30 3 * * *"
+  scheduling:
+    # Background jobs (unused-image cleanup). Off in tests, which run the jobs directly.
+    enabled: true
   seed:
     demo: ${SHOPFLICK_SEED_DEMO:false}
   order:
