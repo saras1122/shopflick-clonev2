@@ -169,17 +169,22 @@ function AdminProductCard({ product, onEdit }: { product: AdminProductDto; onEdi
           )}
         </p>
         <div className="mt-auto flex gap-2 pt-2">
-          <button type="button" onClick={onEdit} className="rounded-full border border-gray-300 px-3 py-1 text-sm font-semibold hover:bg-gray-100">
-            Edit<span className="sr-only">: {product.name}</span>
+          <button
+            type="button"
+            onClick={onEdit}
+            aria-label={`Edit: ${product.name}`}
+            className="rounded-full border border-gray-300 px-3 py-1 text-sm font-semibold hover:bg-gray-100"
+          >
+            Edit
           </button>
           <button
             type="button"
             onClick={toggle}
             disabled={setArchived.isPending}
+            aria-label={`${product.archived ? "Unarchive" : "Archive"}: ${product.name}`}
             className="rounded-full border border-gray-300 px-3 py-1 text-sm font-semibold hover:bg-gray-100 disabled:opacity-60"
           >
             {product.archived ? "Unarchive" : "Archive"}
-            <span className="sr-only">: {product.name}</span>
           </button>
         </div>
       </div>

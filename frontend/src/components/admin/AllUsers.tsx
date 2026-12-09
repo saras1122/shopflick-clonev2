@@ -85,10 +85,10 @@ export function AllUsers() {
           <button
             type="button"
             onClick={() => setPending({ user, role })}
+            aria-label={`${role === "ADMIN" ? "Make admin" : "Make shopper"}: ${user.name}`}
             className="rounded-full border border-gray-300 px-3 py-1 font-semibold hover:bg-gray-100"
           >
             {role === "ADMIN" ? "Make admin" : "Make shopper"}
-            <span className="sr-only">: {user.name}</span>
           </button>
         );
       },
