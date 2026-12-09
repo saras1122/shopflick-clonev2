@@ -85,8 +85,10 @@ type OrderDetailDto = OrderSummaryDto & { items: OrderItemDto[]; shipping: Shipp
 | A3 | `POST /api/auth/login` | Public + CSRF | `{email, password}` | `200` `UserDto` + `Set-Cookie: SHOPFLICK_SESSION` | `400`, `401` BAD_CREDENTIALS ("Email or password is incorrect"), `429` TOO_MANY_ATTEMPTS + `Retry-After` |
 | A4 | `POST /api/auth/logout` | Public + CSRF | — | `204`, clears the cookie (same attributes, `Max-Age=0`) | — |
 | A5 | `GET /api/auth/me` | Public | — | `200` `UserDto` | `401` UNAUTHENTICATED |
-| A6 | `POST /api/auth/password-reset/request` | Public + CSRF | `{email}` | `202` `{message}`, always the same | `400` (malformed email only) |
-| A7 | `POST /api/auth/password-reset/confirm` | Public + CSRF | `{token, password, confirmPassword}` | `204` | `400` VALIDATION_FAILED, `400` INVALID_RESET_TOKEN |
+| A6 | `POST /api/auth/password-reset/request` | Public + CSRF | `{email}` | `202` `{message}`, always the same; a known email (at most 3 per hour) gets a link valid once for 30 min, and earlier unused links end | `400` (malformed email only) |
+| A7 | `POST /api/auth/password-reset/confirm` | Public + CSRF | `{token, password, confirmPassword}` | `204`, clears the session cookie; sessions issued before it get `401` | `400` VALIDATION_FAILED (same password rules as A2), `400` INVALID_RESET_TOKEN (unknown, expired or used) |
+
+A6 timing: a known email does a little more database work than an unknown one, and its mail is sent after the commit. The difference is small and is an accepted residual risk (F11, issue #9).
 
 Rules: emails are trimmed and lower-cased (F1-AC3). Unknown fields such as `role` are ignored (F1-AC6). Lockout: F1-AC10. Reset token: F11-AC2…7.
 

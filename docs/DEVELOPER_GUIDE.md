@@ -69,7 +69,7 @@ All configuration comes from environment variables. `.env.example` lists them wi
 | `SHOPFLICK_ORDER_DELIVERY_DAYS` | `5` | | Delivery estimate offset (F5-AC2) |
 | `SHOPFLICK_BUSINESS_ZONE` | `Asia/Kolkata` | | Zone for business dates and analytics |
 | `SHOPFLICK_APP_BASE_URL` | `http://localhost:3000` | | Base for links in emails |
-| `SHOPFLICK_MAIL_LOG_BODY` | `true` | | Log email bodies (and reset links) to the `MAIL` logger (Q3) |
+| `SHOPFLICK_MAIL_LOG_BODY` | `true` | | Log email bodies (and reset links) to the `MAIL` logger (Q3); with `false` only recipient (masked) and subject are logged. Reset tokens older than 7 days are deleted daily at 03:45 India time (`shopflick.password-reset.purge-cron`) |
 | `SHOPFLICK_STORE_CONTACT` | v1 text | | Contact block on the checkout page (Q8) |
 | `BACKEND_URL` | `http://localhost:8080` | Docker: `http://backend:8080` | **Frontend server only**: rewrite target for `/api/*` |
 
@@ -78,8 +78,8 @@ Profiles:
 | Profile | Database | Extras |
 |---|---|---|
 | `dev` | H2 file `./data` | Swagger UI `/swagger-ui.html`, H2 console `/h2-console`, demo seed, readable logs, `Secure` off |
-| `test` | H2 in-memory | `MutableClock`, `CapturingMailGateway` |
-| `e2e` | H2 file on a throw-away volume | Demo seed, `CapturingMailGateway` with `/api/test/mail` (this profile only) |
+| `test` | H2 in-memory | `MutableClock`; mail is checked with a spy on `MailGateway` |
+| `e2e` | Added to `prod` by `docker-compose.e2e.yml` (CI removes the volume afterwards) | `CapturingMailGateway` with `GET /api/test/mail?to=` (this profile only; never deploy with it) |
 | `prod` | H2 file `/data/db` | JSON logs, no Swagger or H2 console, secret required |
 
 ## 5. Local development (without Docker)

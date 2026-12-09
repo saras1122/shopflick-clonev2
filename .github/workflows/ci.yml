@@ -95,6 +95,9 @@ jobs:
   e2e:
     name: e2e
     runs-on: ubuntu-latest
+    env:
+      # Every compose command in this job also loads the e2e override (profile e2e, captured mail).
+      COMPOSE_FILE: docker-compose.yml:docker-compose.e2e.yml
     steps:
       - uses: actions/checkout@v5
       - name: Build and start the stack (demo catalogue seeded)

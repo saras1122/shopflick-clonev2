@@ -300,20 +300,20 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 
 | ID | Lvl | Case | AC | Impl |
 |---|---|---|---|---|
-| TC-PWD-01 | I | Request for an existing email → 202; the captured mail holds the link | F11-AC1, F11-AC2 | |
-| TC-PWD-02 | I | Request for an unknown email → 202 with an identical body; no mail | F11-AC1 | |
-| TC-PWD-03 | I | The DB stores a 64-hex hash, never the raw token | F11-AC2 | |
-| TC-PWD-04 | I | The raw token is ≥ 256 bits, base64url | F11-AC2 | |
-| TC-PWD-05 | I | Confirm → 204; old password fails, new one works; `used_at` set | F11-AC3 | |
-| TC-PWD-06 | I | A token used twice → 400 `INVALID_RESET_TOKEN` | F11-AC4 | |
-| TC-PWD-07 | I | Expired token (clock + 31 min) → 400 | F11-AC4 | |
-| TC-PWD-08 | I | Unknown token → 400 | F11-AC4 | |
-| TC-PWD-09 | I | A new request invalidates the earlier unused token | F11-AC5 | |
-| TC-PWD-10 | I | A session issued before the reset → 401 afterwards | F11-AC6 | |
-| TC-PWD-11 | I | The 4th request in an hour → 202, but no mail | F11-AC7 | |
-| TC-PWD-12 | I | Confirm with mismatched or short password → 400 | F11-AC3 | |
-| TC-PWD-13 | C ⟲ | Forgot page shows the same message for any email; reset page shows an invalid-token state with a link; success → `/login` with a toast; the login page links to `/forgot-password` (v1 page was empty) | F11-AC1, F11-AC3, F11-AC4, F11-AC8 | |
-| TC-PWD-14 | E | Forgot → read the link from the capturing gateway → reset → sign in with the new password | F11-AC1…6 | |
+| TC-PWD-01 | I | Request for an existing email → 202; the captured mail holds the link | F11-AC1, F11-AC2 | `PasswordResetIntegrationTest` |
+| TC-PWD-02 | I | Request for an unknown email → 202 with an identical body; no mail | F11-AC1 | `PasswordResetIntegrationTest` |
+| TC-PWD-03 | I | The DB stores a 64-hex hash, never the raw token | F11-AC2 | `PasswordResetIntegrationTest` |
+| TC-PWD-04 | I | The raw token is ≥ 256 bits, base64url | F11-AC2 | `PasswordResetIntegrationTest` |
+| TC-PWD-05 | I | Confirm → 204; old password fails, new one works; `used_at` set | F11-AC3 | `PasswordResetIntegrationTest` |
+| TC-PWD-06 | I | A token used twice → 400 `INVALID_RESET_TOKEN` | F11-AC4 | `PasswordResetIntegrationTest` |
+| TC-PWD-07 | I | Expired token (clock + 31 min) → 400 | F11-AC4 | `PasswordResetIntegrationTest` |
+| TC-PWD-08 | I | Unknown token → 400 | F11-AC4 | `PasswordResetIntegrationTest` |
+| TC-PWD-09 | I | A new request invalidates the earlier unused token | F11-AC5 | `PasswordResetIntegrationTest` |
+| TC-PWD-10 | I | A session issued before the reset → 401 afterwards | F11-AC6 | `PasswordResetIntegrationTest` |
+| TC-PWD-11 | I | The 4th request in an hour → 202, but no mail | F11-AC7 | `PasswordResetIntegrationTest` |
+| TC-PWD-12 | I | Confirm with mismatched or short password → 400 | F11-AC3 | `PasswordResetIntegrationTest` |
+| TC-PWD-13 | C ⟲ | Forgot page shows the same message for any email; reset page shows an invalid-token state with a link; success → `/login` with a toast; the login page links to `/forgot-password` (v1 page was empty) | F11-AC1, F11-AC3, F11-AC4, F11-AC8 | `PasswordReset.test.tsx` |
+| TC-PWD-14 | E | Forgot → read the link from the capturing gateway → reset → sign in with the new password | F11-AC1…6 | `e2e/password-reset.spec.ts` (mail read from `/api/test/mail`, profile `e2e`) |
 
 ## 9. Cross-cutting
 

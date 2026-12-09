@@ -86,7 +86,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/categories", "/api/products", "/api/products/*",
                         "/api/products/*/recommendations", "/api/images/*").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/logout",
+                        "/api/auth/password-reset/request", "/api/auth/password-reset/confirm").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e
@@ -134,6 +135,17 @@ public class SecurityConfig {
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(10);
+    }
+
+    /** Profile {@code e2e} only: the captured-mail reader for Playwright. The bean, and so the route, never exists elsewhere. */
+    @Bean
+    @Order(1)
+    @Profile("e2e")
+    SecurityFilterChain testMailSecurity(HttpSecurity http) throws Exception {
+        http
+            .securityMatcher("/api/test/mail")
+            .authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.GET).permitAll().anyRequest().denyAll());
+        return http.build();
     }
 
     /** The H2 console (dev only) needs frames and its own forms, so it gets a separate chain. */

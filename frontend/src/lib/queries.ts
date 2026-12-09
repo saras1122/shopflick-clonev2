@@ -10,7 +10,7 @@ import {
 } from "@tanstack/react-query";
 import { api, isApiError } from "./api";
 import { productsApiSearch, type BrowseState } from "./browse-params";
-import type { LoginInput, ShippingInput, SignUpInput } from "./schemas";
+import type { ForgotPasswordInput, LoginInput, ResetPasswordInput, ShippingInput, SignUpInput } from "./schemas";
 import type {
   AdminOrderDetailDto,
   AdminOrderFilters,
@@ -114,6 +114,22 @@ export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: () => api.post<void>("/auth/logout"),
+    onSuccess: () => switchUser(queryClient, null),
+  });
+}
+
+/** A6 (F11-AC1): the answer is the same whether or not the email has an account. */
+export function useRequestPasswordReset() {
+  return useMutation({
+    mutationFn: (input: ForgotPasswordInput) => api.post<{ message: string }>("/auth/password-reset/request", input),
+  });
+}
+
+/** A7 (F11-AC3, F11-AC6): the server ends every session, this browser's included. */
+export function useConfirmPasswordReset() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: ResetPasswordInput & { token: string }) => api.post<void>("/auth/password-reset/confirm", input),
     onSuccess: () => switchUser(queryClient, null),
   });
 }

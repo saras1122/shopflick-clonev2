@@ -17,10 +17,10 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 | 4. Cart | [#5](https://github.com/saras1122/shopflick-clonev2/issues/5) | 7 | 7 | 0 | 0 | 0 | ✅ PR [#17](https://github.com/saras1122/shopflick-clonev2/pull/17) |
 | 5. Checkout and orders | [#6](https://github.com/saras1122/shopflick-clonev2/issues/6) | 10 | 10 | 0 | 0 | 0 | ✅ PR [#18](https://github.com/saras1122/shopflick-clonev2/pull/18) |
 | 6. Admin: users and products | [#7](https://github.com/saras1122/shopflick-clonev2/issues/7) | 8 | 8 | 0 | 0 | 0 | ✅ PR [#19](https://github.com/saras1122/shopflick-clonev2/pull/19) |
-| 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 0 | 6 | 0 | 0 | 👀 PR (Phase 7) |
-| 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 0 | 0 | 0 | 5 | ⛔ Phases 2, 5 |
+| 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 6 | 0 | 0 | 0 | ✅ PR [#20](https://github.com/saras1122/shopflick-clonev2/pull/20) |
+| 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 0 | 5 | 0 | 0 | 👀 PR (Phase 8) |
 | 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 0 | 0 | 0 | 8 | ⛔ Phases 7, 8 |
-| **Total** | | **85** | **66** | **6** | **0** | **13** | |
+| **Total** | | **85** | **72** | **5** | **0** | **8** | |
 
 ## 2. Tasks
 
@@ -129,22 +129,22 @@ _Last updated: 2026-12-09, by the Phase 0 PR._
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T7.01 | BE | Admin orders R1–R3 | 👀 | Phase 7 PR | |
-| T7.02 | BE | Analytics service N1–N4 | 👀 | Phase 7 PR | |
-| T7.03 | BE | Demo order generator (perf data) | 👀 | Phase 7 PR | |
-| T7.04 | FE | Orders admin page | 👀 | Phase 7 PR | |
-| T7.05 | FE | Analytics views (4 pages) | 👀 | Phase 7 PR | |
-| T7.06 | QA | TC-ADM-O, TC-ANL, perf check, E2E admin orders | 👀 | Phase 7 PR | |
+| T7.01 | BE | Admin orders R1–R3 | ✅ | #20 | |
+| T7.02 | BE | Analytics service N1–N4 | ✅ | #20 | |
+| T7.03 | BE | Demo order generator (perf data) | ✅ | #20 | |
+| T7.04 | FE | Orders admin page | ✅ | #20 | |
+| T7.05 | FE | Analytics views (4 pages) | ✅ | #20 | |
+| T7.06 | QA | TC-ADM-O, TC-ANL, perf check, E2E admin orders | ✅ | #20 | |
 
 ### Phase 8: Password reset (#9)
 
 | Task | Tag | Title | Status | PR | Notes |
 |---|---|---|---|---|---|
-| T8.01 | DB | `V7__password_reset.sql` | ⛔ | | |
-| T8.02 | BE | Password reset service, A6–A7 | ⛔ | | Q3 |
-| T8.03 | BE | Token purge job | ⛔ | | |
-| T8.04 | FE | Forgot / reset password pages | ⛔ | | |
-| T8.05 | QA | TC-PWD-01…14, E2E reset | ⛔ | | |
+| T8.01 | DB | `V7__password_reset.sql` | 👀 | Phase 8 PR | |
+| T8.02 | BE | Password reset service, A6–A7 | 👀 | Phase 8 PR | Q3 |
+| T8.03 | BE | Token purge job | 👀 | Phase 8 PR | |
+| T8.04 | FE | Forgot / reset password pages | 👀 | Phase 8 PR | |
+| T8.05 | QA | TC-PWD-01…14, E2E reset | 👀 | Phase 8 PR | |
 
 ### Phase 9: Hardening and release (#10)
 
@@ -215,3 +215,5 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. Pha
 | 2026-12-09 | Phase 6 (admin users and products) in review on `feat/7-admin-users-products` |
 | 2026-12-09 | PR #19 merged; Phase 6 done |
 | 2026-12-09 | Phase 7 (admin orders and analytics) in review on `feat/8-admin-orders-analytics` |
+| 2026-12-10 | PR #20 merged; Phase 7 done; `v2.0.0-beta.1` tagged |
+| 2026-12-10 | Phase 8 (password reset) in review on `feat/9-password-reset` |
