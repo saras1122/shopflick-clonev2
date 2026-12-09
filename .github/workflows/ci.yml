@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -45,7 +45,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: "26"
@@ -72,7 +72,7 @@ jobs:
     name: docker
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build and start the stack
         run: |
           cp .env.example .env
@@ -120,7 +120,7 @@ jobs:
       # Every compose command in this job also loads the e2e override (profile e2e, captured mail).
       COMPOSE_FILE: docker-compose.yml:docker-compose.e2e.yml
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build and start the stack (demo catalogue seeded)
         run: |
           cp .env.example .env
