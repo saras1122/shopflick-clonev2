@@ -90,6 +90,21 @@ public class CatalogService {
         return similar.stream().map(p -> toSummary(p, thumbnails.get(p.getId()))).toList();
     }
 
+    /** For other features (cart, orders): an active product, or 404 (F4-AC13). */
+    public Product requireActiveProduct(long id) {
+        return products.findById(id).filter(p -> !p.isArchived()).orElseThrow(CatalogService::productNotFound);
+    }
+
+    /** Card summaries for products another feature already holds, thumbnails read in one query. */
+    public Map<Long, ProductSummaryDto> summaries(Collection<Product> list) {
+        Map<Long, UUID> thumbnails = thumbnails(list);
+        Map<Long, ProductSummaryDto> result = new java.util.LinkedHashMap<>();
+        for (Product p : list) {
+            result.put(p.getId(), toSummary(p, thumbnails.get(p.getId())));
+        }
+        return result;
+    }
+
     private List<Long> categoryIds(List<String> slugs) {
         if (slugs.isEmpty()) {
             return List.of();
