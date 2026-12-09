@@ -54,6 +54,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Lint, typecheck and tests with coverage gate
         run: npm run check
+      - name: Production dependencies have no high or critical advisories
+        run: npm audit --omit=dev --audit-level=high
+      - name: Parity sweep (every kept or fixed v1 behaviour has an implemented test)
+        run: node ../tools/check-parity.mjs
       - name: Production build
         run: npm run build
       - name: Upload coverage report
@@ -85,6 +89,23 @@ jobs:
           docker compose down
           docker volume ls --format '{{.Name}}' | grep -q 'shopflick-data$'
           docker compose up --detach --wait --wait-timeout 180
+      - name: Backup and restore drill (DEVELOPER_GUIDE §8)
+        run: |
+          volume=$(docker volume ls --format '{{.Name}}' | grep 'shopflick-data$')
+          jar=$(mktemp)
+          api() { # method path [json]: through the frontend origin, with the CSRF cookie echoed
+            curl --silent --show-error --fail -c "$jar" -b "$jar" -o /dev/null http://localhost:3000/api/auth/csrf
+            token=$(awk '$6 == "XSRF-TOKEN" { print $7 }' "$jar")
+            curl --silent --output /dev/null --write-out '%{http_code}' -c "$jar" -b "$jar" -X "$1" \
+              -H "X-XSRF-TOKEN: $token" -H 'Content-Type: application/json' ${3:+--data "$3"} "http://localhost:3000$2"
+          }
+          test "$(api POST /api/auth/register '{"name":"Drill","email":"drill@example.com","password":"Password1","confirmPassword":"Password1"}')" = "201"
+          docker compose stop backend
+          docker run --rm -v "$volume":/data -v "$PWD":/backup alpine tar czf /backup/drill.tgz -C / data
+          docker run --rm -v "$volume":/data alpine sh -c 'rm -rf /data/*'
+          docker run --rm -v "$volume":/data -v "$PWD":/backup alpine sh -c 'tar xzf /backup/drill.tgz -C /'
+          docker compose up --detach --wait --wait-timeout 180
+          test "$(api POST /api/auth/login '{"email":"drill@example.com","password":"Password1"}')" = "200"
       - name: Backend logs
         if: failure()
         run: docker compose logs backend
