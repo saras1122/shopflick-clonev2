@@ -36,3 +36,12 @@
     text-decoration: underline;
   }
 }
+
+/* Sonner's rich colours put 13px text below 4.5:1 (axe, WCAG 1.4.3); darker text keeps its tints.
+   `html` outranks the stylesheet sonner injects at runtime. */
+html [data-sonner-toaster][data-sonner-theme="light"] {
+  --success-text: #166534;
+  --error-text: #b91c1c;
+  --warning-text: #92400e;
+  --info-text: #1d4ed8;
+}
