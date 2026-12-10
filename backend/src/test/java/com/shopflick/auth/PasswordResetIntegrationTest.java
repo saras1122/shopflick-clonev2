@@ -166,15 +166,17 @@ class PasswordResetIntegrationTest extends IntegrationTest {
 
     @Test
     void aSessionFromTheSameSecondAsTheResetEndsToo() { // TC-PWD-10, #33
-        clock.set(java.time.Instant.parse("2026-12-10T10:00:00.050Z"));
+        // A whole second after the user's password was set (clock - 60 s), built from the test clock (#51).
+        java.time.Instant base = clock.instant().truncatedTo(java.time.temporal.ChronoUnit.SECONDS).plusSeconds(60);
+        clock.set(base.plusMillis(50));
         String token = requestToken();
-        clock.set(java.time.Instant.parse("2026-12-10T10:00:00.100Z"));
+        clock.set(base.plusMillis(100));
         Cookie sameSecond = sessionFor(asha);
         assertThat(mvc.get().uri("/api/auth/me").cookie(sameSecond)).hasStatusOk();
-        clock.set(java.time.Instant.parse("2026-12-10T10:00:00.900Z"));
+        clock.set(base.plusMillis(900));
         assertThat(confirm(token, NEW_PASSWORD, NEW_PASSWORD)).hasStatus(204);
         assertThat(mvc.get().uri("/api/auth/me").cookie(sameSecond)).hasStatus(401);
-        clock.set(java.time.Instant.parse("2026-12-10T10:00:01.000Z"));
+        clock.set(base.plusSeconds(1));
         assertThat(mvc.get().uri("/api/auth/me").cookie(sessionFor(asha))).hasStatusOk();
     }
 
