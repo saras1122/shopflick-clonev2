@@ -47,6 +47,12 @@ export type CartDto = {
   subtotal: number;
 };
 
+/** One saved product (W1, F13-AC6). `available` is false once the product is archived; prices are live. */
+export type WishlistItemDto = { product: ProductSummaryDto; savedAt: string; available: boolean };
+
+/** The saved product ids (W2, F13-AC7), at most 100. */
+export type WishlistIdsDto = { productIds: number[] };
+
 export type OrderStatus = "PENDING" | "SHIPPED" | "IN_TRANSIT" | "DELIVERED" | "CANCELLED";
 
 /** The history tabs (O3): `open` is On Shipping. */

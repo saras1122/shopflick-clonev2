@@ -34,6 +34,8 @@ import type {
   ProductSummaryDto,
   Role,
   UserDto,
+  WishlistIdsDto,
+  WishlistItemDto,
 } from "./types";
 
 /**
@@ -48,6 +50,8 @@ export const queryKeys = {
   recommendations: (id: string) => ["recommendations", id] as const,
   cart: ["cart"] as const,
   checkoutPreview: ["checkout-preview"] as const,
+  wishlist: (page: number) => ["wishlist", page] as const,
+  wishlistIds: ["wishlist-ids"] as const,
   orders: (tab: OrderTab) => ["orders", tab] as const,
   order: (id: string) => ["order", id] as const,
   adminUsers: (q: string, page: number) => ["admin-users", q, page] as const,
@@ -64,6 +68,9 @@ export const ADMIN_ORDERS_PAGE_SIZE = 20;
 
 /** Page size of the order history (F6-AC8). */
 export const ORDERS_PAGE_SIZE = 10;
+
+/** Page size of the wishlist page (F13-AC6). */
+export const WISHLIST_PAGE_SIZE = 24;
 
 /** Page size of the shop and search pages (F2-AC7). */
 export const BROWSE_PAGE_SIZE = 24;
@@ -216,6 +223,83 @@ export function useRemoveCartItem() {
   return useMutation({
     mutationFn: (itemId: number) => api.delete<void>(`/cart/items/${itemId}`),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.cart }),
+  });
+}
+
+/** W1, one page at a time with `?page=` in the URL (F13-AC6, F13-AC8). Only asked for with a session. */
+export function useWishlist(page: number) {
+  const session = useSession();
+  return useQuery({
+    queryKey: queryKeys.wishlist(page),
+    queryFn: () => api.get<PageResponse<WishlistItemDto>>(`/wishlist?page=${page}&size=${WISHLIST_PAGE_SIZE}`),
+    enabled: Boolean(session.data),
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** W2: the saved ids, so every heart knows its state from one request (F13-AC7). Guests have none. */
+export function useWishlistIds() {
+  const session = useSession();
+  return useQuery({
+    queryKey: queryKeys.wishlistIds,
+    queryFn: () => api.get<WishlistIdsDto>("/wishlist/ids"),
+    enabled: Boolean(session.data),
+  });
+}
+
+/** Save and remove change both the list and the hearts. */
+function invalidateWishlist(queryClient: QueryClient) {
+  void queryClient.invalidateQueries({ queryKey: ["wishlist"] });
+  void queryClient.invalidateQueries({ queryKey: queryKeys.wishlistIds });
+}
+
+/** Updates the cached ids at once, so the heart fills or empties before the refetch. */
+function setSaved(queryClient: QueryClient, productId: number, saved: boolean) {
+  queryClient.setQueryData<WishlistIdsDto>(queryKeys.wishlistIds, (old) => {
+    if (!old) return old;
+    const others = old.productIds.filter((id) => id !== productId);
+    return { productIds: saved ? [productId, ...others] : others };
+  });
+}
+
+/** W3. Idempotent on the server (F13-AC2). */
+export function useSaveToWishlist() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (productId: number) => api.put<void>(`/wishlist/items/${productId}`),
+    onSuccess: (_, productId) => {
+      setSaved(queryClient, productId, true);
+      invalidateWishlist(queryClient);
+    },
+  });
+}
+
+/** W4. */
+export function useRemoveFromWishlist() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (productId: number) => api.delete<void>(`/wishlist/items/${productId}`),
+    onSuccess: (_, productId) => {
+      setSaved(queryClient, productId, false);
+      invalidateWishlist(queryClient);
+    },
+  });
+}
+
+/** W5 (F13-AC9): the answer is the new cart, so the badge updates at once; the wishlist and checkout ask again. */
+export function useMoveToCart() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (productId: number) => api.post<CartDto>(`/wishlist/items/${productId}/move-to-cart`),
+    onSuccess: (cart, productId) => {
+      queryClient.setQueryData(queryKeys.cart, cart);
+      setSaved(queryClient, productId, false);
+      invalidateWishlist(queryClient);
+      void queryClient.invalidateQueries({ queryKey: queryKeys.cart });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.checkoutPreview });
+    },
+    // A 404 or 409 means the list on screen is out of date: ask again.
+    onError: () => invalidateWishlist(queryClient),
   });
 }
 

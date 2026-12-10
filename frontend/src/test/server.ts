@@ -9,6 +9,8 @@ export const handlers = [
   }),
   // Signed out unless a test says otherwise.
   http.get("*/api/auth/me", () => HttpResponse.json({ code: "UNAUTHENTICATED" }, { status: 401 })),
+  // Nothing saved unless a test says otherwise (the hearts ask for this whenever a user is signed in).
+  http.get("*/api/wishlist/ids", () => HttpResponse.json({ productIds: [] })),
 ];
 
 export const server = setupServer(...handlers);
