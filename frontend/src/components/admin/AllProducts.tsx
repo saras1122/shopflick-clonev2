@@ -158,7 +158,7 @@ function AdminProductCard({ product, index, onEdit }: { product: AdminProductDto
       style={riseDelay(index, 50)}
     >
       <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-tile">
-        <ProductImage src={product.imageUrl} alt={product.name} sizes="96px" className="mix-blend-multiply transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
+        <ProductImage src={product.imageUrl} alt={product.name} sizes="96px" priority={index < 4} className="mix-blend-multiply transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <h2 className="line-clamp-2 font-semibold">{product.name}</h2>
