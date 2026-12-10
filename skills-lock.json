@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "software-factory": {
+      "commit": "d552bb3e627046abf7c8c27d329a5a7b41807dcf",
+      "computedHash": "5f23d118982ef6ed4116119247875614d5c7e3a10ec1d582b1981022c5999482",
+      "installMode": "copy",
+      "skillPath": "plugins/software-factory/skills/software-factory/SKILL.md",
+      "source": "8090-inc/software-factory-plugin",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
