@@ -29,7 +29,7 @@ export function SessionNav() {
           })
         }
         disabled={logout.isPending}
-        className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink disabled:opacity-60"
+        className="rounded-full border border-white px-6 py-1 font-v1 font-bold tracking-[1px] text-white transition-colors hover:border-brand hover:bg-brand hover:text-black hover:no-underline disabled:opacity-60"
       >
         Logout
       </button>
@@ -38,7 +38,7 @@ export function SessionNav() {
 
   // Signed out, or /me failed: Login keeps the page usable.
   return (
-    <Link href="/login" className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink">
+    <Link href="/login" className="rounded-full border border-white px-6 py-1 font-v1 font-bold tracking-[1px] text-white transition-colors hover:border-brand hover:bg-brand hover:text-black hover:no-underline">
       Login
     </Link>
   );

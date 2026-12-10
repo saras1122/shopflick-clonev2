@@ -6,7 +6,17 @@ import type { ProductSummaryDto } from "@/lib/types";
 import { ProductCard, ProductCardSkeleton } from "./ProductCard";
 
 /** A horizontal row of product cards ("What's Trending", "Recommended Products"). */
-export function ProductScroller({ label, query, empty }: { label: string; query: QueryLike<ProductSummaryDto[]>; empty: string }) {
+export function ProductScroller({
+  label,
+  query,
+  empty,
+  variant = "scroller",
+}: {
+  label: string;
+  query: QueryLike<ProductSummaryDto[]>;
+  empty: string;
+  variant?: "scroller" | "trending";
+}) {
   return (
     <QueryState
       query={query}
@@ -16,7 +26,7 @@ export function ProductScroller({ label, query, empty }: { label: string; query:
       loading={
         <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 5 }, (_, i) => (
-            <ProductCardSkeleton key={i} variant="scroller" />
+            <ProductCardSkeleton key={i} variant={variant} />
           ))}
         </div>
       }
@@ -25,7 +35,7 @@ export function ProductScroller({ label, query, empty }: { label: string; query:
         <Scroller label={label}>
           {items.map((p) => (
             <li key={p.id} className="snap-start">
-              <ProductCard product={p} variant="scroller" />
+              <ProductCard product={p} variant={variant} />
             </li>
           ))}
         </Scroller>

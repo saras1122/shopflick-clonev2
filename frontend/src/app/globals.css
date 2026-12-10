@@ -13,6 +13,13 @@
   --color-success: #15803d;
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius-card: 0.75rem;
+  /* v1's home page look (#37): it named "Hansen" and "Josefin Sans" without loading them, so the live
+     site shows the browser's serif; slate-200 image boxes; blueviolet prices and card buttons. */
+  --font-v1: "Times New Roman", Times, serif;
+  --color-page-home: #f7f8fa;
+  --color-tile: #e2e8f0;
+  --color-offer: #8a2be2;
+  --color-heading: #42575e;
 }
 
 @theme inline {

@@ -28,19 +28,20 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-header text-gray-300">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-3 md:px-6">
-        <div>
-          <p className="font-display text-3xl font-bold text-white">{brand.name}</p>
-          <p className="mt-2">{brand.tagline}</p>
-        </div>
+    // v1's spacing and type (#37): small brand lines, then columns with 1.3 rem headings and 1.1 rem links.
+    <footer className="mt-auto bg-header px-6 py-16 text-white md:px-24">
+      <div>
+        <p>{brand.name}</p>
+        <p>{brand.tagline}</p>
+      </div>
+      <div className="flex flex-wrap justify-between gap-x-16 gap-y-4 pt-8">
         {COLUMNS.map((column) => (
           <nav key={column.heading} aria-label={column.heading}>
-            <h2 className="mb-3 font-display text-lg font-bold text-white">{column.heading}</h2>
-            <ul className="space-y-2">
+            <h2 className="pb-3 pt-4 text-[1.3rem]">{column.heading}</h2>
+            <ul>
               {column.links.map(({ href, label, icon: Icon }) => (
-                <li key={label}>
-                  <Link href={href} className="inline-flex items-center gap-2 hover:text-brand">
+                <li key={label} className="pb-1.5">
+                  <Link href={href} className="inline-flex items-center gap-2 text-[1.1rem] text-[#fafafa] hover:text-purple-400">
                     <Icon aria-hidden="true" size={16} />
                     {label}
                   </Link>
@@ -50,7 +51,6 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <p className="border-t border-white/10 py-4 text-center text-sm">© {brand.name}</p>
     </footer>
   );
 }

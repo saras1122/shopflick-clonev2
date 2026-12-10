@@ -12,10 +12,11 @@ import { useCategories } from "@/lib/queries";
 export function CategoryStrip() {
   const categories = useCategories();
   return (
-    <section aria-labelledby="shop-by-category" className="mx-auto max-w-7xl px-3 py-8 md:px-6">
-      <h2 id="shop-by-category" className="mb-6 font-display text-2xl font-semibold">
+    <section aria-labelledby="shop-by-category" className="mx-auto flex max-w-7xl flex-col gap-4 px-3 py-8 md:flex-row md:items-center md:gap-8 md:px-6">
+      <h2 id="shop-by-category" className="max-w-[10rem] shrink-0 font-v1 text-2xl font-semibold">
         {headings.categories}
       </h2>
+      <div className="min-w-0 flex-1">
       <QueryState
         query={categories}
         label="categories"
@@ -24,7 +25,7 @@ export function CategoryStrip() {
         loading={
           <div className="flex gap-4 overflow-hidden">
             {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="h-24 w-24 shrink-0 animate-pulse rounded-full bg-gray-200" />
+              <div key={i} className="h-32 w-32 shrink-0 animate-pulse rounded-lg bg-tile md:h-36 md:w-40" />
             ))}
           </div>
         }
@@ -35,17 +36,18 @@ export function CategoryStrip() {
               .filter((c) => c.productCount > 0)
               .map((c) => (
                 <li key={c.slug} className="snap-start">
-                  <Link href={categoryHref(c.slug)} className="flex w-24 flex-col items-center gap-2 text-center md:w-28">
-                    <span className="relative block h-20 w-20 overflow-hidden rounded-full bg-surface-alt md:h-24 md:w-24">
-                      <ProductImage src={c.imageUrl} alt="" sizes="6rem" className="p-3 mix-blend-multiply" />
+                  <Link href={categoryHref(c.slug)} className="group flex w-32 flex-col items-center gap-1 text-center md:w-40">
+                    <span className="relative block h-32 w-32 overflow-hidden rounded-lg bg-zinc-200 md:h-36 md:w-40">
+                      <ProductImage src={c.imageUrl} alt="" sizes="10rem" className="p-2 mix-blend-multiply transition-transform group-hover:scale-125" />
                     </span>
-                    <span className="text-sm font-medium capitalize">{c.label}</span>
+                    <span className="text-sm capitalize md:text-base">{c.label}</span>
                   </Link>
                 </li>
               ))}
           </Scroller>
         )}
       </QueryState>
+      </div>
     </section>
   );
 }

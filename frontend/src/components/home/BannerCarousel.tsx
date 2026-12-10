@@ -44,7 +44,7 @@ export function BannerCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Offers"
-      className="relative overflow-hidden bg-black"
+      className="relative mx-auto max-w-7xl overflow-hidden rounded bg-tile"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -65,8 +65,8 @@ export function BannerCarousel() {
               src={slide.image}
               alt={slide.alt}
               priority={i === 0}
-              sizes="100vw"
-              className="h-[180px] w-full object-cover sm:h-[260px] lg:h-[360px]"
+              sizes="(min-width: 1280px) 1280px, 100vw"
+              className="aspect-[1366/544] h-auto w-full object-contain"
             />
           </div>
         ))}
