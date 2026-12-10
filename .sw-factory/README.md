@@ -9,7 +9,7 @@ There is one sub-folder per Work Order. A Work Order is a GitHub issue, and `WO-
 | `checklist.md` | Every step of the execution. Each item ends `[x]` or `[SKIP]` with a reason, and each phase ends with a certification line |
 | `context.md` | The Work Order, its requirements (PRD criteria), its blueprints (architecture docs, ADRs) and its delivery links |
 | `implementation-plan.md` | The plan, written before any code changes |
-| `review-log.md` | Review rounds written by an independent review subagent, each ending `APPROVED` or `CHANGES_REQUESTED`. Rounds are appended, never overwritten |
+| `review-log.md` | Review rounds written by an independent reviewer (a review subagent, or a person who did not write the change), each ending `APPROVED` or `CHANGES_REQUESTED`. Rounds are appended, never overwritten |
 
 The folder is created by the skill's script and committed in the same PR as the change:
 

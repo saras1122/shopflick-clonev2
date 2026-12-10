@@ -107,7 +107,7 @@ Opening a PR runs `.github/workflows/ci.yml`:
 
 The [PR template](../.github/pull_request_template.md) asks the author to confirm the Definition of Done ([Principles §7](GOVERNING_PRINCIPLES.md#7-definition-of-done)). The reviewer checks the diff against the issue's acceptance criteria, its plan, the principles and the parity matrix.
 
-**The reviewer is never the author.** When an AI agent builds the change, a separate **review subagent** with fresh context runs the review. When a person builds it, the reviewer is another person or a review subagent. Either way, the reviewer, not the author, writes the round in `review-log.md`. The review subagent follows ([`execution/review.md`](../.claude/skills/software-factory/execution/review.md)). It covers six dimensions: requirements, blueprints, architecture and conventions, tests and build, user-facing verification, and security. It appends a round to `.sw-factory/WO-<n>/review-log.md` with a verdict:
+**The reviewer is never the author.** When an AI agent builds the change, a separate **review subagent** with fresh context runs the review. When a person builds it, the reviewer is another person or a review subagent. Either way, the reviewer, not the author, writes the round in `review-log.md`. The review subagent follows [`execution/review.md`](../.claude/skills/software-factory/execution/review.md). It covers six dimensions: requirements, blueprints, architecture and conventions, tests and build, user-facing verification, and security. It appends a round to `.sw-factory/WO-<n>/review-log.md` with a verdict:
 - `APPROVED`: no blocking findings.
 - `CHANGES_REQUESTED`: the builder fixes every blocking finding, then a fresh review subagent runs the next round.
 
@@ -148,7 +148,7 @@ The factory is built so that AI coding agents such as Claude Code can run it. Bu
 
 ## Software Factory execution method
 
-Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the Software Factory execution method, installed as the [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) (its version is pinned in `skills-lock.json`).
+Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the Software Factory execution method, installed as the [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) (its version is pinned in `skills-lock.json`). The skill's MIT `LICENSE` was added next to it by hand. Check that it is still there after `npx skills update`.
 
 **Records.** The method keeps its records in the Software Factory platform, through an MCP server. That platform is not connected to this project, so the same records are kept in the repository:
 
@@ -167,12 +167,13 @@ Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the Software
 | `checklist.md` | Every item ends `[x]`, or `[SKIP]` with a reason. An unchecked item is an execution failure. Each phase ends with a certification line |
 | `context.md` | The Work Order, requirements, blueprints and referenced blueprints, and the branch and PR |
 | `implementation-plan.md` | Written before any code changes: summary, reuse, components and flow, steps, testing |
-| `review-log.md` | One round per review, appended, written by the review subagent, ending `APPROVED` or `CHANGES_REQUESTED` |
+| `review-log.md` | One round per review, appended, written by the reviewer (a review subagent, or a person who did not write the change), ending `APPROVED` or `CHANGES_REQUESTED` |
 
 **Where the skill says "MCP".** The skill is written for the Software Factory platform. In this repository each MCP step has a repo equivalent, so an agent never stops because the MCP is missing:
 
 | The skill says | Do this instead |
 |---|---|
+| Create a Work Order, feedback item or theme through the MCP | Open a GitHub issue from a template in `.github/ISSUE_TEMPLATE/` (feedback and bugs: `type:bug`) |
 | Read the Work Order through the MCP | `gh issue view <n>` |
 | Read requirements and blueprints through the MCP, following `@…` mentions and links | Read the PRD section and the linked docs and ADRs in `docs/`, following their relative links |
 | Before writing a record, read its writing rules with `list_skills` / `read_skill`; stop if the MCP is unavailable | Edit the record in `docs/` in the same PR, following that document's own conventions (IDs like `F<n>-AC<m>` and `TC-…`, the [ADR template](adr/0000-template.md)). The PR and its review are the approval |

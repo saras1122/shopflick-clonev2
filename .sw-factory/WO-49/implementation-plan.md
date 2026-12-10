@@ -30,7 +30,7 @@ Modified:
   - station 3 notes that the plan is also kept in `implementation-plan.md`;
   - station 6 is now done by a review subagent, with `APPROVED` / `CHANGES_REQUESTED` and rounds appended;
   - "Working with AI agents" steps rewritten;
-  - mermaid flow unchanged.
+  - mermaid flow: station 3 and 6 labels updated (review round 1, A1).
 - `AGENTS.md`: the "Read before changing anything" list gains the skill; a new hard rule says every Work Order runs through the skill and `.sw-factory/WO-<n>/`, and the builder never writes its own review verdict.
 - `CONTRIBUTING.md`: steps 2 and 5 updated so the summary matches the factory: plan in the issue and `implementation-plan.md`; independent review before merge.
 - `README.md`:
@@ -42,6 +42,16 @@ Modified:
   - Status line for the post-release UI work (#36–#48);
   - the OPEN_QUESTIONS row reworded from "need the owner's answer" to "decisions taken, with their defaults and reasons".
 - `docs/TASK_TRACKER.md`: change-log line.
+
+Added during review (round 1 and the owner's request), recorded here so the plan matches what landed:
+- `docs/SOFTWARE_FACTORY.md`:
+  - stations 3 and 6 headings renamed (anchor link in `docs/IMPLEMENTATION_PLAN.md` updated);
+  - a "Where the skill says MCP" table (B1);
+  - the reviewer can be a person who did not write the change;
+  - a note to keep the skill's licence after updates.
+- `.claude/skills/software-factory/LICENSE`: the skill's MIT licence, copied from upstream. The licence requires the notice to travel with the copied files.
+- The owner asked that our own docs not name the vendor. They now say "Software Factory execution method"; the vendored skill folder, its licence and `skills-lock.json` keep the source.
+- `docs/TASK_TRACKER.md`: the stale #39, #41 and #47 rows corrected, and the #51 row kept when rebasing onto `main`.
 
 Not modified: `.github/pull_request_template.md`. Its checklist stays the author's Definition of Done; the review verdict lives in `review-log.md`. Changing the template is not needed for this scope.
 

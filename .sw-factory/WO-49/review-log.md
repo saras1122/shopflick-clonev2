@@ -103,4 +103,105 @@ Other honesty checks passed: the bootstrap note is consistent with file times (s
 
 ---
 
+## Round 2
+
+Reviewer: a new independent review subagent with fresh context (not the builder, not the Round 1 reviewer). Scope: `git diff origin/main...HEAD` at `b0896b3` (base `origin/main` = `edfe293`, which contains PR #52), 23 changed paths. The local `main` ref was stale (`8d7beaa`), so `origin/main` was used as the merge base; against the stale ref the diff wrongly includes PR #52's files. One bucket again, for the same reason as Round 1 (the risk is contradiction between documents). The owner's later request that our own docs not name the vendor was checked as an extra requirement.
+
+Round 1 findings:
+
+| Finding | Status | Evidence |
+|---|---|---|
+| B1 MCP steps unmapped | **Resolved** | SOFTWARE_FACTORY "Where the skill says MCP" table maps read Work Order → `gh issue view`, read requirements/blueprints and follow links → repo docs, `list_skills`/`read_skill` + "stop if unavailable" → edit the doc in the PR under its own conventions and the ADR template, status `in_review` → PR + `context.md`. Every MCP instruction in the skill (SKILL.md lines 23, 25, 37, 45; execute-work-order.md §3, §7; checklist template lines 13, 17, 61) is covered. AGENTS.md hard rule links to the section. One gap, see A12 |
+| A1 stale station labels | **Resolved** | Mermaid labels and headings for stations 3 and 6 updated; the only inbound link to an old anchor (`docs/IMPLEMENTATION_PLAN.md` line 53) now points to `#3-plan-the-issue-and-implementation-planmd`, which resolves. No file links to `#6-review-pr-checklist` or `#8090-software-factory-method` outside Round 1 of this log |
+| A2 who merges / who reviews | **Resolved**, one residue (A11) | CONTRIBUTING step 5, AGENTS hard rules, SOFTWARE_FACTORY station 6 and agent step 7 now agree with Principles 6.5: a person decides the merge unless they told the agent to; the reviewer is never the author (subagent, or a person who did not write it) |
+| A3 Status range | **Resolved** | "Since the release (#36–#48):" |
+| A4 admin note without Docker | **Resolved** | README says Compose reads `.env`; with `./mvnw`, export the variables first. Matches `application.yml` (`${SHOPFLICK_ADMIN_EMAIL:}`, no default) |
+| A5 TASK_TRACKER stale rows | **Resolved in the file**; PR body not updated (A10) | #39, #41, #47 rows now say merged in #40, #42, #48 |
+| A6 CI red | **Backend fixed** | See Tests And Build |
+| A7 checklist `.env` wording | **Resolved in the checklist**; same claim still in the PR body (A10) | |
+
+### Requirements Alignment
+
+All six deliverables of issue #49 remain present. Vendor name: `git grep -n -i 8090 -- . ':!.claude/skills' ':!skills-lock.json'` finds matches only in Round 1 of this file (the prior reviewer's record, allowed). README, AGENTS, CONTRIBUTING, SOFTWARE_FACTORY, `.sw-factory/README.md` and the WO-49 plan are clean; the external vendor link was removed from README and `.sw-factory/README.md`. The PR title is clean ("docs: adopt the Software Factory execution method"); the first commit message `fcbfd79` still names the vendor, but squash merge replaces it with the PR title, so no action is needed. Acceptance "CI is green" is not yet met only because e2e is still running.
+
+**Blocking:** none.
+
+**Advisory:** none.
+
+### Blueprint Alignment
+
+**Blocking:** none.
+
+**Advisory:**
+
+- **A11 — `docs/SOFTWARE_FACTORY.md` execution-artifacts table and `.sw-factory/README.md` (Blueprint alignment: one residual wording conflict from A2).** Both say `review-log.md` is "written by the review subagent" / "by an independent review subagent", while AGENTS.md, CONTRIBUTING step 5 and station 6 allow a person who did not write the change to be the reviewer. Station 6 also reads "The review subagent follows ([`execution/review.md`](…))." (stray parentheses). **Fix:** "written by the reviewer (a review subagent, or a person who did not write the change)" in both tables; "The review subagent follows [`execution/review.md`](…)."
+- **A12 — `docs/SOFTWARE_FACTORY.md` "Where the skill says MCP", record-authoring row (Blueprint alignment: mapping incomplete).** SKILL.md "Record authoring" also covers creating a Work Order, feedback item or theme, which the records table maps to GitHub issues, not `docs/`; the row only says "Edit the record in `docs/`". **Fix:** add "For a Work Order, feedback or theme, open a GitHub issue from the matching template in `.github/ISSUE_TEMPLATE/`."
+
+### Architecture And Conventions
+
+**Blocking:** none.
+
+**Advisory:**
+
+- **A8 — `.sw-factory/WO-49/implementation-plan.md` (Architecture and conventions: AGENTS.md "if the code must differ from the plan, update the plan first"; skill handoff requires the plan to reflect what landed).** The plan still says "mermaid flow unchanged" (the flow was changed for A1) and does not list the "Where the skill says MCP" table, the renamed station 3/6 headings, `docs/IMPLEMENTATION_PLAN.md`, the added skill `LICENSE`, or the TASK_TRACKER row corrections. **Fix:** update the Modified list and Components step 1 ("unchanged, plus the upstream MIT LICENSE") before ticking "Implementation plan was followed".
+- **A13 — `.claude/skills/software-factory/LICENSE` (Architecture and conventions: dependency maintenance).** The file matches upstream `plugins/software-factory/LICENSE` byte for byte (sha256 `2ee31c38…`), but upstream keeps it at the plugin root, outside the pinned `skillPath`. A copy-mode `npx skills update` may rewrite the folder from the skill path and drop it. **Fix:** after any skill update, check the LICENSE is still present (one line in `.sw-factory/README.md` or SOFTWARE_FACTORY is enough); no change to the skill itself.
+
+TASK_TRACKER after the rebase: no conflict markers; `origin/main` has 229 lines, the branch 230; the diff removes exactly 4 rows and re-adds them updated (#39, #41, #47, and the #51 row gains "merged in #52") plus 1 new WO-49 row. No lines were lost.
+
+### Tests And Build
+
+**Commands run:**
+
+- `git fetch origin`; `git log --oneline origin/main..HEAD`; `git diff origin/main...HEAD --stat`; `git diff origin/main...HEAD -- AGENTS.md CONTRIBUTING.md docs/IMPLEMENTATION_PLAN.md docs/SOFTWARE_FACTORY.md docs/TASK_TRACKER.md`; `git diff fcbfd79 HEAD -- .sw-factory/WO-49/implementation-plan.md README.md .sw-factory/README.md`
+- `gh issue view 49 --comments`; `gh pr view 50 --json title,body,headRefOid`
+- `grep -rn -i "mcp\|list_skills\|read_skill\|in_review\|status" .claude/skills/software-factory` (every MCP instruction, checked against the mapping table)
+- `git grep -n -i 8090 -- . ':!.claude/skills' ':!skills-lock.json'`; `git log --format='%s%n%b' origin/main..HEAD | grep -i 8090`
+- LICENSE: `gh api repos/8090-inc/software-factory-plugin/contents/plugins/software-factory/LICENSE --jq .content | base64 -d | sha256sum` vs the working copy and `git show HEAD:…/LICENSE` → identical
+- Skill integrity: for the other 10 files, `gh api …/plugins/software-factory/skills/software-factory/<file>?ref=d552bb3e… | base64 -d | sha256sum` vs `git show HEAD:<file> | sha256sum` → 10 match, 0 differ; `git diff fcbfd79 HEAD --stat -- .claude skills-lock.json` → only LICENSE added in Round 1 fixes
+- Link check (own script, GitHub slug rules, fenced code and inline code skipped): `node <scratchpad>/linkcheck2.mjs E:/shopflick-rebuildv2 README.md AGENTS.md CONTRIBUTING.md docs/SOFTWARE_FACTORY.md .sw-factory/README.md docs/IMPLEMENTATION_PLAN.md docs/TASK_TRACKER.md .sw-factory/WO-49/{context,implementation-plan,checklist}.md` → 133 relative links, 0 broken. Repo-wide over every tracked `*.md` outside the skill → 287 links, 1 reported: `.github/pull_request_template.md:21` `../blob/main/…`, a pre-existing GitHub-web-relative URL not touched by this PR
+- `git grep` for `#3-plan-write-it`, `#6-review-pr-checklist`, `#8090-software-factory-method`, `#software-factory-execution-method`, `#3-plan-the-issue`
+- TASK_TRACKER: `grep -n "<<<<<<<\|>>>>>>>\|^=======$"`; `git diff origin/main HEAD -- docs/TASK_TRACKER.md | grep '^-'`; line counts
+- `grep` on `docs/GOVERNING_PRINCIPLES.md` (6.5), `application.yml` and `DEVELOPER_GUIDE.md` (admin variables)
+- `npx -y skills --help`
+- `gh pr checks 50`; `gh run list --branch docs/49-software-factory-method`; `gh run view 48536602027 --json status,conclusion,jobs`; `gh run view 48533489526 --json jobs`
+
+CI at review time (`gh pr checks 50`, head `b0896b3`, run 48536602027): backend **pass**, frontend pass, docker pass, CodeQL pass, codeql (java-kotlin) pass, codeql (javascript-typescript) pass, GitGuardian pass; **e2e pending (in progress)**. The previous run (48533489526, pre-rebase head `988af29`) failed backend and e2e from the TC-PWD-10 wall-clock test fixed in #52. A6 is resolved for backend; e2e must still finish green before merge.
+
+**Blocking:** none.
+
+**Advisory:**
+
+- **A9 — `.sw-factory/WO-49/checklist.md` Phase 2 notes (Tests and build: evidence out of date).** "Implemented changes are scoped" lists the changed files without `docs/IMPLEMENTATION_PLAN.md` and the skill `LICENSE`, and the `[SKIP]` reason cites "the 5 changed docs" (now 7 docs checked, 133 links). **Fix:** update both notes.
+
+### User-Facing Verification
+
+**Skipped:** no
+
+**Evidence:** README read again top to bottom: the Process row, Status, admin note and Software factory map read correctly without the vendor name and every link resolves. SOFTWARE_FACTORY read as a whole: flow → stations 3 and 6 → merge rule → agent workflow → execution method with records, artifacts and MCP mapping describe one process, consistent with AGENTS, CONTRIBUTING, `.sw-factory/README.md` and Principles 6.5 (except A11). The mermaid edits only changed label text inside existing `[...]` nodes, with no new special characters; rendering on GitHub was not checked in a browser.
+
+**Blocking:** none.
+
+**Advisory:**
+
+- **A10 — PR #50 body (User-facing verification: the PR is what people read).** It still says the skill is "unchanged" (a LICENSE was added), "0 `.env` values in the change" (A7's correction not carried over), "5 changed docs", and does not mention the TASK_TRACKER corrections to the #39, #41, #47 and #51 rows (A5 asked for this). **Fix:** refresh those lines when the PR is next updated.
+
+### Security, Privacy, And Data Safety
+
+**Skipped:** no
+
+No new secrets: the Round 1 fixes add only prose, a LICENSE (MIT, identical to upstream) and the admin note, which names variables and a generic `set -a && . ./.env && set +a` command, with no values. No `.env` values were printed during this review. The skill scripts are unchanged since the Round 1 audit (10 hashes match the pinned commit).
+
+**Blocking:** none.
+
+**Advisory:** none.
+
+### Round 2 Verdict
+
+- Total blocking: 0
+- Total advisory: 6 (A8–A13). Round 1: B1, A1, A3, A4 resolved; A2, A5, A7 resolved with residues tracked as A11 and A10; A6 resolved for backend, e2e pending.
+- Files reviewed: README.md, AGENTS.md, CONTRIBUTING.md, docs/SOFTWARE_FACTORY.md, docs/IMPLEMENTATION_PLAN.md, docs/TASK_TRACKER.md, .sw-factory/README.md, .sw-factory/WO-49/{checklist,context,implementation-plan,review-log}.md, skills-lock.json, PR #50 body; the 11 files under .claude/skills/software-factory/ checked against upstream (23 changed paths)
+- **Verdict:** APPROVED (merge still needs the e2e job green)
+
+---
+
 <!-- Subsequent rounds: copy the structure above and increment the round number. -->
