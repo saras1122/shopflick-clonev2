@@ -1,10 +1,11 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Lock, LogIn, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Drawer } from "@/components/ui/Drawer";
+import { EmptyState, RISE } from "@/components/ui/surface";
 import { useSession } from "@/lib/queries";
 import type { UserDto } from "@/lib/types";
 import { ADMIN_LINK_GROUPS } from "./admin-links";
@@ -22,7 +23,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (session.status === "pending") {
     return (
       <div role="status" aria-label="Loading admin panel" className="mx-auto max-w-7xl p-4">
-        <div className="h-40 animate-pulse rounded-[var(--radius-card)] bg-gray-200" />
+        <div className="h-40 animate-pulse rounded-xl bg-tile" />
       </div>
     );
   }
@@ -30,7 +31,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const user = session.data;
   if (!user) {
     return (
-      <AdminMessage title="Please log in">
+      <AdminMessage title="Please log in" icon={LogIn}>
         <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="font-semibold text-ink underline">
           Log in
         </Link>{" "}
@@ -40,7 +41,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
   if (user.role !== "ADMIN") {
     return (
-      <AdminMessage title="No access">
+      <AdminMessage title="No access" icon={Lock}>
         The admin panel is for admins only.{" "}
         <Link href="/" className="font-semibold text-ink underline">
           Back to the shop
@@ -50,25 +51,32 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6">
-      <aside aria-label="Admin" className="hidden w-60 shrink-0 lg:block">
-        <div className="sticky top-4 rounded-[var(--radius-card)] border border-gray-200 bg-white p-4 shadow-sm">
-          <AdminNav user={user} pathname={pathname} />
+    // #45: slate page, dark sidebar card like the header, and the content rising in on every page change.
+    <div className="flex-1 bg-slate-100">
+      <div className="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6">
+        <aside aria-label="Admin" className="hidden w-64 shrink-0 lg:block">
+          <div className={`sticky top-20 rounded-xl bg-header p-4 text-gray-300 shadow-lg ${RISE}`}>
+            <AdminNav user={user} pathname={pathname} />
+          </div>
+        </aside>
+        <div className="min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            className="mb-4 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold shadow-sm lg:hidden"
+          >
+            <Menu aria-hidden="true" size={18} />
+            Admin menu
+          </button>
+          <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} title="Admin menu">
+            <div className="-m-4 min-h-full bg-header p-4 text-gray-300">
+              <AdminNav user={user} pathname={pathname} onNavigate={() => setMenuOpen(false)} />
+            </div>
+          </Drawer>
+          <div key={pathname} className={RISE}>
+            {children}
+          </div>
         </div>
-      </aside>
-      <div className="min-w-0 flex-1">
-        <button
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-gray-300 px-4 py-2 font-semibold lg:hidden"
-        >
-          <Menu aria-hidden="true" size={18} />
-          Admin menu
-        </button>
-        <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} title="Admin menu">
-          <AdminNav user={user} pathname={pathname} onNavigate={() => setMenuOpen(false)} />
-        </Drawer>
-        {children}
       </div>
     </div>
   );
@@ -77,19 +85,22 @@ export function AdminShell({ children }: { children: ReactNode }) {
 function AdminNav({ user, pathname, onNavigate }: { user: UserDto; pathname: string; onNavigate?: () => void }) {
   return (
     <>
-      <div className="mb-4 flex items-center gap-3 border-b border-gray-200 pb-4">
-        <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-brand font-display text-lg font-bold text-brand-ink">
+      <div className="mb-4 flex items-center gap-3 border-b border-white/10 pb-4">
+        <span
+          aria-hidden="true"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand font-v1 text-lg font-bold text-brand-ink ring-4 ring-brand/20"
+        >
           {user.name.trim().charAt(0).toUpperCase() || "A"}
         </span>
         <div className="min-w-0">
-          <p className="truncate font-semibold">{user.name}</p>
-          <p className="text-sm font-semibold tracking-wide text-muted">ADMIN</p>
+          <p className="truncate font-semibold text-white">{user.name}</p>
+          <p className="mt-0.5 w-fit rounded bg-brand/15 px-1.5 text-xs font-semibold tracking-wide text-brand">ADMIN</p>
         </div>
       </div>
       <nav aria-label="Admin pages">
         {ADMIN_LINK_GROUPS.map((group) => (
           <div key={group.label} className="mb-3">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted">{group.label}</p>
+            <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">{group.label}</p>
             <ul>
               {group.links.map((link) => {
                 const current = pathname === link.href;
@@ -99,8 +110,16 @@ function AdminNav({ user, pathname, onNavigate }: { user: UserDto; pathname: str
                       href={link.href}
                       onClick={onNavigate}
                       aria-current={current ? "page" : undefined}
-                      className={`block rounded-lg px-3 py-2 font-medium hover:bg-gray-100 ${current ? "bg-gray-100 text-ink" : ""}`}
+                      data-current={current ? "true" : undefined}
+                      className={`group flex items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors duration-200 hover:bg-white/10 hover:text-white hover:no-underline ${
+                        current ? "bg-brand text-brand-ink shadow-sm hover:bg-brand hover:text-brand-ink" : ""
+                      }`}
                     >
+                      <link.icon
+                        aria-hidden="true"
+                        size={18}
+                        className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      />
                       {link.label}
                     </Link>
                   </li>
@@ -114,11 +133,13 @@ function AdminNav({ user, pathname, onNavigate }: { user: UserDto; pathname: str
   );
 }
 
-function AdminMessage({ title, children }: { title: string; children: ReactNode }) {
+function AdminMessage({ title, icon, children }: { title: string; icon: typeof Lock; children: ReactNode }) {
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center">
-      <h1 className="font-display text-3xl font-bold">{title}</h1>
-      <p className="mt-3 text-muted">{children}</p>
+      <EmptyState icon={icon}>
+        <h1 className="font-v1 text-3xl text-heading">{title}</h1>
+        <p className="text-muted">{children}</p>
+      </EmptyState>
     </div>
   );
 }

@@ -72,14 +72,14 @@ export function CheckoutSteps({ current }: { current: 0 | 1 | 2 }) {
   );
 }
 
-/** An empty state: an icon in a soft circle, a message, and the next action. */
-export function EmptyState({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children?: ReactNode }) {
+/** An empty state: an icon in a soft circle, a message (optional when the children carry it), and the next action. */
+export function EmptyState({ icon: Icon, title = "", children }: { icon: LucideIcon; title?: string; children?: ReactNode }) {
   return (
     <div className={`flex flex-col items-center gap-3 py-6 text-center ${RISE}`}>
       <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-amber-800">
         <Icon size={28} />
       </span>
-      <p className="text-lg font-semibold text-ink">{title}</p>
+      {title && <p className="text-lg font-semibold text-ink">{title}</p>}
       {children}
     </div>
   );

@@ -109,7 +109,7 @@ export function AdminOrders() {
   return (
     <section aria-labelledby="all-orders">
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <h1 id="all-orders" className="font-display text-2xl font-bold">
+        <h1 id="all-orders" className="font-v1 text-3xl text-heading">
           Orders
         </h1>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -120,7 +120,7 @@ export function AdminOrders() {
             id="status-filter"
             value={status}
             onChange={(event) => go({ status: readStatus(event.target.value) })}
-            className="rounded-full border border-gray-300 bg-white px-3 py-2"
+            className="rounded-full border border-slate-300 bg-white px-3 shadow-sm transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-amber-200 py-2"
           >
             <option value="">All statuses</option>
             {STATUSES.map((value) => (
@@ -135,7 +135,7 @@ export function AdminOrders() {
               event.preventDefault();
               go({ q: text.trim() });
             }}
-            className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-3 sm:w-80"
+            className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 shadow-sm transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-amber-200 sm:w-80"
           >
             <Search aria-hidden="true" size={18} className="text-muted" />
             <label htmlFor="order-search" className="sr-only">

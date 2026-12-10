@@ -37,4 +37,14 @@ describe("surface", () => {
     expect(screen.getByText("Your cart is empty")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Shop now" })).toBeInTheDocument();
   });
+
+  it("lets the empty state's children carry the message when no title is given", () => {
+    const { container } = render(
+      <EmptyState icon={ShoppingCart}>
+        <h1>No access</h1>
+      </EmptyState>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "No access" })).toBeInTheDocument();
+    expect(container.querySelectorAll("p")).toHaveLength(0);
+  });
 });

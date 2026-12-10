@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CARD, RISE, riseDelay } from "@/components/ui/surface";
 import { QueryState } from "@/components/ui/QueryState";
 import { formatINR } from "@/lib/format";
 import { useAnalytics } from "@/lib/queries";
@@ -75,18 +76,18 @@ export function AnalyticsView({ kind, title, description }: Props) {
   return (
     <section aria-labelledby={headingId} className="space-y-4">
       <div>
-        <h1 id={headingId} className="font-display text-2xl font-bold">
+        <h1 id={headingId} className="font-v1 text-3xl text-heading">
           {title}
         </h1>
-        <p className="text-muted">{description}</p>
+        <p className="text-slate-600">{description}</p>
       </div>
-      <fieldset className="flex flex-wrap gap-2">
+      <fieldset className="inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
         <legend className="sr-only">Period</legend>
         {RANGES.map((option) => (
           <label
             key={option.value}
-            className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 ${
-              range === option.value ? "border-ink bg-ink text-white" : "border-gray-300 bg-white hover:bg-gray-100"
+            className={`cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 ${
+              range === option.value ? "bg-ink text-white shadow-sm" : "text-slate-600 hover:bg-slate-100 hover:text-ink"
             }`}
           >
             <input
@@ -115,8 +116,8 @@ export function AnalyticsView({ kind, title, description }: Props) {
           return (
             <div aria-busy={query.isFetching} className="space-y-6">
               <div className="grid gap-6 lg:grid-cols-2">
-                <figure className="rounded-[var(--radius-card)] border border-gray-200 bg-white p-4" aria-hidden="true">
-                  <figcaption className="mb-2 text-sm font-semibold">{main.name}: share</figcaption>
+                <figure className={`${CARD} p-5 ${RISE}`} aria-hidden="true">
+                  <figcaption className="mb-3 text-sm font-semibold text-ink">{main.name}: share</figcaption>
                   <ResponsiveContainer width="100%" height={300}>
                     <PieChart accessibilityLayer={false}>
                       <Pie rootTabIndex={-1} data={slices} dataKey="value" nameKey="label" innerRadius="45%" outerRadius="80%" stroke={SURFACE} strokeWidth={2} isAnimationActive={false}>
@@ -129,8 +130,8 @@ export function AnalyticsView({ kind, title, description }: Props) {
                     </PieChart>
                   </ResponsiveContainer>
                 </figure>
-                <figure className="rounded-[var(--radius-card)] border border-gray-200 bg-white p-4" aria-hidden="true">
-                  <figcaption className="mb-2 text-sm font-semibold">{series.map((s) => s.name).join(" and ")}</figcaption>
+                <figure className={`${CARD} p-5 ${RISE}`} style={riseDelay(2)} aria-hidden="true">
+                  <figcaption className="mb-3 text-sm font-semibold text-ink">{series.map((s) => s.name).join(" and ")}</figcaption>
                   <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={bars} barGap={2} accessibilityLayer={false}>
                       <CartesianGrid vertical={false} stroke={GRID} />
