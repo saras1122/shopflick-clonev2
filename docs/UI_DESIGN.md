@@ -114,6 +114,8 @@ v1's brand text and link columns. Links go to `/`, `/product-category`, `/cart` 
 | Admin | Sidebar (avatar initial, name, "ADMIN", nav groups: Users · Products · Orders · Analytics ×4), content area. On mobile the sidebar becomes a drawer |
 | Auth pages | Centred card: icon, form, show/hide toggles, links (Forgot password?, Sign up / Sign in) |
 
+**Shopper pages (#39, #41).** Cart, checkout, order history, order detail and the shop share `components/ui/surface.tsx`: slate-100 page, serif `PageHeader`, white `CARD`s whose shadow lifts on hover, `CardHeading` with an amber icon badge, `CheckoutSteps` (Cart → Checkout → Confirmation), `EmptyState` and `PRIMARY_BUTTON`. Lists and cards rise in one after another (`RISE` + `riseDelay`, the `rise` keyframe in `globals.css`); every motion has `motion-reduce` turned off.
+
 Every data view MUST render all three states through `QueryState`: loading (a skeleton matching the final layout), empty (a message plus the next action), error (the problem `detail` plus Retry).
 
 ## 6. Accessibility
