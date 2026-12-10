@@ -179,7 +179,7 @@ Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the Software
 | Before writing a record, read its writing rules with `list_skills` / `read_skill`; stop if the MCP is unavailable | Edit the record in `docs/` in the same PR, following that document's own conventions (IDs like `F<n>-AC<m>` and `TC-…`, the [ADR template](adr/0000-template.md)). The PR and its review are the approval |
 | Set the Work Order status to `in_review` | Open the PR with `Closes #<n>`, and set `Current Status: in_review` in `context.md` |
 
-The stations, gates and risk questions above stay as they are. The method adds a recorded checklist, a plan file, and an independent review with a written verdict. Work before WO-49 (issues #1–#48) followed the earlier process and has no `.sw-factory` folder.
+The stations, gates and risk questions above stay as they are. The method adds a recorded checklist, a plan file, and an independent review with a written verdict. Work before WO-49 followed the earlier process. Its 20 Work Orders have retrospective records in `.sw-factory/` ([WO-53](../.sw-factory/WO-53/)), built from GitHub history and marked as such, with no invented review rounds.
 
 ## How this repository was bootstrapped
 

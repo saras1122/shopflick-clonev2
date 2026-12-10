@@ -9,7 +9,7 @@ There is one sub-folder per Work Order. A Work Order is a GitHub issue, and `WO-
 | `checklist.md` | Every step of the execution. Each item ends `[x]` or `[SKIP]` with a reason, and each phase ends with a certification line |
 | `context.md` | The Work Order, its requirements (PRD criteria), its blueprints (architecture docs, ADRs) and its delivery links |
 | `implementation-plan.md` | The plan, written before any code changes |
-| `review-log.md` | Review rounds written by an independent reviewer (a review subagent, or a person who did not write the change), each ending `APPROVED` or `CHANGES_REQUESTED`. Rounds are appended, never overwritten |
+| `review-log.md` | Review rounds written by an independent reviewer (a review subagent, or a person who did not write the change), each ending `APPROVED` or `CHANGES_REQUESTED`. Rounds are appended, never overwritten A retrospective record has no rounds, only a note and the verdict `NOT REVIEWED (retrospective record)` |
 
 The folder is created by the skill's script and committed in the same PR as the change:
 
@@ -18,4 +18,9 @@ bash .claude/skills/software-factory/execution/scripts/init-wo-execution.sh \
   --work-order-number "WO-<issue>" --work-order-title "<title>" --work-order-id "github-issue-<issue>"
 ```
 
-The method was adopted with [WO-49](WO-49/). Work before that (issues #1–#48) followed the earlier process recorded in each issue and PR. Those Work Orders have no folder here on purpose: writing checklists or review logs for them now would describe reviews that never happened.
+The method was adopted with [WO-49](WO-49/). The 20 Work Orders resolved before that also have folders here, added by [WO-53](WO-53/) as **retrospective records**: [WO-1](WO-1/) to [WO-10](WO-10/), [WO-15](WO-15/), [WO-31](WO-31/), [WO-33](WO-33/), [WO-35](WO-35/), [WO-37](WO-37/), [WO-39](WO-39/), [WO-41](WO-41/), [WO-43](WO-43/), [WO-45](WO-45/), [WO-47](WO-47/). Each one:
+- starts every file with a "Retrospective record" banner;
+- was built by a script from the GitHub issue, its comments and the PR;
+- copies the plan word for word as it was written at the time;
+- ticks a checklist item only when GitHub shows the evidence, and marks the rest `[SKIP]` with the reason;
+- has no review round. These Work Orders had no independent review, so each `review-log.md` says so and ends with the verdict **NOT REVIEWED (retrospective record)**.

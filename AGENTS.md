@@ -61,7 +61,7 @@ A change is finished only when `./mvnw verify`, `npm run check` and `npm run bui
 - Write the plan in the issue before creating the branch. If the code must differ from the plan, update the plan first.
 - Execute every Work Order (issue) with the `software-factory` skill: create `.sw-factory/WO-<issue>/` with its script, write `implementation-plan.md` before any code, end every checklist item `[x]` or `[SKIP]` with a reason, and commit the folder with the change. Where the skill says "MCP", use the repo equivalents in [SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md#software-factory-execution-method).
 - Never review your own work. A separate reviewer (a review subagent, or a person who did not write the change) writes `review-log.md`. Merge only when CI is green and the latest verdict is `APPROVED`.
-- Never create `.sw-factory` records for work that was not executed that way.
+- Records for past work must be clearly labelled retrospective records built from real history (see [.sw-factory/README.md](.sw-factory/README.md)). Never invent a review round, and never tick a step without evidence.
 - Stay inside the issue's scope. Open a new issue for anything else you notice.
 - Don't add a dependency without explaining why in the PR.
 - Update [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md) and the **Impl** column of [docs/TEST_CASES.md](docs/TEST_CASES.md) in the PR.
