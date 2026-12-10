@@ -43,7 +43,7 @@
 - [x] Implementation plan documented in `implementation-plan.md`
   Evidence: Written at the time as a plan section in the issue and 1 plan comment(s); copied word for word into `implementation-plan.md`. Approval recorded in 1 comment(s) on the issue.
 - [x] Testing section documented in `implementation-plan.md`
-  Evidence: The plan names tests (a tests section or TC- IDs).
+  Evidence: The plan has a tests section.
 
 ### Implementation
 

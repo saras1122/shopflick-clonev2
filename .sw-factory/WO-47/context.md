@@ -13,7 +13,7 @@
 
 ## Requirements
 
-- None named in the issue
+- PRD feature named in the issue without a criterion ID: F9 (`docs/PRD.md`)
 
 ## Blueprints
 

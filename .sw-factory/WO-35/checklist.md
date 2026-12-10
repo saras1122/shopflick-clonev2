@@ -43,7 +43,7 @@
 - [x] Implementation plan documented in `implementation-plan.md`
   Evidence: Written at the time as a plan section in the issue; copied word for word into `implementation-plan.md`.
 - [x] Testing section documented in `implementation-plan.md`
-  Evidence: The plan names tests (a tests section or TC- IDs).
+  Evidence: The inline plan says: "Plan: key by position (the list is static copy from `content/marketing.ts`) and add a test that renders two paragraphs with the same opening without a key warning.".
 
 ### Implementation
 

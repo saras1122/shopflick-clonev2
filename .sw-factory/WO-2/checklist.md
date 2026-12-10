@@ -15,7 +15,7 @@
 - [x] Review work order description provided by MCP tool output
   Evidence: Issue #2.
 - [x] Identify linked requirements and blueprints
-  Evidence: The issue names 9 PRD criteria; docs/PRD.md, docs/FEATURE_PARITY_MATRIX.md, docs/IMPLEMENTATION_PLAN.md, docs/GOVERNING_PRINCIPLES.md, docs/STACK_MIGRATION.md, docs/TEST_CASES.md, docs/SOFTWARE_FACTORY.md, docs/DEVELOPER_GUIDE.md.
+  Evidence: The issue names 9 PRD criteria; docs/PRD.md, docs/FEATURE_PARITY_MATRIX.md, docs/IMPLEMENTATION_PLAN.md, docs/TEST_CASES.md, docs/SOFTWARE_FACTORY.md, docs/GOVERNING_PRINCIPLES.md, docs/STACK_MIGRATION.md, docs/DEVELOPER_GUIDE.md.
 - [SKIP] Review every connected requirements document
   Skip reason: Not recorded at the time; GitHub history cannot show it.
 - [SKIP] Review every connected blueprint document
@@ -43,7 +43,7 @@
 - [x] Implementation plan documented in `implementation-plan.md`
   Evidence: Written at the time as a plan section in the issue and 1 plan comment(s); copied word for word into `implementation-plan.md`.
 - [x] Testing section documented in `implementation-plan.md`
-  Evidence: The plan names tests (a tests section or TC- IDs).
+  Evidence: The plan has a tests section.
 
 ### Implementation
 

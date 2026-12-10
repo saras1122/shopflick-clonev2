@@ -135,4 +135,147 @@ Checked by hand or script against GitHub:
 
 ---
 
+## Round 2
+
+Reviewer: independent review subagent (station 6, fresh pass), 2026-12-10. Scope: `git diff origin/docs/49-software-factory-method...HEAD` at `4ddb17f` (88 files), with particular attention to the Round 1 fix commit `4ddb17f`. The merge base equals the tip of `origin/docs/49-software-factory-method` (`b0896b3`), so the branch sits on the rebased PR #50. Facts were checked against live GitHub data, not against the records.
+
+Status of Round 1 findings:
+- **B1, resolved.** Every PR's comments were listed from `gh pr view <m> --json comments,reviews`. Each of the 19 PRs except #12 has exactly one comment by the author, and each of the 19 review logs links that comment as the "Author's own check". The same link appears in the "Review subagent spawned" `[SKIP]` reason. PR #13 ("## Review (station 6)"), #14, #16, #17 ("## Step 6 review …") and #18 ("## Review (step 6)") are now linked. PR #12 has zero comments, so "No review comment was posted on the PR" is true for WO-1 and WO-2. PR #22's other comment comes from `github-advanced-security` and is correctly not counted. `reviews` is empty on every PR.
+- **B2, resolved.** I recounted test files independently, counting only `/src/test/`, `*.test|spec.(ts|tsx|js|mjs)` and `e2e/` paths. Every count and example matches: WO-2 28 (`vitest.config.mts` excluded), WO-4 25, WO-9 4 (example `PasswordResetIntegrationTest.java`, and `TestMailController.java` excluded), WO-35 1 and WO-37 2 (`Testimonials.tsx` excluded). The other 14 match too. WO-1 is now `[SKIP]` and no longer claims PR #12's tests. The `docs/` counts match for all 19 PRs. (WO-2's example, `archfixture/bad/data/BadEntity.java`, is an ArchUnit fixture under `src/test/`, so it counts as test source.)
+- **A1, resolved.** WO-33 and WO-35 now have the plan `[x]` (inline "Plan, from the code review…" and "Plan: key by position…"). WO-31 names `docs/DEVELOPER_GUIDE.md` and `docs/RELEASE_READINESS.md`, which match the issue body. The regeneration also fixed WO-47 (API_SPEC, TEST_CASES, TASK_TRACKER), WO-15 (TEST_CASES, TASK_TRACKER) and WO-2 (DEVELOPER_GUIDE). I checked all three against the issue bodies.
+- **A2, resolved** (see B2).
+- **A3, resolved in another way.** The owner-decision comment (issuecomment-7563977958, created 2026-12-09T19:58:59Z) is now copied word for word into `WO-10/implementation-plan.md`, because it contains "Plan: merge #22…". The heading date 2026-12-09 matches `createdAt` in UTC. The review log still does not mention it. This is acceptable, because the decision is preserved verbatim.
+- **A4, resolved.** The README table row now covers retrospective records.
+- **A5, resolved.** The note says "two levels (three inside comments)", and my un-demote script confirms it for all 20.
+- **A6, resolved.** The PR URL is filled, and the status is `in_review`.
+- **A7, partly resolved:** see A10.
+- **A8:** see A12.
+
+### Requirements Alignment
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- **A9. `.sw-factory/WO-10/checklist.md`, "Testing section documented" `[SKIP]`; `WO-33` and `WO-35` testing evidence.** *Requirements alignment / honesty: a skip reason is false, and an evidence text is generic.*
+  - WO-10 says "The plan has no testing section". The issue body has the same `**Tests:** see the task list above and [TEST_CASES.md]…` line as WO-2 to WO-9, which are all `[x]`. It also has the test tasks T9.01 (parity sweep) and T9.03 (authorization-matrix test). Like Round 1 A1, this understates rather than overclaims.
+  - WO-33 and WO-35 cite "The plan names tests (a tests section or TC- IDs)", but they have neither. Their plans say "One test per fix." and "add a test that renders…".
+  - **Fix:** recognise the `**Tests:**` line, and make the evidence quote the matching plan text.
+- **A11. `WO-47/context.md` Requirements and `WO-1/context.md` Blueprints.** *Requirements alignment: small context gaps.*
+  - WO-47 says "None named in the issue", although the issue's Docs line says "a PRD F9 criterion". It is a criterion added by the PR, with no ID, so "no `F<n>-AC<m>` ID named" would be accurate.
+  - WO-1's issue names `docs/existing-system/README.md`, which is not listed.
+  - **Fix:** reword or add. Neither one claims something false about the work.
+
+### Blueprint Alignment
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- None. `.sw-factory/README.md`, `AGENTS.md`, `docs/SOFTWARE_FACTORY.md` and `docs/TASK_TRACKER.md` agree with each other and with the records.
+
+### Architecture And Conventions
+
+**Blocking:**
+
+- **B3. `.sw-factory/WO-53/implementation-plan.md`, "Components And Flow" and "Testing".** *Conventions: the plan does not match what was built.* AGENTS.md says: "If the code must differ from the plan, update the plan first." The Round 1 fix changed the generator's evidence rules, but the plan was not updated: `git log` shows it was last changed in `66af202`. The generator is not committed, so this plan is the only committed description of how the evidence was derived. It still describes the rules Round 1 found to produce false records:
+  - Tests: "PR files whose path contains `test`, `Test`, `spec` or `e2e/`" (the B2 bug).
+  - Review: "comments whose body starts with "Step 6"" (the B1 bug).
+  - Plan: "Plan" heading or the listed comment prefixes only. Inline `Plan:`/`Plan,` is now also matched, which is how WO-10's owner decision, #31, #33 and #35 were picked up.
+  - Blueprints: "`docs/*.md` links". Bare names such as DEVELOPER_GUIDE are now matched too.
+  - Demotion: "headings demoted two levels" (it is three inside comments).
+  - The Testing section's "three spot-checked Work Orders" (the check now covers all 20).
+
+  **Fix:** update these bullets to the rules actually used.
+- *(B1 and B2 from Round 1: resolved.)*
+
+**Advisory:**
+
+- **A10. `.sw-factory/WO-53/checklist.md`, the "Tests added or updated" `[SKIP]` note.** *Conventions: the note is inaccurate.* It says Round 1 found "four wrong skip reasons". Round 1 listed five: WO-33 ×2, WO-35 ×2 and WO-31. It also found one wrong `[x]` (WO-1). The regeneration additionally corrected WO-47, WO-15 and WO-2. The note also does not say whether B1 and B2 were re-checked by hand, which Round 1 A7 asked for. **Fix:** correct the counts, and state the re-check that was done.
+
+### Tests And Build
+
+**Commands run:**
+
+- `git fetch -q origin`; `git status -sb`; `git log --oneline`; `git diff --stat origin/docs/49-software-factory-method...HEAD`; `git show --stat 4ddb17f`
+- `git show 4ddb17f -- <WO-1, 2, 9, 10, 15, 31, 33, 35, 47, 53 files, README>`
+- `git merge-base HEAD origin/docs/49-software-factory-method`
+- `git grep -nE '^(<<<<<<<|=======$|>>>>>>>)'` over `.sw-factory`, `docs` and `AGENTS.md`, and over HEAD
+- `git diff origin/docs/49-software-factory-method...HEAD -- docs/TASK_TRACKER.md AGENTS.md docs/SOFTWARE_FACTORY.md .sw-factory/README.md`
+- `git log origin/docs/49-software-factory-method..HEAD -- .sw-factory/WO-53/implementation-plan.md`
+- `gh issue view 53`
+- `gh -R saras1122/shopflick-clonev2 issue view <n> --json number,title,body,comments,state` for all 20 issues
+- `gh -R saras1122/shopflick-clonev2 pr view <m> --json number,comments,reviews,statusCheckRollup,mergeCommit,mergedAt,headRefName` for PRs 12, 13, 14, 16–22, 32, 34, 36, 38, 40, 42, 44, 46 and 48
+- `gh api repos/saras1122/shopflick-clonev2/pulls/<m>/files --paginate --jq '.[].filename'` for the same 19 PRs
+- `gh pr view 54 --json baseRefName,headRefOid,mergeable,state`; `gh pr checks 54`
+- Python scripts in the session scratchpad (`r2/`):
+  - `b1.py`: self-review comment versus "Author's own check" and the checklist reason, all 20;
+  - `b2.py`: strict test-file recount and lookalike exclusion, all 20;
+  - `plans.py`: issue body (un-demoted by 2) and each copied comment (un-demoted by 3) compared exactly with GitHub, all 20, including the list of comments not copied;
+  - a context and review-log fact check (merge oid, branch, merge date, each CI check name and result), all 20;
+  - the bodies of the named docs versus the `context.md` blueprints, all 20.
+- Shell checks on all 20 folders:
+  - no `- [ ]` in any checklist;
+  - 4 files per folder;
+  - the banner in all 80 files;
+  - no `APPROVED` in any retrospective log;
+  - 20/20 verdicts `NOT REVIEWED (retrospective record)`;
+  - no `## Round` headers;
+  - every `[SKIP]` followed by a non-empty `Skip reason:`, and every `[x]` by `Evidence:`. The only hit was a false positive: the `[x]` "Checklist is fully filled out" item, whose evidence text mentions `[SKIP]`.
+  - the testing-section evidence compared with the test mentions in each plan.
+
+**Results:**
+
+- **Plans word for word:** all 20 issue bodies match exactly, and every copied comment matches a GitHub comment exactly. I hand-read three: WO-31, WO-10 and WO-45. The comments not copied are only approval notes ("Plan approved…", "Plan posted above; approval delegated…"), the WO-10 "Done: …" note and the WO-31 "Follow-up: packages deleted" note. None of these is a plan.
+- **Context and review-log facts:** all 20 match GitHub.
+- **Rebase:** no conflict markers. The merge base is the tip of the rebased PR #50. `docs/TASK_TRACKER.md` gains one change-log row after the WO-49 and #51/#52 rows, with no duplicate rows. PR #54 is `MERGEABLE`.
+
+**Blocking:**
+
+- None attributable to this change.
+
+**Advisory:**
+
+- **A12. CI on PR #54 (`4ddb17f`) at review time.** `backend` pass, `frontend` pass, `docker` pass, GitGuardian pass, `e2e` **pending** (`gh pr checks 54` exited 8). The Round 1 backend failure is gone now that the base contains the #52 fix. **Fix:** confirm that e2e is green before merging.
+
+### User-Facing Verification
+
+**Skipped:** yes - docs-only change, with no runtime or UI behaviour.
+
+**Evidence:** n/a
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- None.
+
+### Security, Privacy, And Data Safety
+
+**Skipped:** no
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- None. The fix commit only regenerates records from public issue and PR text and edits the WO-53 records and the README. No paths outside the allowed set changed.
+
+### Round 2 Verdict
+
+- Total blocking: 1 (B3)
+- Total advisory: 4 (A9–A12)
+- Round 1 B1, B2 and A1–A6 resolved; A7 carried into A10, and A8 into A12.
+- Files reviewed: all 88 changed files. All 20 Work Orders were re-verified by script against GitHub (self-review links, test and docs counts, plans, context and CI facts). WO-1, 2, 4, 9, 10, 15, 31, 33, 35, 37 and 47 were checked by hand. Also reviewed: the WO-53 records, `.sw-factory/README.md`, `AGENTS.md`, `docs/SOFTWARE_FACTORY.md` and `docs/TASK_TRACKER.md`.
+- **Verdict:** CHANGES_REQUESTED
+
+---
+
 <!-- Subsequent rounds: copy the structure above and increment the round number. -->

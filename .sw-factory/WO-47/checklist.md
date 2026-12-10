@@ -15,7 +15,7 @@
 - [x] Review work order description provided by MCP tool output
   Evidence: Issue #47.
 - [x] Identify linked requirements and blueprints
-  Evidence: The issue names docs/API_SPEC.md, docs/TEST_CASES.md, docs/TASK_TRACKER.md.
+  Evidence: The issue names PRD F9; docs/API_SPEC.md, docs/TEST_CASES.md, docs/TASK_TRACKER.md.
 - [SKIP] Review every connected requirements document
   Skip reason: Not recorded at the time; GitHub history cannot show it.
 - [SKIP] Review every connected blueprint document
@@ -43,7 +43,7 @@
 - [x] Implementation plan documented in `implementation-plan.md`
   Evidence: Written at the time as a plan section in the issue and 1 plan comment(s); copied word for word into `implementation-plan.md`.
 - [x] Testing section documented in `implementation-plan.md`
-  Evidence: The plan names tests (a tests section or TC- IDs).
+  Evidence: The plan has a tests line: "**Tests:**".
 
 ### Implementation
 

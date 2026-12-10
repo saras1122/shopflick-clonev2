@@ -42,8 +42,8 @@
 
 - [x] Implementation plan documented in `implementation-plan.md`
   Evidence: Written at the time as a plan section in the issue and 2 plan comment(s); copied word for word into `implementation-plan.md`. Approval recorded in 1 comment(s) on the issue.
-- [SKIP] Testing section documented in `implementation-plan.md`
-  Skip reason: The plan has no testing section.
+- [x] Testing section documented in `implementation-plan.md`
+  Evidence: The plan has a tests line: "**Tests:** see the task list above and [TEST_CASES.md](https://github.com/saras1122/shopflick-clonev2/blob/mai".
 
 ### Implementation
 

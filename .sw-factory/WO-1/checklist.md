@@ -15,7 +15,7 @@
 - [x] Review work order description provided by MCP tool output
   Evidence: Issue #1.
 - [x] Identify linked requirements and blueprints
-  Evidence: The issue names docs/FEATURE_PARITY_MATRIX.md, docs/STACK_MIGRATION.md, docs/PRD.md, docs/IMPLEMENTATION_PLAN.md, docs/TASK_TRACKER.md, docs/TEST_STRATEGY.md, docs/TEST_CASES.md, docs/OPEN_QUESTIONS.md.
+  Evidence: The issue names docs/existing-system/README.md, docs/FEATURE_PARITY_MATRIX.md, docs/STACK_MIGRATION.md, docs/PRD.md, docs/IMPLEMENTATION_PLAN.md, docs/TASK_TRACKER.md, docs/TEST_STRATEGY.md, docs/TEST_CASES.md, docs/OPEN_QUESTIONS.md.
 - [SKIP] Review every connected requirements document
   Skip reason: Not recorded at the time; GitHub history cannot show it.
 - [SKIP] Review every connected blueprint document

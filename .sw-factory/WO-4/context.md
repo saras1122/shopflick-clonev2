@@ -20,10 +20,10 @@
 - PRD.md (`docs/PRD.md`)
 - FEATURE_PARITY_MATRIX.md (`docs/FEATURE_PARITY_MATRIX.md`)
 - IMPLEMENTATION_PLAN.md (`docs/IMPLEMENTATION_PLAN.md`)
-- UI_DESIGN.md (`docs/UI_DESIGN.md`)
-- OPEN_QUESTIONS.md (`docs/OPEN_QUESTIONS.md`)
 - TEST_CASES.md (`docs/TEST_CASES.md`)
 - SOFTWARE_FACTORY.md (`docs/SOFTWARE_FACTORY.md`)
+- UI_DESIGN.md (`docs/UI_DESIGN.md`)
+- OPEN_QUESTIONS.md (`docs/OPEN_QUESTIONS.md`)
 
 ## Referenced Blueprints
 

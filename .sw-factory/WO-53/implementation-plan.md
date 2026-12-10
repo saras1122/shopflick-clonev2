@@ -32,18 +32,19 @@ Modified:
 
 For each Work Order *n*:
 1. **Delivering PR(s):** use `closedByPullRequestsReferences`. For #10 there is no link, so use PR #22, whose body references #10. #1 and #2 share PR #12.
-2. **Evidence:**
-   - **Acceptance criteria:** the issue body has an "Acceptance" heading, plus the `F<n>-AC<m>` IDs found in it.
-   - **Plan:** a "Plan" heading in the body, or plan comments (starting with `## Plan`, `## Sharpened plan`, `Plan update`, `**Plan update` or `Plan note`).
-   - **Approval:** comments containing "Plan approved", "approval delegated", "approval is delegated" or "standing dele".
-   - **Tests:** PR files whose path contains `test`, `Test`, `spec` or `e2e/`.
-   - **Docs:** PR files under `docs/`.
+2. **Evidence** (the rules actually used; Round 1 and Round 2 of the review corrected the first version):
+   - **Acceptance criteria:** the issue has an "Acceptance" heading. PRD references are the `F<n>-AC<m>` IDs, plus features named as "PRD F<n>" without a criterion ID.
+   - **Plan:** a heading containing "Plan", an inline "Plan:" / "Plan," in the body, or plan comments (starting with `## Plan`, `## Sharpened plan`, `Plan update`, `**Plan update`, `Plan note` or `Owner decision`).
+   - **Approval:** comments containing "Plan approved", "approval delegated", "approval is delegated", "standing dele" or "Plan above is final".
+   - **Testing in the plan:** a tests heading or table column, a `**Tests:**` line, `TC-` IDs, or (for inline plans) the first sentence that mentions tests. That sentence is quoted as the evidence.
+   - **Tests in the PR:** only real test files: `backend/src/test/`, `frontend/e2e/`, `frontend/src/test/`, and `*.test.*` / `*.spec.*` files. The full file list comes from the paginated API, because the PR list caps it at 100. WO-1 claims none, because PR #12's tests belong to WO-2.
+   - **Docs touched and docs named:** PR files under `docs/`. Docs named in the issue are `docs/…/*.md` paths, bare `NAME.md` and upper-case names like `DEVELOPER_GUIDE`, kept only if the file exists.
    - **CI:** the PR's `statusCheckRollup` names and conclusions.
-   - **Review:** GitHub reviews (none exist), plus PR comments whose body starts with "Step 6", which were written by the author.
+   - **Review:** GitHub reviews (none exist), and the author's own station-6 self-review comment in any of its forms ("Step 6", "Step-6", "## Review (station 6)", "## Review (step 6)").
    - **Merge:** `mergedAt` and the merge commit.
 3. **Files written:**
    - `context.md`: through `update-context-index.sh`. Requirements = the PRD IDs found; blueprints = `docs/*.md` links found in the issue; status `done`; branch and PR URL.
-   - `implementation-plan.md`: a retrospective banner, then the issue body and its plan comments **word for word**, with headings demoted two levels so they nest under the banner.
+   - `implementation-plan.md`: a retrospective banner, then the issue body and its plan comments **word for word**. Headings are demoted two levels (three inside comments), and a note says links are kept as written.
    - `checklist.md`: the template's items in order. Each is `[x]` with its evidence, or `[SKIP]` with a reason (for example "Not recorded at the time", "No test files changed in PR #M", "No independent review was done"). Phase certifications are `[SKIP]` ("phase not executed under this method").
    - `review-log.md`: a banner and a "Retrospective note" (CI checks, GitHub reviews: none, the author's Step 6 comment link if any, merge commit and date), then **Verdict: NOT REVIEWED (retrospective record)**. No review round is created.
 
@@ -61,6 +62,6 @@ For each Work Order *n*:
 Docs-only, so there are no runtime tests. Checks:
 - **Completeness:** 20 folders × 4 files. Every checklist item is `[x]` or `[SKIP]` with a reason, with no unchecked `- [ ]` anywhere in the retrospective checklists.
 - **Honesty:** no retrospective `review-log.md` contains `APPROVED`. Every retrospective file contains the banner. "Independent review" is `[SKIP]` in all 20.
-- **Fidelity:** for the three spot-checked Work Orders, the plan text equals the issue body and plan comments (diff after normalising the heading demotion), and the PR, merge commit and check names match `gh pr view`.
+- **Fidelity:** for three Work Orders I spot-checked (the reviewers checked all 20), the plan text equals the issue body and plan comments (diff after normalising the heading demotion), and the PR, merge commit and check names match `gh pr view`.
 - **Links:** the relative-link check passes on the edited docs and on the generated `context.md` files.
 - **CI:** stays green. The parity sweep is unaffected.

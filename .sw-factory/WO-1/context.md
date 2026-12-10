@@ -17,6 +17,7 @@
 
 ## Blueprints
 
+- README.md (`docs/existing-system/README.md`)
 - FEATURE_PARITY_MATRIX.md (`docs/FEATURE_PARITY_MATRIX.md`)
 - STACK_MIGRATION.md (`docs/STACK_MIGRATION.md`)
 - PRD.md (`docs/PRD.md`)
