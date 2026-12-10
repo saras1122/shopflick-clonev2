@@ -16,6 +16,10 @@ This document is the reference for every UI pull request. It keeps v1's look (bl
 | `--color-success` | `#15803D` | "Delivered", success toasts | — |
 | `--font-display` | Josefin Sans (`next/font/google`) | Wordmark, headings | "Hansen"/"Josefin Sans" references (Q9) |
 | `--font-body` | system-ui stack | Body | — |
+| `--font-v1` | `"Times New Roman", Times, serif` | Home page headings, header wordmark and links (#37) | What the live v1 site shows: it named "Hansen"/"Josefin Sans" but never loaded them |
+| `--color-page-home` / `--color-tile` | `#F7F8FA` / `#E2E8F0` | Home background / image boxes and category tiles (#37) | `customcolor`, `bg-slate-200` |
+| `--color-offer` | `#8A2BE2` | Home card prices and Add to Cart pills (5.9:1 on white, #37) | `blueviolet` |
+| `--color-heading` | `#42575E` | "Top Shoes", "What's Trending" (#37) | `#152f37cc` on the home background |
 | Radius | `--radius-card: 0.75rem`, pill buttons `9999px` | Cards, search box, tabs | Rounded-full search and pills |
 | Spacing | Tailwind default 4 px scale | | |
 | Breakpoints | `sm 640`, `md 768`, `lg 1024`, `xl 1280` | Layout switches | v1 `md`/`lg` |
@@ -100,7 +104,7 @@ v1's brand text and link columns. Links go to `/`, `/product-category`, `/cart` 
 
 | Page | Pattern |
 |---|---|
-| Home | Banner → "Shop by category" strip → promo block 1 → promo block 2 → "Top Shoes" grid (6) → "What's Trending" scroller → "Happy Customers". Order as in v1 (`Home.js`) |
+| Home | Banner → "Shop by category" strip → promo block 1 → promo block 2 → "Top Shoes" grid (6) → "What's Trending" scroller → "Happy Customers". Order as in v1 (`Home.js`). Styled like the live v1 site (#37): banner at container width and full screen height with no visible arrows or dots (they show only on keyboard focus, WCAG 2.2.2), category heading beside rounded-square tiles, "Top Shoes" in 3 columns of raised `showcase` cards, "What's Trending" in flat `trending` cards, teal Happy Customers panel. Other pages keep the `grid` and `scroller` cards |
 | Shop / search | Left filter column (Sort by: newest / price ↑ / price ↓; Category checkboxes), results header "N results", 2/3/4/5-column grid at sm/md/lg/xl |
 | Product | Gallery left (thumbnails vertical ≥ lg, horizontal below), info right: brand pill, name, category, selling price (large) and MRP struck through, Add to Cart (outline) + Buy (filled), **Delivery options** block (default text: "Free delivery on all orders · 15 days free return", Q11), Description, then "Recommended products" scroller |
 | Cart | Lines left, sticky summary right (stacked on mobile): Total quantity, Total price, **Proceed to checkout** |

@@ -220,3 +220,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | PR #21 merged; Phase 8 done |
 | 2026-12-10 | Phase 9 (hardening and release) in review on `chore/10-hardening-release` |
 | 2026-12-10 | Owner accepted deviations D1–D6; PR #22 merged; `v2.0.0-rc.1` and `v2.0.0` tagged |
+| 2026-12-10 | Home page restyled to match the live v1 site (#37), in review on `feat/37-v1-look` |

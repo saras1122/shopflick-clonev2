@@ -50,20 +50,19 @@ describe("BannerCarousel", () => {
     expect(screen.getByRole("button", { name: "Go to slide 4" })).toHaveAttribute("aria-current", "true");
   });
 
-  it("pauses while hovered or focused", () => {
+  it("keeps rotating under the mouse, as v1 did, and pauses while focused", () => {
     vi.useFakeTimers();
     render(<BannerCarousel />);
-    const region = screen.getByRole("region", { name: "Offers" });
-    fireEvent.mouseEnter(region);
-    act(() => vi.advanceTimersByTime(BANNER_INTERVAL_MS * 2));
-    expect(currentSlide()).toBe("1 of 5");
-    fireEvent.mouseLeave(region);
-    fireEvent.focus(screen.getByRole("button", { name: "Next slide" }));
-    act(() => vi.advanceTimersByTime(BANNER_INTERVAL_MS * 2));
-    expect(currentSlide()).toBe("1 of 5");
-    fireEvent.blur(screen.getByRole("button", { name: "Next slide" }), { relatedTarget: document.body });
+    // #37: the banner fills the screen, so pausing on hover would stop it almost always.
+    fireEvent.mouseEnter(screen.getByRole("region", { name: "Offers" }));
     act(() => vi.advanceTimersByTime(BANNER_INTERVAL_MS));
     expect(currentSlide()).toBe("2 of 5");
+    fireEvent.focus(screen.getByRole("button", { name: "Next slide" }));
+    act(() => vi.advanceTimersByTime(BANNER_INTERVAL_MS * 2));
+    expect(currentSlide()).toBe("2 of 5");
+    fireEvent.blur(screen.getByRole("button", { name: "Next slide" }), { relatedTarget: document.body });
+    act(() => vi.advanceTimersByTime(BANNER_INTERVAL_MS));
+    expect(currentSlide()).toBe("3 of 5");
   });
 
   it("does not rotate under reduced motion", () => {
@@ -203,7 +202,12 @@ describe("user events smoke", () => {
   it("uses userEvent without fake timers", async () => {
     const user = userEvent.setup();
     render(<BannerCarousel />);
-    await user.click(screen.getByRole("button", { name: "Next slide" }));
+    // #37: like v1, the arrows are invisible to the mouse; keyboard users still reach them.
+    expect(screen.getByRole("button", { name: "Next slide" })).toHaveClass("opacity-0", "pointer-events-none");
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Next slide" })).toHaveFocus();
+    await user.keyboard("{Enter}");
     expect(currentSlide()).toBe("2 of 5");
   });
 });

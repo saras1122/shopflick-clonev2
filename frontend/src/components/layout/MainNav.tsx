@@ -23,7 +23,7 @@ export function MainNav({ vertical = false, onNavigate }: { vertical?: boolean; 
               className={
                 vertical
                   ? "block rounded px-3 py-3 font-semibold tracking-[2px] hover:bg-gray-100"
-                  : "tracking-[2px] text-white hover:text-brand"
+                  : "font-v1 font-bold tracking-[2px] text-white transition-colors hover:text-brand hover:no-underline"
               }
             >
               {link.label}

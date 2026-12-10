@@ -10,7 +10,7 @@ import { promos } from "@/content/marketing";
 /** Home (F3-AC8…13), sections in v1's order. */
 export default function HomePage() {
   return (
-    <>
+    <div className="bg-page-home">
       <h1 className="sr-only">ShopFlick: shop electronics, shoes and more</h1>
       <BannerCarousel />
       <CategoryStrip />
@@ -19,6 +19,6 @@ export default function HomePage() {
       <TopShoes />
       <TrendingShoes />
       <Testimonials />
-    </>
+    </div>
   );
 }

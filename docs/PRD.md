@@ -109,7 +109,7 @@ Each criterion has an ID (`F<feature>-AC<n>`) used by the [parity matrix](FEATUR
 | F3-AC5 | The footer keeps v1's brand text and columns. Every link goes to a real page or is removed. Icons render |
 | F3-AC6 | Toasts appear top-centre for success and error feedback, and are announced to screen readers |
 | F3-AC7 | Unknown URLs show a branded 404 page with a link home |
-| F3-AC8 | The home banner rotates v1's 5 banner images every 12 s, has previous/next buttons, pauses on hover/focus, and does not auto-rotate under `prefers-reduced-motion` |
+| F3-AC8 | The home banner rotates v1's 5 banner images every 12 s, has previous/next buttons, pauses on keyboard focus (not on hover, as in v1; #37), and does not auto-rotate under `prefers-reduced-motion` |
 | F3-AC9 | The "Shop by category" strip shows each category with ≥ 1 active product, scrolls horizontally with buttons, and links to `/product-category?category=<slug>` |
 | F3-AC10 | The promo blocks and "Happy Customers" section render with the copy decided in [OPEN_QUESTIONS Q8](OPEN_QUESTIONS.md) (default: v1 copy) |
 | F3-AC11 | "Top Shoes" shows the first 6 active shoes as cards with Add to Cart |

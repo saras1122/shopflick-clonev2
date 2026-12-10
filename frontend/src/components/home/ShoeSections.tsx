@@ -11,25 +11,25 @@ import { Reveal } from "./Reveal";
 const SHOES: BrowseState = { categories: ["shoes"], sort: "newest", q: "" };
 export const TOP_SHOES = 6;
 export const TRENDING_SHOES = 12;
-const SIX_COLUMNS = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6";
+const THREE_COLUMNS = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
 
 /** "Top Shoes": the first 6 active shoes as cards (F3-AC11). */
 export function TopShoes() {
   const shoes = useProducts(SHOES, TOP_SHOES);
   return (
-    <Reveal className="mx-auto max-w-7xl px-3 py-8 md:px-6">
+    <Reveal className="mx-auto max-w-5xl px-3 py-8 md:px-6">
       <section aria-labelledby="top-shoes">
-        <h2 id="top-shoes" className="mb-6 text-center font-display text-3xl font-semibold md:text-4xl">
+        <h2 id="top-shoes" className="mb-6 text-center font-v1 text-3xl font-semibold text-heading md:text-4xl">
           {headings.topShoes}
         </h2>
         <QueryState
           query={shoes}
           label="shoes"
-          loading={<ProductGridSkeleton count={TOP_SHOES} className={SIX_COLUMNS} />}
+          loading={<ProductGridSkeleton count={TOP_SHOES} className={THREE_COLUMNS} variant="showcase" />}
           isEmpty={(page) => page.items.length === 0}
           empty="No shoes in stock yet."
         >
-          {(page) => <ProductGrid products={page.items.slice(0, TOP_SHOES)} className={SIX_COLUMNS} />}
+          {(page) => <ProductGrid products={page.items.slice(0, TOP_SHOES)} className={THREE_COLUMNS} variant="showcase" />}
         </QueryState>
       </section>
     </Reveal>
@@ -41,12 +41,12 @@ export function TrendingShoes() {
   const shoes = useProducts(SHOES, TRENDING_SHOES);
   const items = { ...shoes, data: shoes.data?.items };
   return (
-    <Reveal className="mx-auto max-w-7xl px-3 py-8 md:px-6">
+    <Reveal className="mx-auto max-w-6xl px-3 py-8 md:px-6">
       <section aria-labelledby="trending">
-        <h2 id="trending" className="mb-6 font-display text-3xl font-semibold md:text-4xl">
+        <h2 id="trending" className="mb-6 font-v1 text-3xl font-semibold text-heading md:text-4xl">
           {headings.trending}
         </h2>
-        <ProductScroller label={headings.trending} query={items} empty="Nothing trending yet." />
+        <ProductScroller label={headings.trending} query={items} empty="Nothing trending yet." variant="trending" />
       </section>
     </Reveal>
   );

@@ -61,7 +61,7 @@ Totals, counting each row once by its first decision: **103 rows**. Keep 35, Fix
 
 | # | v1 behaviour | v1 evidence | v2 decision | v2 ref | Verified by |
 |---|---|---|---|---|---|
-| P-29 | Banner carousel, 5 bundled images, auto-advance 12 s, no arrows | F4 | **Fix**: same images and timing; adds prev/next, pause on hover/focus, reduced-motion support | F3-AC8 | TC-UI-07 |
+| P-29 | Banner carousel, 5 bundled images, auto-advance 12 s, no arrows | F4 | **Fix**: same images and timing; prev/next and dots shown only on keyboard focus, pause on focus (not hover, #37), reduced-motion support | F3-AC8 | TC-UI-07 |
 | P-30 | "Shop by category" strip: one image per category, horizontal scroll with buttons, links to category page | F4 | **Keep**; the N+1 query becomes one query | F2-AC1, F3-AC9 | TC-CAT-01, TC-CAT-02, TC-UI-08 |
 | P-31 | Promo blocks (`HomePage1`, `HomePage2`) with static images and copy | F4 | **Keep** ⚑ (copy unchanged until Q8 is answered) | F3-AC10 | TC-UI-09 |
 | P-32 | "Top Shoes": first 6 shoes as cards with Add to Cart | F4 | **Keep** | F3-AC11 | TC-UI-10 |
