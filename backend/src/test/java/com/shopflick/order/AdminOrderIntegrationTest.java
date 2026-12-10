@@ -87,6 +87,16 @@ class AdminOrderIntegrationTest extends OrderTestSupport {
     }
 
     @Test
+    void anEmptyStatusValueMeansNoFilterInsteadOfAServerError() { // #33
+        Admin admin = newAdmin();
+        Shopper me = newShopper();
+        placeOrder(me, product("Pods", "100.00", 10, false));
+        assertThat(mvc.get().uri("/api/admin/orders?status=PENDING&status=").cookie(admin.session())).hasStatusOk()
+                .bodyJson().extractingPath("$.totalItems").isEqualTo(1);
+        assertThat(mvc.get().uri("/api/admin/orders?status=").cookie(admin.session())).hasStatusOk();
+    }
+
+    @Test
     void detailHasItemsShippingHistoryCustomerAndAllowedMoves() { // TC-ADM-O-05
         Admin admin = newAdmin();
         Shopper me = newShopper();

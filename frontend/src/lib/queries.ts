@@ -226,6 +226,15 @@ function invalidateStock(queryClient: QueryClient) {
   }
 }
 
+/** After checkout finds the cart out of date (sold out, unavailable): the cart, its badge and stock views ask again. */
+export function useRefreshCart() {
+  const queryClient = useQueryClient();
+  return () => {
+    void queryClient.invalidateQueries({ queryKey: queryKeys.cart });
+    invalidateStock(queryClient);
+  };
+}
+
 /** O1. Always fresh: the shopper is about to pay this. */
 export function useCheckoutPreview() {
   return useQuery({

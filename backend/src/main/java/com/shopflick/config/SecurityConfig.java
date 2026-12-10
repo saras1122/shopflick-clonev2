@@ -47,6 +47,9 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 @EnableWebSecurity
 public class SecurityConfig {
 
+    /** On a 403 from the CSRF check only (API_SPEC §1). */
+    public static final String CSRF_REJECTED_HEADER = "X-Csrf-Rejected";
+
     public static final String CSRF_COOKIE = "XSRF-TOKEN";
 
     @Bean
@@ -93,10 +96,15 @@ public class SecurityConfig {
             .exceptionHandling(e -> e
                 .authenticationEntryPoint((request, response, ex) -> problems.write(
                     request, response, ErrorCode.UNAUTHENTICATED, "Please sign in to continue."))
-                .accessDeniedHandler((request, response, ex) -> problems.write(
-                    request, response, ErrorCode.FORBIDDEN, ex instanceof CsrfException
+                .accessDeniedHandler((request, response, ex) -> {
+                    // The client retries once with a fresh token only when this header says the CSRF check failed.
+                    if (ex instanceof CsrfException) {
+                        response.setHeader(CSRF_REJECTED_HEADER, "true");
+                    }
+                    problems.write(request, response, ErrorCode.FORBIDDEN, ex instanceof CsrfException
                         ? "Your security token is missing or has expired. Reload the page and try again."
-                        : "You do not have access to this resource.")));
+                        : "You do not have access to this resource.");
+                }));
         return http.build();
     }
 

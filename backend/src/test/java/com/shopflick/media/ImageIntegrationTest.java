@@ -8,6 +8,8 @@ import com.shopflick.common.ErrorCode;
 import com.shopflick.support.IntegrationTest;
 import java.util.Arrays;
 import org.junit.jupiter.api.Test;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 
@@ -87,6 +89,19 @@ class ImageIntegrationTest extends IntegrationTest {
         ImageDto image = images.store(ImageFormatTest.WEBP, null);
         String key = repository.findById(java.util.UUID.fromString(image.id())).orElseThrow().getStorageKey();
         assertThat(key).isEqualTo(image.id().substring(0, 2) + "/" + image.id() + ".webp");
+    }
+
+    @Test
+    void aFileIsRemovedWhenTheUploadDoesNotCommit(@Autowired PlatformTransactionManager transactions) { // #33
+        TransactionTemplate template = new TransactionTemplate(transactions);
+        ImageDto image = template.execute(status -> {
+            ImageDto stored = images.store(ImageFormatTest.PNG, null);
+            status.setRollbackOnly(); // stands in for a failure after store(), such as a failing commit
+            return stored;
+        });
+        assertThat(repository.findById(java.util.UUID.fromString(image.id()))).isEmpty();
+        String key = image.id().substring(0, 2) + "/" + image.id() + ".png";
+        assertThat(storage.read(key)).isEmpty();
     }
 
     private static void assertCode(org.assertj.core.api.ThrowableAssert.ThrowingCallable call, ErrorCode code) {

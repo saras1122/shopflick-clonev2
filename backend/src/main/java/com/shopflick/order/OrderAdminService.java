@@ -18,6 +18,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
@@ -60,7 +61,9 @@ public class OrderAdminService {
     public PageResponse<AdminOrderSummaryDto> list(Collection<OrderStatus> statuses, String q, int page, int size) {
         String text = q == null ? "" : q.strip();
         String pattern = text.isEmpty() ? null : LikeEscaper.contains(text);
-        Page<Order> found = orders.findAll(matching(Set.copyOf(statuses), pattern),
+        // An empty value (`?status=` or a trailing comma) binds to null: it means no filter, not an error.
+        Set<OrderStatus> wanted = statuses.stream().filter(Objects::nonNull).collect(Collectors.toUnmodifiableSet());
+        Page<Order> found = orders.findAll(matching(wanted, pattern),
                 PageRequest.of(page, size, NEWEST_FIRST));
 
         List<Long> ids = found.getContent().stream().map(Order::getId).toList();

@@ -18,6 +18,8 @@ type Problem = {
 
 export const CSRF_COOKIE = "XSRF-TOKEN";
 export const CSRF_HEADER = "X-XSRF-TOKEN";
+/** Set by the server on a 403 caused by the CSRF check, not by missing rights. */
+export const CSRF_REJECTED_HEADER = "X-Csrf-Rejected";
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 const NETWORK_ERROR = "Could not reach the server. Check your connection and try again.";
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
@@ -105,8 +107,9 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
   let response: Response;
   try {
     response = await send(path, options, method);
-    if (response.status === 403 && !SAFE_METHODS.has(method)) {
-      // The CSRF cookie may have expired: get a new one and try exactly once more.
+    if (response.status === 403 && !SAFE_METHODS.has(method) && response.headers.get(CSRF_REJECTED_HEADER) === "true") {
+      // The CSRF token was refused (expired or rotated): get a new one and try exactly once more.
+      // Other 403s are real refusals, and resending them (an image upload, say) would only repeat the work.
       await refreshCsrfToken();
       response = await send(path, options, method);
     }

@@ -2,6 +2,9 @@ import { z } from "zod";
 
 /** Client-side mirrors of the server's Bean Validation (ARCHITECTURE §4). The server stays the authority. */
 
+/** The most of one product a cart line may hold (server: UpdateCartItemRequest `@Max(99)`). */
+export const MAX_LINE_QUANTITY = 99;
+
 export function utf8Length(value: string): number {
   return new TextEncoder().encode(value).length;
 }

@@ -33,6 +33,14 @@ beforeEach(() => {
 
 // TC-CART-16 (F4-AC5, F4-AC6, F4-AC14)
 describe("cart line stepper", () => {
+  it("stops + at 99, the most one line may hold, even with more in stock (#33)", async () => {
+    signedInWith(cart([cartLine({ quantity: 99, availableStock: 150 })]));
+    renderWithClient(<CartView />);
+    const group = await screen.findByRole("group", { name: "Quantity of boAt Airdopes 141" });
+    expect(within(group).getByRole("button", { name: "Increase quantity" })).toBeDisabled();
+    expect(within(group).getByRole("button", { name: "Decrease quantity" })).toBeEnabled();
+  });
+
   it("disables − at 1 and + at the stock, and sends the new quantity", async () => {
     signedInWith(cart([cartLine({ quantity: 1, availableStock: 2 })]));
     let sent: unknown;
@@ -156,5 +164,18 @@ describe("cart page states", () => {
     fail = false;
     await userEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByRole("list", { name: "Cart items" })).toBeInTheDocument();
+  });
+});
+
+describe("cart without a valid session (#33)", () => {
+  it("asks to log in instead of loading forever when the cookie is no longer accepted", async () => {
+    server.use(
+      http.get("*/api/auth/me", () =>
+        HttpResponse.json({ status: 401, code: "UNAUTHENTICATED" }, { status: 401, headers: { "Content-Type": "application/problem+json" } }),
+      ),
+    );
+    renderWithClient(<CartView />);
+    expect(await screen.findByText("Please log in to see your cart")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login?next=%2Fcart");
   });
 });

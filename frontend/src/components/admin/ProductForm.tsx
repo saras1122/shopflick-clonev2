@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { TextField } from "@/components/auth/TextField";
@@ -24,6 +25,7 @@ type Props = { product?: AdminProductDto; onDone: () => void };
 export function ProductForm({ product, onDone }: Props) {
   const categories = useCategories();
   const save = useSaveProduct();
+  const [uploading, setUploading] = useState(0);
   const {
     register,
     handleSubmit,
@@ -53,6 +55,7 @@ export function ProductForm({ product, onDone }: Props) {
     setValue("images", update(getValues("images")), { shouldDirty: true, shouldValidate: isSubmitted });
 
   const onSubmit = handleSubmit((values) => {
+    if (uploading > 0) return; // the new images would be lost
     save.mutate(
       {
         id: product?.id,
@@ -149,15 +152,19 @@ export function ProductForm({ product, onDone }: Props) {
         {...register("stock", { valueAsNumber: true })}
       />
       <div className="sm:col-span-2">
-        <ImagePicker images={images} onChange={onImages} error={errors.images?.message ?? errors.images?.root?.message} />
+        <ImagePicker images={images} onChange={onImages} onUploadingChange={setUploading} error={errors.images?.message ?? errors.images?.root?.message} />
       </div>
       <TextArea label="Description (optional)" error={errors.description?.message} {...register("description")} />
       <div className="flex justify-end gap-3 sm:col-span-2">
         <button type="button" onClick={onDone} className="rounded-full border border-gray-300 px-5 py-2 font-semibold hover:bg-gray-100">
           Cancel
         </button>
-        <button type="submit" disabled={save.isPending} className="rounded-full bg-brand px-5 py-2 font-semibold text-brand-ink disabled:opacity-60">
-          {save.isPending ? "Saving…" : product ? "Save changes" : "Upload product"}
+        <button
+          type="submit"
+          disabled={save.isPending || uploading > 0}
+          className="rounded-full bg-brand px-5 py-2 font-semibold text-brand-ink disabled:opacity-60"
+        >
+          {save.isPending ? "Saving…" : uploading > 0 ? "Waiting for images…" : product ? "Save changes" : "Upload product"}
         </button>
       </div>
     </form>
