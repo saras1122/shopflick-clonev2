@@ -40,10 +40,10 @@
 
 (see `execution/writing-implementation-plans.md`)
 
-- [SKIP] Implementation plan documented in `implementation-plan.md`
-  Skip reason: The issue has no plan section or plan comment.
-- [SKIP] Testing section documented in `implementation-plan.md`
-  Skip reason: The plan has no testing section.
+- [x] Implementation plan documented in `implementation-plan.md`
+  Evidence: Written at the time as a plan section in the issue; copied word for word into `implementation-plan.md`.
+- [x] Testing section documented in `implementation-plan.md`
+  Evidence: The plan names tests (a tests section or TC- IDs).
 
 ### Implementation
 
@@ -62,7 +62,7 @@
 ### Review
 
 - [SKIP] Review subagent spawned per `execution/review.md` and returned a verdict
-  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #34. The only review record is the builder's own "Step 6" comment on PR #34 (https://github.com/saras1122/shopflick-clonev2/pull/34#issuecomment-7575034064).
+  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #34. The only review record is the builder's own station-6 self-review comment on PR #34 (https://github.com/saras1122/shopflick-clonev2/pull/34#issuecomment-7575034064).
 - [SKIP] All acceptance criteria from the Work Order and linked requirements are satisfied
   Skip reason: Not independently verified at the time.
 - [SKIP] Architecture is aligned with linked blueprints, or documented drift is accepted

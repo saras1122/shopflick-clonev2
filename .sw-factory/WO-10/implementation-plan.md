@@ -6,7 +6,7 @@
 
 > **Retrospective record.** Reconstructed on 2026-12-10 by a script from GitHub issue #10 and PR #22. This Work Order was delivered on 2026-12-09 under the earlier process, before the Software Factory execution method was adopted ([WO-49](../WO-49/)). It records only what the GitHub history shows.
 
-The plan below is copied word for word from the issue and its plan comments, with headings moved down two levels. It predates the method's plan template, so it is not restructured into that template. Links inside the copied text are kept as written; relative ones were written for `docs/` and may not resolve from this folder.
+The plan below is copied word for word from the issue and its plan comments, with headings moved down two levels (three inside comments). It predates the method's plan template, so it is not restructured into that template. Links inside the copied text are kept as written; relative ones were written for `docs/` and may not resolve from this folder.
 
 ## Issue #10 as written
 
@@ -65,3 +65,7 @@ Prove parity and the non-functional requirements, then release v2.0.0.
 | T9.06 | `docs/CHANGES_FROM_V1.md`, `docs/RELEASE_READINESS.md` (NFR status, deviations for written acceptance, the owner checklist), README status, TASK_TRACKER. |
 | T9.07 | **Not built:** Q13 = No (fresh start, accepted 2026-12-09), so F12 is out of scope. |
 | T9.08 | After merge: the owner walks TEST_CASES §10 and accepts the deviations; then `v2.0.0` is tagged (images build from the tag). |
+
+### Comment by saras1122 on 2026-12-09
+
+Owner decision (2026-12-10, in the working session): deviations D1–D6 in docs/RELEASE_READINESS.md are **accepted**, and the release goes ahead without a separate walk-through of the TEST_CASES §10 checklist. Plan: merge #22 when CI is green, tag `v2.0.0-rc.1`, then `v2.0.0`, and close this issue.

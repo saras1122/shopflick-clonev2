@@ -15,7 +15,7 @@
 - [x] Review work order description provided by MCP tool output
   Evidence: Issue #15.
 - [x] Identify linked requirements and blueprints
-  Evidence: The issue names 1 PRD criteria.
+  Evidence: The issue names 1 PRD criteria; docs/TEST_CASES.md, docs/TASK_TRACKER.md.
 - [SKIP] Review every connected requirements document
   Skip reason: Not recorded at the time; GitHub history cannot show it.
 - [SKIP] Review every connected blueprint document
@@ -62,7 +62,7 @@
 ### Review
 
 - [SKIP] Review subagent spawned per `execution/review.md` and returned a verdict
-  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #16.
+  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #16. The only review record is the builder's own station-6 self-review comment on PR #16 (https://github.com/saras1122/shopflick-clonev2/pull/16#issuecomment-7556260348).
 - [SKIP] All acceptance criteria from the Work Order and linked requirements are satisfied
   Skip reason: Not independently verified at the time.
 - [SKIP] Architecture is aligned with linked blueprints, or documented drift is accepted

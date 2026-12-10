@@ -9,7 +9,7 @@
 ## Retrospective note (no review round)
 
 - **Independent review:** none. No review subagent or second person reviewed this Work Order at the time, and GitHub shows no reviews on PR #34.
-- **Author's own check:** The builder posted its own "Step 6" review comment (https://github.com/saras1122/shopflick-clonev2/pull/34#issuecomment-7575034064). It is a self-review, not an independent one.
+- **Author's own check:** The builder posted its own station-6 self-review comment (https://github.com/saras1122/shopflick-clonev2/pull/34#issuecomment-7575034064). It is a self-review, not an independent one.
 - **CI checks on PR #34:** backend: success; codeql (java-kotlin): success; codeql (javascript-typescript): success; frontend: success; docker: success; e2e: success; CodeQL: success; GitGuardian Security Checks: success.
 - **Merged:** 2026-12-10 as `2ebbca5` (squash), closing issue #33.
 

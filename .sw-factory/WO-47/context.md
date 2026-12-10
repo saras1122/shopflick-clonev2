@@ -17,7 +17,9 @@
 
 ## Blueprints
 
-- None named in the issue
+- API_SPEC.md (`docs/API_SPEC.md`)
+- TEST_CASES.md (`docs/TEST_CASES.md`)
+- TASK_TRACKER.md (`docs/TASK_TRACKER.md`)
 
 ## Referenced Blueprints
 

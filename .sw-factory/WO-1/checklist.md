@@ -49,8 +49,8 @@
 
 - [SKIP] Implemented changes are scoped to the Work Order
   Skip reason: Scope was not independently checked at the time.
-- [x] Tests added or updated for changed behavior
-  Evidence: PR #12 changed 29 test file(s), e.g. `backend/src/test/java/archfixture/bad/data/BadEntity.java`.
+- [SKIP] Tests added or updated for changed behavior
+  Skip reason: Phase 0 was analysis and planning. PR #12 also delivered WO-2 (phase 1), and its test files belong to that Work Order.
 - [x] Documentation, generated files, fixtures, migrations, or config updated where relevant
   Evidence: PR #12 changed 34 file(s) under `docs/`.
 

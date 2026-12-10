@@ -50,7 +50,7 @@
 - [SKIP] Implemented changes are scoped to the Work Order
   Skip reason: Scope was not independently checked at the time.
 - [x] Tests added or updated for changed behavior
-  Evidence: PR #38 changed 3 test file(s), e.g. `frontend/src/components/catalog/ProductCard.test.tsx`.
+  Evidence: PR #38 changed 2 test file(s), e.g. `frontend/src/components/catalog/ProductCard.test.tsx`.
 - [x] Documentation, generated files, fixtures, migrations, or config updated where relevant
   Evidence: PR #38 changed 5 file(s) under `docs/`.
 
@@ -62,7 +62,7 @@
 ### Review
 
 - [SKIP] Review subagent spawned per `execution/review.md` and returned a verdict
-  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #38. The only review record is the builder's own "Step 6" comment on PR #38 (https://github.com/saras1122/shopflick-clonev2/pull/38#issuecomment-7575673794).
+  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #38. The only review record is the builder's own station-6 self-review comment on PR #38 (https://github.com/saras1122/shopflick-clonev2/pull/38#issuecomment-7575673794).
 - [SKIP] All acceptance criteria from the Work Order and linked requirements are satisfied
   Skip reason: Not independently verified at the time.
 - [SKIP] Architecture is aligned with linked blueprints, or documented drift is accepted

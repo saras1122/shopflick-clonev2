@@ -62,7 +62,7 @@
 ### Review
 
 - [SKIP] Review subagent spawned per `execution/review.md` and returned a verdict
-  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #44. The only review record is the builder's own "Step 6" comment on PR #44 (https://github.com/saras1122/shopflick-clonev2/pull/44#issuecomment-7576349127).
+  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #44. The only review record is the builder's own station-6 self-review comment on PR #44 (https://github.com/saras1122/shopflick-clonev2/pull/44#issuecomment-7576349127).
 - [SKIP] All acceptance criteria from the Work Order and linked requirements are satisfied
   Skip reason: Not independently verified at the time.
 - [SKIP] Architecture is aligned with linked blueprints, or documented drift is accepted

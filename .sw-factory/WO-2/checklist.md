@@ -15,7 +15,7 @@
 - [x] Review work order description provided by MCP tool output
   Evidence: Issue #2.
 - [x] Identify linked requirements and blueprints
-  Evidence: The issue names 9 PRD criteria; docs/PRD.md, docs/FEATURE_PARITY_MATRIX.md, docs/IMPLEMENTATION_PLAN.md, docs/GOVERNING_PRINCIPLES.md, docs/STACK_MIGRATION.md, docs/TEST_CASES.md, docs/SOFTWARE_FACTORY.md.
+  Evidence: The issue names 9 PRD criteria; docs/PRD.md, docs/FEATURE_PARITY_MATRIX.md, docs/IMPLEMENTATION_PLAN.md, docs/GOVERNING_PRINCIPLES.md, docs/STACK_MIGRATION.md, docs/TEST_CASES.md, docs/SOFTWARE_FACTORY.md, docs/DEVELOPER_GUIDE.md.
 - [SKIP] Review every connected requirements document
   Skip reason: Not recorded at the time; GitHub history cannot show it.
 - [SKIP] Review every connected blueprint document
@@ -50,7 +50,7 @@
 - [SKIP] Implemented changes are scoped to the Work Order
   Skip reason: Scope was not independently checked at the time.
 - [x] Tests added or updated for changed behavior
-  Evidence: PR #12 changed 29 test file(s), e.g. `backend/src/test/java/archfixture/bad/data/BadEntity.java`.
+  Evidence: PR #12 changed 28 test file(s), e.g. `backend/src/test/java/archfixture/bad/data/BadEntity.java`.
 - [x] Documentation, generated files, fixtures, migrations, or config updated where relevant
   Evidence: PR #12 changed 34 file(s) under `docs/`.
 

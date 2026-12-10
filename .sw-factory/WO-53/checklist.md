@@ -42,7 +42,7 @@
 - [x] Implemented changes are scoped to the Work Order
   Note: only `.sw-factory/`, .sw-factory/README.md, AGENTS.md, SOFTWARE_FACTORY.md and TASK_TRACKER changed; no code; no past issue or PR edited.
 - [SKIP] Tests added or updated for changed behavior
-  Skip reason: docs only, no runtime behaviour. Verified instead: 20/20 folders complete, no unchecked items, no `APPROVED` in any retrospective log, review `[SKIP]` in all 20; WO-6, WO-15 and WO-47 plans match GitHub word for word and their PR and merge commit match; two generator bugs found and fixed by these checks (100-file cap on the PR list → paginated API; "Step-6" spelling).
+  Skip reason: docs only, no runtime behaviour. Verified instead: 20/20 folders complete, no unchecked items, no `APPROVED` in any retrospective log, review `[SKIP]` in all 20. Plans match GitHub word for word, with the PR and merge commit matching, checked by me (WO-6, WO-15, WO-47) and by the Round 1 reviewer (all 20). My checks found two generator bugs (the 100-file cap on the PR list, and the "Step-6" spelling). Review Round 1 found two more (self-review comment formats; non-test files counted as tests) and four wrong skip reasons. All were fixed by regenerating; see `review-log.md`.
 - [x] Documentation, generated files, fixtures, migrations, or config updated where relevant
   Note: 80 generated record files; README/AGENTS/SOFTWARE_FACTORY/TASK_TRACKER updated.
 

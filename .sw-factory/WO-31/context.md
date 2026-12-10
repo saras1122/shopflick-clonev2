@@ -17,7 +17,8 @@
 
 ## Blueprints
 
-- None named in the issue
+- DEVELOPER_GUIDE.md (`docs/DEVELOPER_GUIDE.md`)
+- RELEASE_READINESS.md (`docs/RELEASE_READINESS.md`)
 
 ## Referenced Blueprints
 

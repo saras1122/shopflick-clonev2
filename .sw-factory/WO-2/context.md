@@ -24,6 +24,7 @@
 - STACK_MIGRATION.md (`docs/STACK_MIGRATION.md`)
 - TEST_CASES.md (`docs/TEST_CASES.md`)
 - SOFTWARE_FACTORY.md (`docs/SOFTWARE_FACTORY.md`)
+- DEVELOPER_GUIDE.md (`docs/DEVELOPER_GUIDE.md`)
 
 ## Referenced Blueprints
 

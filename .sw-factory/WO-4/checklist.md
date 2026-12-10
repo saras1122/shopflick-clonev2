@@ -50,7 +50,7 @@
 - [SKIP] Implemented changes are scoped to the Work Order
   Skip reason: Scope was not independently checked at the time.
 - [x] Tests added or updated for changed behavior
-  Evidence: PR #14 changed 26 test file(s), e.g. `backend/src/test/java/com/shopflick/auth/AdminBootstrapIntegrationTest.java`.
+  Evidence: PR #14 changed 25 test file(s), e.g. `backend/src/test/java/com/shopflick/auth/AdminBootstrapIntegrationTest.java`.
 - [x] Documentation, generated files, fixtures, migrations, or config updated where relevant
   Evidence: PR #14 changed 4 file(s) under `docs/`.
 
@@ -62,7 +62,7 @@
 ### Review
 
 - [SKIP] Review subagent spawned per `execution/review.md` and returned a verdict
-  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #14.
+  Skip reason: No independent review was done: no review subagent and no GitHub review on PR #14. The only review record is the builder's own station-6 self-review comment on PR #14 (https://github.com/saras1122/shopflick-clonev2/pull/14#issuecomment-7555811454).
 - [SKIP] All acceptance criteria from the Work Order and linked requirements are satisfied
   Skip reason: Not independently verified at the time.
 - [SKIP] Architecture is aligned with linked blueprints, or documented drift is accepted

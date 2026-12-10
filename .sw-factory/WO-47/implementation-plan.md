@@ -6,7 +6,7 @@
 
 > **Retrospective record.** Reconstructed on 2026-12-10 by a script from GitHub issue #47 and PR #48. This Work Order was delivered on 2026-12-10 under the earlier process, before the Software Factory execution method was adopted ([WO-49](../WO-49/)). It records only what the GitHub history shows.
 
-The plan below is copied word for word from the issue and its plan comments, with headings moved down two levels. It predates the method's plan template, so it is not restructured into that template. Links inside the copied text are kept as written; relative ones were written for `docs/` and may not resolve from this folder.
+The plan below is copied word for word from the issue and its plan comments, with headings moved down two levels (three inside comments). It predates the method's plan template, so it is not restructured into that template. Links inside the copied text are kept as written; relative ones were written for `docs/` and may not resolve from this folder.
 
 ## Issue #47 as written
 
