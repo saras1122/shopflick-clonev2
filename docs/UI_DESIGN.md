@@ -41,6 +41,7 @@ Every v1 path keeps working ([Principles 1.5](GOVERNING_PRINCIPLES.md#1-product-
 | `/search?q=…` | Search results (same browser component) | all | `SearchProduct` |
 | `/product/[id]` | Product details | all | `ProductDetails` |
 | `/cart` | Cart | shopper | `Cart` |
+| `/wishlist` (`?page=`) | Wishlist: saved products, Move to cart, Remove (F13) | shopper | **new** |
 | `/booking` | Checkout | shopper | `OrderPage` |
 | `/history` | → redirect `/history/shipped` | shopper | `HistoryOrders` |
 | `/history/shipped` | On Shipping tab | shopper | `SHipping` |

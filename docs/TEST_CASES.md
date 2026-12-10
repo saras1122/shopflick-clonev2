@@ -21,11 +21,12 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | Admin orders | TC-ADM-O-01…14 | 14 | 7 |
 | Analytics | TC-ANL-01…16 | 16 | 7 |
 | Password reset | TC-PWD-01…14 | 14 | 8 |
+| Wishlist (F13, #59) | TC-WSH-1…17 | 17 | post-release |
 | Security (cross-cutting) | TC-SEC-01…10 | 10 | 1→9 |
 | Accessibility | TC-A11Y-01…06 | 6 | 3→9 |
 | Performance | TC-PERF-01…05 | 5 | 9 |
 | Data migration (only if Q13 = yes) | TC-MIG-* | written with T9.07 | 9 |
-| **Total** | | **238** | |
+| **Total** | | **255** | |
 
 ---
 
@@ -316,6 +317,28 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | TC-PWD-12 | I | Confirm with mismatched or short password → 400 | F11-AC3 | `PasswordResetIntegrationTest` |
 | TC-PWD-13 | C ⟲ | Forgot page shows the same message for any email; reset page shows an invalid-token state with a link; success → `/login` with a toast; the login page links to `/forgot-password` (v1 page was empty) | F11-AC1, F11-AC3, F11-AC4, F11-AC8 | `PasswordReset.test.tsx` |
 | TC-PWD-14 | E | Forgot → read the link from the capturing gateway → reset → sign in with the new password | F11-AC1…6 | `e2e/password-reset.spec.ts` (mail read from `/api/test/mail`, profile `e2e`) |
+
+## 8a. Wishlist (F13, issue #59)
+
+| ID | Lvl | Case | AC | Impl |
+|---|---|---|---|---|
+| TC-WSH-1 | I | W3 saves → 204, then W1 lists it (200) with live prices, `savedAt`, `available`; archived → `available=false`; newest first, paged | F13-AC1, F13-AC6 | `WishlistControllerTest.saveThenListShowsTheItemWithLivePrices`, `WishlistControllerTest.listIsNewestFirstAndPaged` |
+| TC-WSH-2 | I | W3 twice → 204 both times, one row | F13-AC2 | `WishlistControllerTest.savingTwiceKeepsOneRow` |
+| TC-WSH-3 | I | W3 archived / unknown / malformed id → 404; out of stock → 204 | F13-AC3 | `WishlistControllerTest.archivedUnknownAndMalformedProductsAreNotFoundButOutOfStockCanBeSaved` |
+| TC-WSH-4 | I | The 101st save → 409 `WISHLIST_FULL`; re-saving a saved product at the cap is still 204 | F13-AC4 | `WishlistControllerTest.theHundredFirstSaveIsAConflict` |
+| TC-WSH-5 | I | W1 `size=101`, `size=0`, `page=-1`, `size=abc` → 400 | F13-AC6 | `WishlistControllerTest.pageOrSizeOutOfRangeIs400` |
+| TC-WSH-6 | I | Every endpoint as a guest → 401; W3/W4/W5 without CSRF → 403 | F13-AC5, F13-AC11 | `WishlistControllerTest.guestsAreUnauthenticatedAndWritesNeedTheCsrfToken`, `SecurityMatrixIntegrationTest` |
+| TC-WSH-7 | I | W4/W5 on another user's saved product → 404, their row untouched; own remove → 204, again → 404 | F13-AC11 | `WishlistControllerTest.anotherUsersSavedProductIsNotFoundAndUntouched`, `WishlistControllerTest.removeOwnItemThenItIsGone` |
+| TC-WSH-8 | I | W5 → 200 `CartDto` with one unit; the item is gone from W1; stock unchanged | F13-AC9 | `WishlistControllerTest.moveAddsOneUnitAndRemovesTheItem` |
+| TC-WSH-9 | I | W5 when already in the cart → 200, item removed, cart quantity unchanged | F13-AC9 | `WishlistControllerTest.moveOfAProductAlreadyInTheCartKeepsTheQuantity` |
+| TC-WSH-10 | I | W5 stock 0 → 409 `OUT_OF_STOCK`; archived → 404; both items kept, cart empty | F13-AC10 | `WishlistControllerTest.moveOutOfStockOrArchivedKeepsTheItem` |
+| TC-WSH-11 | I | W2 returns this user's ids, newest first | F13-AC7 | `WishlistControllerTest.idsListsTheSavedProducts` |
+| TC-WSH-12 | U | `WishlistService`: the cap, the move orchestration (contains → add → delete), already-in-cart, failed add keeps the item, the duplicate-key race resolves to idempotent, malformed ids | F13-AC2, F13-AC4, F13-AC9, F13-AC10, F13-AC11 | `WishlistServiceTest` |
+| TC-WSH-13 | K | Four simultaneous saves of one product → all 204, one row, no 500 | F13-AC2 | `WishlistConcurrencyTest` |
+| TC-WSH-14 | C | `WishlistButton`: toggles `aria-pressed`, toasts "Saved to wishlist" / "Removed from wishlist", disabled while pending; full → "Your wishlist is full (100 items)"; a guest sees "Please log in" with a link carrying `next`; a sibling of the image link on all four card variants | F13-AC1, F13-AC4, F13-AC5 | `WishlistButton.test.tsx` |
+| TC-WSH-15 | C | `WishlistView`: skeleton, rows (brand, name, price), empty state with a shop link, error + Retry, signed-out prompt, Remove, `?page=` paging and going back one page after the last item on a page is removed | F13-AC6, F13-AC8 | `WishlistView.test.tsx` (Wishlist page states) |
+| TC-WSH-16 | C | Move to cart disabled for unavailable and out-of-stock items (reason shown); an enabled move is `aria-busy`, updates the cart badge, removes the row and toasts; a refused move shows the server's message | F13-AC9, F13-AC10 | `WishlistView.test.tsx` (Move to cart) |
+| TC-WSH-17 | C | `proxy.ts` sends cookie-less `/wishlist` to `/login?next=/wishlist`; signed-in users get the Wishlist link in the header and the mobile drawer, guests do not; logout drops the wishlist caches | F13-AC12 | `proxy.test.ts`, `WishlistLink.test.tsx` |
 
 ## 9. Cross-cutting
 

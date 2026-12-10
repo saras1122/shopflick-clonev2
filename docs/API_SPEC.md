@@ -64,6 +64,9 @@ type CartLineDto = {
 };
 type CartDto = { items: CartLineDto[]; totalQuantity: number; subtotal: number };
 
+type WishlistItemDto = { product: ProductSummaryDto; savedAt: string; available: boolean };
+type WishlistIdsDto  = { productIds: number[] };   // ≤ 100
+
 type ShippingDto = { fullName: string; email: string; mobile: string; address: string; pincode: string; city: string };
 
 type OrderItemDto = { productId: number; name: string; category: string; imageUrl: string | null;
@@ -114,6 +117,23 @@ Search semantics (C2): `q` matches `products.name` or the category's `slug`/`lab
 | K4 | `DELETE /api/cart/items/{itemId}` | — | `204` | `401`, `404` |
 
 Returning the whole `CartDto` from K2/K3 lets the client update the cart and the badge without a second request.
+
+## 4a. Wishlist (authenticated, F13)
+
+Every endpoint needs a session (deny-by-default gives guests `401`) and the CSRF header on writes. The owner is always the session user; no endpoint takes a user id. `{productId}` is read as text, so a malformed id (for example `abc`) is a `404` like an unknown one.
+
+| # | Method & path | Request | Success | Errors |
+|---|---|---|---|---|
+| W1 | `GET /api/wishlist` | `page` (≥ 0), `size` (1–100, default 24) | `200` `PageResponse<WishlistItemDto>` (own items, newest saved first) | `400` VALIDATION_FAILED, `401` |
+| W2 | `GET /api/wishlist/ids` | — | `200` `WishlistIdsDto` (at most 100 ids, newest first) | `401` |
+| W3 | `PUT /api/wishlist/items/{productId}` | — (id in path) | `204` (saved, or already saved) | `401`, `403` CSRF, `404` product unknown, malformed or archived, `409` WISHLIST_FULL |
+| W4 | `DELETE /api/wishlist/items/{productId}` | — | `204` | `401`, `404` not in your wishlist |
+| W5 | `POST /api/wishlist/items/{productId}/move-to-cart` | — | `200` `CartDto` | `401`, `404` not in your wishlist, or product archived, `409` OUT_OF_STOCK |
+
+Rules:
+- **W3** is idempotent. An already saved product answers `204` without a second row. Two saves at the same moment are settled by `uk_wishlist_items_user_product`: the loser's insert is caught in `WishlistService` and also answers `204`, never `500`. Out-of-stock products can be saved. At most 100 items: the count is checked before the insert, so two simultaneous saves at 99 can reach 101 (a soft cap, accepted).
+- **W1** reads prices and stock live from `products` (no money columns in `wishlist_items`). `available` is `false` once the product is archived; archived items stay listed so the shopper can remove them.
+- **W5** runs in one transaction: it reuses `CartService` (`contains`, then `add` for one unit) and deletes the wishlist row. Archived → `404` (checked first). Already in the cart → the cart is left as it is (no second unit and no stock check), the item is removed and the call returns `200`. Otherwise stock 0 → `409` OUT_OF_STOCK. On `404` or `409` the item stays (the exception from `add` is not caught, so the transaction rolls back). Stock is only read, never decremented. A cart add racing the move surfaces as `409` CART_ITEM_EXISTS with the wishlist unchanged.
 
 ## 5. Checkout and orders (authenticated)
 
