@@ -8,7 +8,7 @@ import { server } from "@/test/server";
 import { renderWithClient } from "@/test/utils";
 import { FINE_POINTER } from "@/lib/use-media-query";
 import { ProductGallery } from "./ProductGallery";
-import { ProductView } from "./ProductView";
+import { discountPercent, ProductView } from "./ProductView";
 
 vi.mock("next/navigation", () => navigationMock);
 
@@ -105,6 +105,33 @@ describe("ProductView", () => {
     // In stock: the product page and every recommended card can add to the cart (Phase 4).
     for (const button of screen.getAllByRole("button", { name: "Add to Cart" })) expect(button).toBeEnabled();
     expect(screen.getByRole("button", { name: "Buy" })).toBeEnabled();
+  });
+
+  // #43: professional product page.
+  it("shows a breadcrumb, the saving and an In stock badge", async () => {
+    serveProduct(detail({ id: 7, name: "boAt Airdopes 141", mrp: 4490, sellingPrice: 1299 }));
+    renderWithClient(<ProductView />);
+    const crumbs = within(await screen.findByRole("navigation", { name: "Breadcrumb" }));
+    expect(crumbs.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    expect(crumbs.getByRole("link", { name: "Airpodes" })).toHaveAttribute("href", "/product-category?category=airpodes");
+    expect(crumbs.getByText("boAt Airdopes 141")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByText("71% off")).toBeInTheDocument();
+    expect(screen.getByText("In stock")).toBeInTheDocument();
+  });
+
+  it("shows no saving when the price is not below the MRP, and no In stock badge at stock 0", async () => {
+    serveProduct(detail({ id: 7, mrp: 999, sellingPrice: 999, stock: 0, inStock: false }), []);
+    renderWithClient(<ProductView />);
+    expect(await screen.findByText("Not Available")).toBeInTheDocument();
+    expect(screen.queryByText(/% off/)).not.toBeInTheDocument();
+    expect(screen.queryByText("In stock")).not.toBeInTheDocument();
+  });
+
+  it("rounds the saving to a whole percent", () => {
+    expect(discountPercent(1299, 4490)).toBe(71);
+    expect(discountPercent(999, 999)).toBe(0);
+    expect(discountPercent(1000, 900)).toBe(0);
+    expect(discountPercent(2879, 4799)).toBe(40);
   });
 
   it("offers no buying and shows Not Available at stock 0", async () => {

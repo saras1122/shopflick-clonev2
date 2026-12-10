@@ -223,3 +223,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | PR #38 merged: home page restyled to match the live v1 site (#37) |
 | 2026-12-10 | Booking page restyled to match v1 (#39), in review on `feat/39-booking-look` |
 | 2026-12-10 | Orders, cart and shop pages polished with animation (#41), in review on `feat/41-pages-polish` |
+| 2026-12-10 | Product page polished with animation (#43), in review on `feat/43-product-page` |
