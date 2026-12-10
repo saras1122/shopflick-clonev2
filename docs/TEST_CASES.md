@@ -113,7 +113,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | TC-UI-04 | C | Footer links all resolve to existing routes; icons render | F3-AC5 | `SiteLayout.test.tsx` |
 | TC-UI-05 | C | Toaster announces through `aria-live` | F3-AC6 | `SiteLayout.test.tsx` |
 | TC-UI-06 | E | Unknown URL → 404 page with a link home | F3-AC7 | `e2e/browse.spec.ts`, `NotFoundView.test.tsx` |
-| TC-UI-07 | C | `BannerCarousel`: 5 slides, advances every 12 s (fake timers), prev/next, pauses on hover/focus, no auto-advance under reduced motion | F3-AC8 | `Home.test.tsx` |
+| TC-UI-07 | C | `BannerCarousel`: 5 slides, advances every 12 s (fake timers), prev/next, keeps rotating on hover, pauses on focus, no auto-advance under reduced motion | F3-AC8 | `Home.test.tsx` |
 | TC-UI-08 | C | `CategoryStrip`: categories with 0 products hidden; scroll buttons; correct links | F3-AC9 | `Home.test.tsx` |
 | TC-UI-09 | C | Promo blocks and testimonials render from `content/marketing.ts` | F3-AC10 | `Home.test.tsx` |
 | TC-UI-10 | C | "Top Shoes" shows at most 6 shoe cards | F3-AC11 | `Home.test.tsx` |

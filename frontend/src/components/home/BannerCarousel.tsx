@@ -21,15 +21,14 @@ const SLIDES: { image: StaticImageData; alt: string }[] = [
 ];
 
 /**
- * v1's five home banners (F3-AC8): every 12 s, previous/next and dots, paused while hovered or
- * focused, and still under prefers-reduced-motion.
+ * v1's five home banners (F3-AC8): every 12 s, previous/next and dots, paused while focused (not on
+ * hover: it fills the screen, #37), and still under prefers-reduced-motion.
  */
 export function BannerCarousel() {
   const [index, setIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reduced = useReducedMotion();
-  const rotating = !reduced && !hovered && !focused;
+  const rotating = !reduced && !focused;
   const count = SLIDES.length;
 
   useEffect(() => {
@@ -45,8 +44,6 @@ export function BannerCarousel() {
       aria-roledescription="carousel"
       aria-label="Offers"
       className="relative mx-auto max-w-7xl overflow-hidden rounded bg-tile md:h-[calc(100vh-4rem)]"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
