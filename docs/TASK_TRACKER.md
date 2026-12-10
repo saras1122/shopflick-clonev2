@@ -228,3 +228,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | Admin orders sortable by order date, oldest or newest first (#47), merged in #48 |
 | 2026-12-10 | TC-PWD-10 no longer depends on the wall clock (#51); it failed every run from about 10:01 UTC on 2026-12-10; merged in #52 |
 | 2026-12-10 | Software Factory execution method adopted (#49): `software-factory` skill, `.sw-factory/WO-<n>/` records, independent review subagent; in review on `docs/49-software-factory-method` |
+| 2026-12-10 | Retrospective `.sw-factory` records for the 20 Work Orders resolved before the method (#53), built from GitHub history; verdicts NOT REVIEWED; in review on `docs/53-retro-records` |
