@@ -1,7 +1,7 @@
 "use client";
 
 import { ImagePlus, X } from "lucide-react";
-import { useId, useState, type ChangeEvent } from "react";
+import { useEffect, useId, useState, type ChangeEvent } from "react";
 import { Lightbox } from "@/components/catalog/Lightbox";
 import { ProductImage } from "@/components/catalog/ProductImage";
 import { isApiError } from "@/lib/api";
@@ -17,6 +17,8 @@ type Props = {
   images: ImageRef[];
   /** Always called with an update function, so uploads finishing together never overwrite each other. */
   onChange: (update: (previous: ImageRef[]) => ImageRef[]) => void;
+  /** How many files are still uploading, so the form can wait for them before saving. */
+  onUploadingChange?: (count: number) => void;
   error?: string;
 };
 
@@ -25,9 +27,10 @@ type Props = {
  * up to 8. Skipped and rejected files are named. The first image is the thumbnail; any image can be
  * removed or opened full size.
  */
-export function ImagePicker({ images, onChange, error }: Props) {
+export function ImagePicker({ images, onChange, onUploadingChange, error }: Props) {
   const inputId = useId();
   const [uploading, setUploading] = useState(0);
+  useEffect(() => onUploadingChange?.(uploading), [uploading, onUploadingChange]);
   const [messages, setMessages] = useState<string[]>([]);
   const [preview, setPreview] = useState<number | null>(null);
   const room = MAX_IMAGES - images.length - uploading;

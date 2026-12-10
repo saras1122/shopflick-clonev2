@@ -46,6 +46,15 @@ class SecurityIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void onlyACsrfRefusalCarriesTheRetryHeader() { // #33: the client retries only these
+        assertThat(mvc.post().uri("/api/test-probe").with(user("shopper"))
+                .contentType(MediaType.APPLICATION_JSON).content(BODY))
+                .hasStatus(403).hasHeader(SecurityConfig.CSRF_REJECTED_HEADER, "true");
+        assertThat(mvc.get().uri("/api/admin/users").with(user("shopper").roles("GENERAL")))
+                .hasStatus(403).doesNotContainHeader(SecurityConfig.CSRF_REJECTED_HEADER);
+    }
+
+    @Test
     void signedInRequestsStillNeedTheCsrfToken() { // TC-F0-06b (#15): a real session cookie, not user()
         Cookie session = shopper();
         assertThat(mvc.post().uri("/api/test-probe").cookie(session)

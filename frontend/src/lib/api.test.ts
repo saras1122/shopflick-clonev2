@@ -99,12 +99,28 @@ describe("api", () => {
     server.use(
       http.patch("*/api/orders/1", ({ request }) => {
         seen.push(request.headers.get("X-XSRF-TOKEN"));
-        return seen.length === 1 ? problem(403, { code: "FORBIDDEN" }) : HttpResponse.json({ ok: true });
+        return seen.length === 1
+          ? HttpResponse.json({ code: "FORBIDDEN" }, { status: 403, headers: { "X-Csrf-Rejected": "true" } })
+          : HttpResponse.json({ ok: true });
       }),
     );
     document.cookie = "XSRF-TOKEN=stale; path=/";
     await expect(api.patch("/orders/1", { status: "CANCELLED" })).resolves.toEqual({ ok: true });
     expect(seen).toEqual(["stale", "fresh-token"]);
+  });
+
+  it("does not resend a 403 that is not a CSRF refusal (#33)", async () => {
+    let calls = 0;
+    server.use(
+      http.post("*/api/admin/images", () => {
+        calls += 1;
+        return problem(403, { code: "FORBIDDEN", detail: "You do not have access to this resource." });
+      }),
+    );
+    document.cookie = "XSRF-TOKEN=abc; path=/";
+    const error = (await api.post("/admin/images", { big: "upload" }).catch((e: unknown) => e)) as ApiError;
+    expect(error.status).toBe(403);
+    expect(calls).toBe(1);
   });
 
   it("reports an unreachable server as NETWORK_ERROR", async () => {

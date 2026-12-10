@@ -14,6 +14,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /** Stores and serves images (Principles 3.10, ADR-0005). Other features use images through this class. */
 @Service
@@ -56,13 +58,18 @@ public class ImageService {
         UUID id = UUID.randomUUID();
         String key = id.toString().substring(0, 2) + "/" + id + "." + format.extension();
         storage.write(key, bytes);
-        try {
-            Image image = images.saveAndFlush(new Image(id, key, format, bytes.length, uploadedBy, clock.instant()));
-            return toDto(image);
-        } catch (RuntimeException e) {
-            storage.delete(key);
-            throw e;
-        }
+        // The file exists before the row commits: remove it whenever the transaction does not commit, also when
+        // the failure comes after this method (a commit error), which the unused-image job could never find.
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                if (status != STATUS_COMMITTED) {
+                    storage.delete(key);
+                }
+            }
+        });
+        Image image = images.saveAndFlush(new Image(id, key, format, bytes.length, uploadedBy, clock.instant()));
+        return toDto(image);
     }
 
     /** For product saves (P3/P4): every id must name a stored image, otherwise 404 (F8-AC2). */

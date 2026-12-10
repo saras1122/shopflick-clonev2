@@ -238,6 +238,9 @@ class AuthIntegrationTest extends IntegrationTest {
         user.changePassword(passwordEncoder.encode("NewPassword1"), clock.instant());
         userRepository.save(user);
         assertThat(mvc.get().uri("/api/auth/me").cookie(session)).hasStatus(401);
+        // The change counts from the next whole second (#33), so a sign-in in the same second must be repeated.
+        assertThat(mvc.get().uri("/api/auth/me").cookie(sessionFor(user))).hasStatus(401);
+        clock.advance(Duration.ofSeconds(1));
         assertThat(mvc.get().uri("/api/auth/me").cookie(sessionFor(user))).hasStatusOk();
     }
 

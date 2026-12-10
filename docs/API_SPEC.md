@@ -12,7 +12,7 @@ This is the contract the backend implements and the frontend relies on. When the
 | IDs | Numeric (`long`) for users, products, cart items and orders. UUID strings for images |
 | Money | JSON numbers with 2 decimal places (`1299.00`), serialised from `BigDecimal` |
 | Time | ISO-8601 UTC instants (`2026-12-09T10:15:30Z`). Dates are `YYYY-MM-DD` (Asia/Kolkata business dates) |
-| Auth | Cookie `SHOPFLICK_SESSION` (JWT). State-changing requests also need the `X-XSRF-TOKEN` header equal to the `XSRF-TOKEN` cookie |
+| Auth | Cookie `SHOPFLICK_SESSION` (JWT). State-changing requests also need the `X-XSRF-TOKEN` header equal to the `XSRF-TOKEN` cookie. A request refused by that check gets `403` FORBIDDEN with `X-Csrf-Rejected: true`; the client fetches a new token and retries once only then |
 | Paging | Query `page` (0-based, default 0), `size` (default per endpoint, max 100). Response `PageResponse<T>` |
 | Errors | RFC 9457 `application/problem+json` (§1.2) |
 

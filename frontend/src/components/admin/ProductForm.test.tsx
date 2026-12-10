@@ -160,6 +160,17 @@ describe("ProductForm", () => {
     expect(calls).toBe(0);
   });
 
+  it("waits for images still uploading before it can save (#33)", async () => {
+    let finish: (value: unknown) => void = () => {};
+    upload.fn.mockImplementation(() => new Promise((resolve) => (finish = resolve)));
+    const user = userEvent.setup();
+    renderWithClient(<ProductForm onDone={vi.fn()} />);
+    await user.upload(screen.getByLabelText("Add images"), [png("slow.png")]);
+    expect(await screen.findByRole("button", { name: "Waiting for images…" })).toBeDisabled();
+    finish({ id: "id-slow", url: "/api/images/id-slow" });
+    expect(await screen.findByRole("button", { name: "Upload product" })).toBeEnabled();
+  });
+
   it("uploads a product and closes", async () => {
     imageServer();
     let body: unknown;

@@ -165,6 +165,20 @@ class PasswordResetIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void aSessionFromTheSameSecondAsTheResetEndsToo() { // TC-PWD-10, #33
+        clock.set(java.time.Instant.parse("2026-12-10T10:00:00.050Z"));
+        String token = requestToken();
+        clock.set(java.time.Instant.parse("2026-12-10T10:00:00.100Z"));
+        Cookie sameSecond = sessionFor(asha);
+        assertThat(mvc.get().uri("/api/auth/me").cookie(sameSecond)).hasStatusOk();
+        clock.set(java.time.Instant.parse("2026-12-10T10:00:00.900Z"));
+        assertThat(confirm(token, NEW_PASSWORD, NEW_PASSWORD)).hasStatus(204);
+        assertThat(mvc.get().uri("/api/auth/me").cookie(sameSecond)).hasStatus(401);
+        clock.set(java.time.Instant.parse("2026-12-10T10:00:01.000Z"));
+        assertThat(mvc.get().uri("/api/auth/me").cookie(sessionFor(asha))).hasStatusOk();
+    }
+
+    @Test
     void theFourthRequestInAnHourSendsNothing() { // TC-PWD-11
         for (int i = 0; i < 4; i++) {
             assertThat(request("asha@example.com")).hasStatus(202);

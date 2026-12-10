@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { TextField } from "@/components/auth/TextField";
 import { isApiError } from "@/lib/api";
-import { usePlaceOrder } from "@/lib/queries";
+import { usePlaceOrder, useRefreshCart } from "@/lib/queries";
 import { shippingSchema, type ShippingInput } from "@/lib/schemas";
 import type { ShortageLine } from "@/lib/types";
 
@@ -22,6 +22,7 @@ type Problem = { kind: "shortage"; lines: ShortageLine[] } | { kind: "cart"; mes
 export function ShippingForm({ onStale }: { onStale: () => void }) {
   const router = useRouter();
   const placeOrder = usePlaceOrder();
+  const refreshCart = useRefreshCart();
   const [problem, setProblem] = useState<Problem>(null);
   const {
     register,
@@ -42,11 +43,13 @@ export function ShippingForm({ onStale }: { onStale: () => void }) {
         if (error.code === "INSUFFICIENT_STOCK") {
           setProblem({ kind: "shortage", lines: (error.problem.lines as ShortageLine[] | undefined) ?? [] });
           onStale();
+          refreshCart();
           return;
         }
         if (error.code === "CART_EMPTY" || error.code === "PRODUCT_UNAVAILABLE") {
           setProblem({ kind: "cart", message: error.detail });
           onStale();
+          refreshCart();
           return;
         }
         let shown = false;
