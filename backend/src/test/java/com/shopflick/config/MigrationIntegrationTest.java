@@ -28,7 +28,7 @@ class MigrationIntegrationTest extends IntegrationTest {
         MigrationInfo[] applied = flyway.info().applied();
         assertThat(applied).hasSize(files).allMatch(info -> info.getState() == MigrationState.SUCCESS);
         assertThat(Arrays.stream(applied).map(info -> info.getVersion().getVersion()))
-                .startsWith("1", "2", "3", "4", "5", "6", "7");
+                .startsWith("1", "2", "3", "4", "5", "6", "7", "8");
         assertThat(flyway.info().pending()).isEmpty();
     }
 }
