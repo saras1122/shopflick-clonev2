@@ -58,6 +58,26 @@ class AdminOrderIntegrationTest extends OrderTestSupport {
     }
 
     @Test
+    void sortsByOrderDateOldestOrNewestFirstAndRejectsOtherSorts() { // TC-ADM-O-15
+        Admin admin = newAdmin();
+        Shopper shopper = newShopper();
+        long pods = product("Pods", "100.00", 100, false);
+        long[] ids = new long[3];
+        for (int i = 0; i < ids.length; i++) {
+            ids[i] = placeOrder(shopper, pods);
+            clock.advance(Duration.ofMinutes(1));
+        }
+        assertThat(mvc.get().uri("/api/admin/orders").param("sort", "oldest").cookie(admin.session())).hasStatusOk()
+                .bodyJson().extractingPath("$.items[*].id").asArray()
+                .containsExactly((int) ids[0], (int) ids[1], (int) ids[2]);
+        assertThat(mvc.get().uri("/api/admin/orders").param("sort", "newest").cookie(admin.session())).hasStatusOk()
+                .bodyJson().extractingPath("$.items[*].id").asArray()
+                .containsExactly((int) ids[2], (int) ids[1], (int) ids[0]);
+        assertThat(mvc.get().uri("/api/admin/orders").param("sort", "total").cookie(admin.session())).hasStatus(400);
+        assertThat(mvc.get().uri("/api/admin/orders").param("sort", "oldest").cookie(shopper.session())).hasStatus(403);
+    }
+
+    @Test
     void filtersByStatusesAndSearchesNumberAndEmail() { // TC-ADM-O-03, TC-ADM-O-04
         Admin admin = newAdmin();
         Shopper me = newShopper();

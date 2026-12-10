@@ -10,7 +10,7 @@ import { Pagination } from "@/components/ui/Pagination";
 import { QueryState } from "@/components/ui/QueryState";
 import { formatDate, formatINR } from "@/lib/format";
 import { useAdminOrders } from "@/lib/queries";
-import type { AdminOrderSummaryDto, OrderStatus } from "@/lib/types";
+import type { AdminOrderSort, AdminOrderSummaryDto, OrderStatus } from "@/lib/types";
 import { OrderStatusPanel } from "./OrderStatusPanel";
 
 const SEARCH_DELAY_MS = 300;
@@ -28,25 +28,28 @@ function readStatus(value: string | null): OrderStatus | "" {
   return value && (STATUSES as string[]).includes(value) ? (value as OrderStatus) : "";
 }
 
-/** `edit-productStatus` (F9-AC1…5): every order, filter and search in the URL, 20 per page, details in a drawer. */
+/** `edit-productStatus` (F9-AC1…5, F9-AC7): every order, filter, date sort and search in the URL, 20 per page, details in a drawer. */
 export function AdminOrders() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const q = params.get("q")?.trim() ?? "";
   const status = readStatus(params.get("status"));
+  const sort: AdminOrderSort = params.get("sort") === "oldest" ? "oldest" : "newest";
   const page = Math.max(0, Number.parseInt(params.get("page") ?? "1", 10) - 1 || 0);
-  const orders = useAdminOrders({ q, statuses: status ? [status] : [], page });
+  const orders = useAdminOrders({ q, statuses: status ? [status] : [], sort, page });
   const [text, setText] = useState(q);
   const [opened, setOpened] = useState<{ id: number; number: string } | null>(null);
 
-  const go = (next: { q?: string; status?: OrderStatus | ""; page?: number }) => {
+  const go = (next: { q?: string; status?: OrderStatus | ""; sort?: AdminOrderSort; page?: number }) => {
     const search = new URLSearchParams();
     const nextQ = next.q ?? q;
     const nextStatus = next.status ?? status;
+    const nextSort = next.sort ?? sort;
     const nextPage = next.page ?? 0;
     if (nextQ) search.set("q", nextQ);
     if (nextStatus) search.set("status", nextStatus);
+    if (nextSort === "oldest") search.set("sort", "oldest");
     if (nextPage > 0) search.set("page", String(nextPage + 1));
     const query = search.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
@@ -128,6 +131,18 @@ export function AdminOrders() {
                 {STATUS_LABEL[value]}
               </option>
             ))}
+          </select>
+          <label htmlFor="date-sort" className="sr-only">
+            Sort by date
+          </label>
+          <select
+            id="date-sort"
+            value={sort}
+            onChange={(event) => go({ sort: event.target.value === "oldest" ? "oldest" : "newest" })}
+            className="rounded-full border border-slate-300 bg-white px-3 py-2 shadow-sm transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-amber-200"
+          >
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
           </select>
           <form
             role="search"

@@ -118,6 +118,32 @@ describe("AdminOrders", () => {
     expect(router.replace).toHaveBeenLastCalledWith("/admin-panel/edit-productStatus?q=asha&status=SHIPPED", { scroll: false });
   });
 
+  // TC-ADM-O-15 (F9-AC7)
+  it("sorts by order date: newest first by default, oldest first kept in the URL and sent to the server", async () => {
+    let url = "";
+    server.use(
+      http.get("*/api/admin/orders", ({ request }) => {
+        url = request.url;
+        return HttpResponse.json(page([row]));
+      }),
+    );
+    resetNavigation("status=PENDING&page=2", "/admin-panel/edit-productStatus");
+    const user = userEvent.setup();
+    const { unmount } = renderWithClient(<AdminOrders />);
+    await screen.findByRole("table", { name: "Orders" });
+    expect(screen.getByRole("combobox", { name: "Sort by date" })).toHaveValue("newest");
+    expect(new URL(url).searchParams.has("sort")).toBe(false);
+    await user.selectOptions(screen.getByRole("combobox", { name: "Sort by date" }), "oldest");
+    expect(router.replace).toHaveBeenLastCalledWith("/admin-panel/edit-productStatus?status=PENDING&sort=oldest", { scroll: false });
+    unmount();
+
+    resetNavigation("sort=oldest", "/admin-panel/edit-productStatus");
+    renderWithClient(<AdminOrders />);
+    await screen.findByRole("table", { name: "Orders" });
+    expect(screen.getByRole("combobox", { name: "Sort by date" })).toHaveValue("oldest");
+    await waitFor(() => expect(new URL(url).searchParams.get("sort")).toBe("oldest"));
+  });
+
   // TC-ADM-O-13 (F9-AC1)
   it("steps back a page when the last row of a filtered last page has left it", async () => {
     server.use(http.get("*/api/admin/orders", () => HttpResponse.json(page<AdminOrderSummaryDto>([], { page: 1, totalPages: 1, totalItems: 20 }))));

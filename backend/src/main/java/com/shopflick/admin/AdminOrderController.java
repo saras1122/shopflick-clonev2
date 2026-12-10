@@ -10,6 +10,7 @@ import com.shopflick.order.StatusChangeRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -36,10 +37,11 @@ public class AdminOrderController {
     public PageResponse<AdminOrderSummaryDto> list(
             @RequestParam(name = "status", required = false) List<OrderStatus> statuses,
             @RequestParam(required = false) @Size(max = OrderAdminService.MAX_QUERY_LENGTH) String q,
+            @RequestParam(defaultValue = "newest") @Pattern(regexp = "newest|oldest") String sort,
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "" + OrderAdminService.DEFAULT_PAGE_SIZE) @Min(1)
                     @Max(OrderAdminService.MAX_PAGE_SIZE) int size) {
-        return orders.list(statuses == null ? List.of() : statuses, q, page, size);
+        return orders.list(statuses == null ? List.of() : statuses, q, "oldest".equals(sort), page, size);
     }
 
     @GetMapping("/{id}")

@@ -207,6 +207,7 @@ Each criterion has an ID (`F<feature>-AC<n>`) used by the [parity matrix](FEATUR
 | F9-AC4 | Changing the status (select + Save) → `200`, and the list and detail refresh |
 | F9-AC5 | Status moves only forward through PENDING → SHIPPED → IN_TRANSIT → DELIVERED (steps may be skipped). CANCELLED is reachable from PENDING or SHIPPED. DELIVERED and CANCELLED are final. Anything else → `409` `INVALID_STATUS_TRANSITION` |
 | F9-AC6 | Every change is recorded (from, to, by whom, when). An admin cancel restores stock in the same transaction |
+| F9-AC7 | The list can be sorted by order date, newest first (default) or oldest first; the choice stays in the URL and keeps the filter and search |
 
 ### F10. Admin analytics
 
