@@ -1,11 +1,16 @@
-/**
- * v1's booking-page heading (#39): 2.5 rem serif in slate-teal, written "Order INFO", "CONTACT INFO".
- * The capitals are CSS, so the heading, and the region it names, keep a plain accessible name.
- */
-export function BookingHeading({ id, lead, tail, allCaps = false }: { id: string; lead: string; tail: string; allCaps?: boolean }) {
+import type { LucideIcon } from "lucide-react";
+
+/** A booking-page card heading (#39): a small amber icon badge and the title. */
+export function BookingHeading({ id, icon: Icon, children }: { id: string; icon: LucideIcon; children: string }) {
   return (
-    <h2 id={id} className={`mb-4 font-v1 text-[2.5rem] leading-tight text-heading ${allCaps ? "uppercase" : ""}`}>
-      {lead} <span className="uppercase">{tail}</span>
+    <h2 id={id} className="mb-5 flex items-center gap-3 text-lg font-semibold text-ink">
+      <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+        <Icon size={18} />
+      </span>
+      {children}
     </h2>
   );
 }
+
+/** The white, lightly bordered card every booking section sits in. */
+export const BOOKING_CARD = "rounded-xl border border-slate-200 bg-white p-6 shadow-sm";

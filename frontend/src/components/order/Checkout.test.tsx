@@ -56,6 +56,17 @@ describe("checkout summary", () => {
     expect(contact.getByRole("link", { name: "+440 875369208" })).toHaveAttribute("href", "tel:+440875369208");
   });
 
+  // #39: professional layout — progress steps and the way back to the cart.
+  it("shows the checkout steps with Checkout as the current one, and links back to the cart", async () => {
+    servePreview(checkoutPreview());
+    renderWithClient(<CheckoutView />);
+    await screen.findByRole("region", { name: "Order info" });
+    const steps = within(screen.getByRole("list", { name: "Checkout progress" })).getAllByRole("listitem");
+    expect(steps.map((s) => s.textContent)).toEqual(["Cart (done)", "2Checkout", "3Confirmation"]);
+    expect(steps[1]).toHaveAttribute("aria-current", "step");
+    expect(screen.getByRole("link", { name: "Back to cart" })).toHaveAttribute("href", "/cart");
+  });
+
   it("offers the shop when the cart is empty", async () => {
     servePreview(checkoutPreview({ items: [], itemCount: 0, subtotal: 0, total: 100 }));
     renderWithClient(<CheckoutView />);
