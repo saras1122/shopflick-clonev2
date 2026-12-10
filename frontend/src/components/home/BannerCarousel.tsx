@@ -44,7 +44,7 @@ export function BannerCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Offers"
-      className="relative mx-auto max-w-7xl overflow-hidden rounded bg-tile"
+      className="relative mx-auto max-w-7xl overflow-hidden rounded bg-tile md:h-[calc(100vh-4rem)]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -52,7 +52,7 @@ export function BannerCarousel() {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
     >
-      <div aria-live={rotating ? "off" : "polite"}>
+      <div aria-live={rotating ? "off" : "polite"} className="h-full">
         {SLIDES.map((slide, i) => (
           <div
             key={i}
@@ -60,22 +60,25 @@ export function BannerCarousel() {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${count}`}
             hidden={i !== index}
+            className="h-full"
           >
             <Image
               src={slide.image}
               alt={slide.alt}
               priority={i === 0}
               sizes="(min-width: 1280px) 1280px, 100vw"
-              className="aspect-[1366/544] h-auto w-full object-contain"
+              className="h-auto w-full md:h-full md:object-fill"
             />
           </div>
         ))}
       </div>
+      {/* v1 showed no arrows or dots, so they appear only for keyboard focus; they let keyboard users
+          stop and step through the slides (WCAG 2.2.2). */}
       <button
         type="button"
         onClick={() => go(index - 1)}
         aria-label="Previous slide"
-        className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 text-black shadow hover:bg-white"
+        className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 text-black shadow pointer-events-none opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
       >
         <ChevronLeft aria-hidden="true" size={22} />
       </button>
@@ -83,7 +86,7 @@ export function BannerCarousel() {
         type="button"
         onClick={() => go(index + 1)}
         aria-label="Next slide"
-        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 text-black shadow hover:bg-white"
+        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 text-black shadow pointer-events-none opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
       >
         <ChevronRight aria-hidden="true" size={22} />
       </button>
@@ -95,7 +98,7 @@ export function BannerCarousel() {
             onClick={() => go(i)}
             aria-label={`Go to slide ${i + 1}`}
             aria-current={i === index ? "true" : undefined}
-            className="flex h-6 w-6 items-center justify-center"
+            className="flex h-6 w-6 items-center justify-center pointer-events-none opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
           >
             <span className={`block h-2.5 w-2.5 rounded-full ${i === index ? "bg-brand" : "bg-white/70"}`} />
           </button>

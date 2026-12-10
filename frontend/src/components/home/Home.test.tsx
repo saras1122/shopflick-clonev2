@@ -203,7 +203,12 @@ describe("user events smoke", () => {
   it("uses userEvent without fake timers", async () => {
     const user = userEvent.setup();
     render(<BannerCarousel />);
-    await user.click(screen.getByRole("button", { name: "Next slide" }));
+    // #37: like v1, the arrows are invisible to the mouse; keyboard users still reach them.
+    expect(screen.getByRole("button", { name: "Next slide" })).toHaveClass("opacity-0", "pointer-events-none");
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Next slide" })).toHaveFocus();
+    await user.keyboard("{Enter}");
     expect(currentSlide()).toBe("2 of 5");
   });
 });
