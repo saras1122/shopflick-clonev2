@@ -8,7 +8,7 @@ import { QueryState } from "@/components/ui/QueryState";
 import { formatINR } from "@/lib/format";
 import { useCheckoutPreview } from "@/lib/queries";
 import type { CheckoutPreviewDto } from "@/lib/types";
-import { BOOKING_CARD, BookingHeading } from "./BookingHeading";
+import { BOOKING_CARD, BookingHeading, RISE, riseDelay } from "./BookingHeading";
 import { CheckoutSummary } from "./CheckoutSummary";
 import { ShippingForm } from "./ShippingForm";
 import { StoreContact } from "./StoreContact";
@@ -71,11 +71,11 @@ function Steps() {
         const done = i === 0;
         const current = i === 1;
         return (
-          <li key={step} aria-current={current ? "step" : undefined} className="flex items-center gap-2">
+          <li key={step} aria-current={current ? "step" : undefined} className={`flex items-center gap-2 ${RISE}`} style={riseDelay(i, 120)}>
             {i > 0 && <span aria-hidden="true" className="h-px w-6 bg-slate-300 sm:w-10" />}
             <span
               aria-hidden="true"
-              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${current ? "ring-4 ring-amber-200" : ""} ${
                 done ? "bg-ink text-white" : current ? "bg-brand text-brand-ink" : "bg-slate-200 text-slate-600"
               }`}
             >
@@ -100,8 +100,8 @@ function OrderSummary({ preview }: { preview: CheckoutPreviewDto }) {
           Order info
         </BookingHeading>
         <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto pr-1">
-          {preview.items.map((line) => (
-            <li key={line.id} className="flex items-center gap-3 py-3 first:pt-0">
+          {preview.items.map((line, index) => (
+            <li key={line.id} className={`flex items-center gap-3 py-3 first:pt-0 ${RISE}`} style={riseDelay(index + 2)}>
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-tile">
                 <ProductImage src={line.product.imageUrl} alt="" sizes="4rem" className="p-1.5 mix-blend-multiply" />
               </div>
