@@ -221,9 +221,10 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | Phase 9 (hardening and release) in review on `chore/10-hardening-release` |
 | 2026-12-10 | Owner accepted deviations D1–D6; PR #22 merged; `v2.0.0-rc.1` and `v2.0.0` tagged |
 | 2026-12-10 | PR #38 merged: home page restyled to match the live v1 site (#37) |
-| 2026-12-10 | Booking page restyled to match v1 (#39), in review on `feat/39-booking-look` |
-| 2026-12-10 | Orders, cart and shop pages polished with animation (#41), in review on `feat/41-pages-polish` |
+| 2026-12-10 | Booking page restyled to match v1 (#39), merged in #40 |
+| 2026-12-10 | Orders, cart and shop pages polished with animation (#41), merged in #42 |
 | 2026-12-10 | Product page polished with animation (#43), merged in #44 |
 | 2026-12-10 | Admin panel polished with animation (#45), merged in #46 |
-| 2026-12-10 | Admin orders sortable by order date, oldest or newest first (#47), in review on `feat/47-admin-order-sort` |
-| 2026-12-10 | TC-PWD-10 no longer depends on the wall clock (#51); it failed every run from about 10:01 UTC on 2026-12-10 |
+| 2026-12-10 | Admin orders sortable by order date, oldest or newest first (#47), merged in #48 |
+| 2026-12-10 | TC-PWD-10 no longer depends on the wall clock (#51); it failed every run from about 10:01 UTC on 2026-12-10; merged in #52 |
+| 2026-12-10 | Software Factory execution method adopted (#49): `software-factory` skill, `.sw-factory/WO-<n>/` records, independent review subagent; in review on `docs/49-software-factory-method` |

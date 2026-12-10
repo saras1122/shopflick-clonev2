@@ -7,13 +7,14 @@ The rulebook for AI coding agents (Claude Code, Codex, Cursor, Copilot and other
 ## Read before changing anything
 
 1. [docs/GOVERNING_PRINCIPLES.md](docs/GOVERNING_PRINCIPLES.md): the boundaries. They are not optional.
-2. [docs/SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md): issue → plan → approval → branch → PR → CI → merge.
-3. The issue, the [PRD](docs/PRD.md) section it references, and its rows in the [parity matrix](docs/FEATURE_PARITY_MATRIX.md).
-4. The phase in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and the test cases in [docs/TEST_CASES.md](docs/TEST_CASES.md).
-5. Backend or data changes: [ARCHITECTURE.md](docs/ARCHITECTURE.md), [API_SPEC.md](docs/API_SPEC.md), [DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md), the [ADRs](docs/adr/).
-6. UI changes: [UI_DESIGN.md](docs/UI_DESIGN.md).
-7. Frontend: Next.js 16 differs from older training data. Read the guide you need in `frontend/node_modules/next/dist/docs/` before using an API you are unsure of ([STACK_MIGRATION §6](docs/STACK_MIGRATION.md#6-known-stack-pitfalls)).
-8. To see how v1 behaves: [docs/existing-system/](docs/existing-system/). The v1 source is at `https://github.com/saras1122/ShopFlick`.
+2. [docs/SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md): issue → plan → approval → branch → PR → CI → review → merge.
+3. The [`software-factory` skill](.claude/skills/software-factory/SKILL.md) (Software Factory execution method): how to execute a Work Order with `.sw-factory/WO-<n>/` ([SOFTWARE_FACTORY §execution method](docs/SOFTWARE_FACTORY.md#software-factory-execution-method)).
+4. The issue, the [PRD](docs/PRD.md) section it references, and its rows in the [parity matrix](docs/FEATURE_PARITY_MATRIX.md).
+5. The phase in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and the test cases in [docs/TEST_CASES.md](docs/TEST_CASES.md).
+6. Backend or data changes: [ARCHITECTURE.md](docs/ARCHITECTURE.md), [API_SPEC.md](docs/API_SPEC.md), [DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md), the [ADRs](docs/adr/).
+7. UI changes: [UI_DESIGN.md](docs/UI_DESIGN.md).
+8. Frontend: Next.js 16 differs from older training data. Read the guide you need in `frontend/node_modules/next/dist/docs/` before using an API you are unsure of ([STACK_MIGRATION §6](docs/STACK_MIGRATION.md#6-known-stack-pitfalls)).
+9. To see how v1 behaves: [docs/existing-system/](docs/existing-system/). The v1 source is at `https://github.com/saras1122/ShopFlick`.
 
 ## Stack
 
@@ -58,6 +59,9 @@ A change is finished only when `./mvnw verify`, `npm run check` and `npm run bui
 - Money is `BigDecimal` on the server and is formatted only with `formatINR` on the client.
 - Keep every v1 URL working ([UI_DESIGN §2](docs/UI_DESIGN.md#2-route-map)).
 - Write the plan in the issue before creating the branch. If the code must differ from the plan, update the plan first.
+- Execute every Work Order (issue) with the `software-factory` skill: create `.sw-factory/WO-<issue>/` with its script, write `implementation-plan.md` before any code, end every checklist item `[x]` or `[SKIP]` with a reason, and commit the folder with the change. Where the skill says "MCP", use the repo equivalents in [SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md#software-factory-execution-method).
+- Never review your own work. A separate reviewer (a review subagent, or a person who did not write the change) writes `review-log.md`. Merge only when CI is green and the latest verdict is `APPROVED`.
+- Never create `.sw-factory` records for work that was not executed that way.
 - Stay inside the issue's scope. Open a new issue for anything else you notice.
 - Don't add a dependency without explaining why in the PR.
 - Update [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md) and the **Impl** column of [docs/TEST_CASES.md](docs/TEST_CASES.md) in the PR.
