@@ -188,6 +188,28 @@ describe("Reveal", () => {
     await waitFor(() => expect(screen.getByText("content")).toHaveClass("opacity-100"));
   });
 
+  // #39: v1's AOS fade-left / fade-right on the booking page.
+  it.each([
+    ["fade-up", "translate-y-6"],
+    ["fade-left", "translate-x-24"],
+    ["fade-right", "-translate-x-24"],
+  ] as const)("starts %s offset by %s, then settles in place", (effect, start) => {
+    let trigger: (visible: boolean) => void = () => {};
+    globalThis.IntersectionObserver = class {
+      constructor(callback: IntersectionObserverCallback) {
+        trigger = (visible) => callback([{ isIntersecting: visible } as IntersectionObserverEntry], this as never);
+      }
+      observe() {}
+      disconnect() {}
+    } as never;
+    render(<Reveal effect={effect}>content</Reveal>);
+    const box = screen.getByText("content");
+    expect(box).toHaveClass(start, "opacity-0");
+    act(() => trigger(true));
+    expect(box).not.toHaveClass(start);
+    expect(box).toHaveClass("translate-x-0", "translate-y-0", "opacity-100");
+  });
+
   it("does not animate under reduced motion", () => {
     mockMatchMedia([REDUCED_MOTION]);
     render(<Reveal>content</Reveal>);

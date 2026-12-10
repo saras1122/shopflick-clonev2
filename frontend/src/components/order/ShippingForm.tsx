@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { TextField } from "@/components/auth/TextField";
+import { BookingHeading } from "./BookingHeading";
 import { isApiError } from "@/lib/api";
 import { usePlaceOrder, useRefreshCart } from "@/lib/queries";
 import { shippingSchema, type ShippingInput } from "@/lib/schemas";
@@ -66,10 +67,8 @@ export function ShippingForm({ onStale }: { onStale: () => void }) {
   });
 
   return (
-    <section aria-labelledby="shipping-info" className="rounded-[var(--radius-card)] border border-gray-200 bg-white p-4 shadow-sm">
-      <h2 id="shipping-info" className="mb-3 font-display text-xl font-bold">
-        Shipping info
-      </h2>
+    <section aria-labelledby="shipping-info">
+      <BookingHeading id="shipping-info" lead="Shipping" tail="info" />
       {problem && (
         <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-danger">
           {problem.kind === "shortage" ? (
@@ -91,15 +90,16 @@ export function ShippingForm({ onStale }: { onStale: () => void }) {
           </Link>
         </div>
       )}
-      <form onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
+      <form onSubmit={onSubmit} noValidate className="grid gap-4">
         {errors.root?.message && (
-          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-danger sm:col-span-2">
+          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-danger">
             {errors.root.message}
           </p>
         )}
-        <TextField label="Full name" autoComplete="name" error={errors.fullName?.message} {...register("fullName")} />
-        <TextField label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
+        <TextField className="bg-white" label="Full name" autoComplete="name" error={errors.fullName?.message} {...register("fullName")} />
+        <TextField className="bg-white" label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
         <TextField
+          className="bg-white"
           label="Mobile number"
           type="tel"
           inputMode="numeric"
@@ -109,6 +109,7 @@ export function ShippingForm({ onStale }: { onStale: () => void }) {
           {...register("mobile")}
         />
         <TextField
+          className="bg-white"
           label="Pincode"
           inputMode="numeric"
           autoComplete="postal-code"
@@ -116,14 +117,12 @@ export function ShippingForm({ onStale }: { onStale: () => void }) {
           error={errors.pincode?.message}
           {...register("pincode")}
         />
-        <div className="sm:col-span-2">
-          <TextField label="Address" autoComplete="street-address" error={errors.address?.message} {...register("address")} />
-        </div>
-        <TextField label="City" autoComplete="address-level2" error={errors.city?.message} {...register("city")} />
+        <TextField className="bg-white" label="Address" autoComplete="street-address" error={errors.address?.message} {...register("address")} />
+        <TextField className="bg-white" label="City" autoComplete="address-level2" error={errors.city?.message} {...register("city")} />
         <button
           type="submit"
           disabled={placeOrder.isPending}
-          className="self-end rounded-full bg-brand px-5 py-2.5 font-semibold text-brand-ink disabled:opacity-60 sm:col-span-2"
+          className="mt-2 w-fit min-w-[24%] bg-teal-700 px-5 py-2.5 text-sm font-extrabold uppercase text-white transition-colors hover:bg-red-600 disabled:opacity-60"
         >
           {placeOrder.isPending ? "Placing order…" : "Place order"}
         </button>
