@@ -11,7 +11,7 @@ ShopFlick is a single-store web shop for consumer electronics and shoes, priced 
 | Database | MongoDB (Mongoose) | **H2** with Flyway migrations |
 | Images | Cloudinary (unsigned browser upload) | Backend upload, stored on a Docker volume |
 | Delivery | Vercel / Netlify (inferred) | **Docker Compose**, GitHub Actions CI |
-| Process | — | Software factory ([execution method](#software-factory)): Work Order → plan → build → CI → independent review → merge |
+| Process | — | Automated software factory ([`/factory` loop](#software-factory)): issue → spec → build → 4 parallel reviews + CI → approve → merge |
 
 ## Status
 
@@ -22,7 +22,7 @@ Since the release (#36–#48):
 - checkout, cart, orders, shop, the product page and the admin panel were restyled with motion that respects reduced-motion settings;
 - admins can sort orders by date.
 
-From [WO-49](.sw-factory/WO-49/) on, work runs on the [Software Factory](#software-factory) execution method.
+From #57 on, every job runs through the automated [`/factory` loop](#software-factory).
 
 ## What it does
 
@@ -64,15 +64,16 @@ Details, local development without Docker, and tests: [docs/DEVELOPER_GUIDE.md](
 
 ## Software factory
 
-Every change goes through the same line, whether a person or an AI agent makes it. Since [WO-49](.sw-factory/WO-49/), it runs on the Software Factory execution method.
+Every change goes through the same line. Since #57 it is an automated loop: the [`/factory`](.claude/skills/factory/SKILL.md) skill makes the Claude Code session the orchestrator, which drives subagents through spec → build → parallel reviews → approval → merge. Its live board is [factory/dashboard.html](factory/README.md).
 
 | Piece | Where |
 |---|---|
 | The process: stations, gates, risk questions, record mapping | [docs/SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md) |
 | The rules every PR is checked against | [docs/GOVERNING_PRINCIPLES.md](docs/GOVERNING_PRINCIPLES.md) |
 | The agent operating manual | [AGENTS.md](AGENTS.md) |
-| The execution method (skill) | [.claude/skills/software-factory/](.claude/skills/software-factory/SKILL.md) |
-| Per-Work-Order checklist, context, plan and independent review log | [.sw-factory/](.sw-factory/README.md) |
+| The orchestrator (skill) and its agents | [.claude/skills/factory/](.claude/skills/factory/SKILL.md), [.claude/agents/](.claude/agents/) |
+| Board, dashboard, backlog and per-job records (spec, build, review rounds, decision) | [factory/](factory/README.md) |
+| Archive: records from before the loop (WO-1 … WO-57) | [.sw-factory/](.sw-factory/README.md) |
 | Requirements → Blueprints → Work Orders | [PRD](docs/PRD.md) → [architecture docs and ADRs](docs/ARCHITECTURE.md) → GitHub issues |
 | Intake and review templates | [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/), [PR template](.github/pull_request_template.md) |
 | Automated gates | [CI](.github/workflows/ci.yml) (backend, frontend, docker, e2e), [CodeQL](.github/workflows/codeql.yml), [parity sweep](tools/check-parity.mjs) |
@@ -97,8 +98,9 @@ Every change goes through the same line, whether a person or an AI agent makes i
 | [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md) | Run, configure, test and operate |
 | [docs/existing-system/](docs/existing-system/) | How v1 works today, defects included |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents (and people) |
-| [.sw-factory/](.sw-factory/README.md) | Work Order execution records (Software Factory) |
+| [factory/](factory/README.md) | The factory loop: board, dashboard, backlog, job records |
+| [.sw-factory/](.sw-factory/README.md) | Archive of Work Order records from before the loop |
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Every change starts as an issue (Work Order), is planned in `.sw-factory/WO-<n>/`, and lands through a pull request with green CI and an independent `APPROVED` review.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Every change starts as an issue and runs through `/factory`: a spec, a build on `factory/<job-id>`, four independent reviews, an approver decision, and a squash-merged pull request with green CI.

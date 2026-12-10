@@ -2,16 +2,21 @@
 
 All work, by people or AI agents, goes through the software factory. In short:
 
-1. **Open an issue** from a template (feature, bug or chore). Features reference a PRD section.
-2. **Write the plan** in `.sw-factory/WO-<issue>/implementation-plan.md` (created by the `software-factory` skill), with a summary in the issue: API, data, UI, tests, risks, out of scope. Answer the six risk questions. Wait for approval.
-3. **Branch** `<type>/<issue>-<slug>`, write the code and tests, tick `checklist.md` as you go, and run `./mvnw verify` and `npm run check`.
-4. **Open a PR** with `Closes #<issue>`, and complete the template checklist.
-5. **CI must be green, and the review must be independent.** Someone other than the author (a person, or a separate review subagent) records the verdict in `review-log.md`. Once it is `APPROVED`, a person decides the merge, or an agent merges if a person has told it to ([Principles 6.5](docs/GOVERNING_PRINCIPLES.md#6-rules-for-ai-agents)). PRs are squash-merged.
+Run **`/factory <feature>`** (or add a line to [factory/backlog.md](factory/backlog.md) and run `/factory next`) in Claude Code. The loop does the rest:
+
+1. **Issue.** A GitHub issue is opened for the job.
+2. **Spec.** The spec-writer writes `factory/jobs/<job-id>/spec.md` (acceptance criteria, API, data, UI, tests, risks), and it is posted on the issue as the plan.
+3. **Build.** The builder implements it on `factory/<job-id>`, with tests, and writes `build.md`. A draft PR with `Closes #<issue>` starts CI.
+4. **Review.** Security, UX, UI and code reviewers run in parallel and each writes `round-N/review-*.md` (`VERDICT: PASS|CHANGES`). Any CHANGES or red CI resumes the builder, for at most 2 rounds.
+5. **Approve.** The approver writes `decision.md`. `APPROVE` → squash merge with green CI. `ESCALATE` → `needs-human`, until a person runs `/factory approve <job-id>` or `/factory rework <job-id> <note>`.
+
+Watch it live: `cd factory && python -m http.server 8765`, then open <http://localhost:8765/dashboard.html>.
 
 Read these first:
 
 - [docs/SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md): the full process
-- [.sw-factory/README.md](.sw-factory/README.md): the Work Order execution records
+- [factory/README.md](factory/README.md): the factory loop, board and job records
+- [.sw-factory/README.md](.sw-factory/README.md): archive of records from before the loop
 - [docs/GOVERNING_PRINCIPLES.md](docs/GOVERNING_PRINCIPLES.md): the rules every PR is checked against
 - [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md): running and testing locally
 - [AGENTS.md](AGENTS.md): where code goes, and the hard rules

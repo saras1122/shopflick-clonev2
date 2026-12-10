@@ -1,6 +1,8 @@
-# `.sw-factory/`: Work Order execution records
+# `.sw-factory/`: Work Order execution records (archive)
 
-This folder holds the execution records of the Software Factory execution method, which is installed as the `software-factory` skill in [`.claude/skills/software-factory/`](../.claude/skills/software-factory/SKILL.md). The process itself is described in [docs/SOFTWARE_FACTORY.md](../docs/SOFTWARE_FACTORY.md#software-factory-execution-method).
+> **Retired.** Since #57, every job runs through the [`/factory` loop](../factory/README.md), with records in `factory/jobs/<job-id>/`. The `software-factory` skill was removed, and its script no longer exists. This folder is kept unchanged as the history of WO-1 to WO-57. Do not add new folders here.
+
+This folder holds the execution records of the Software Factory execution method (the 8090 `software-factory` skill, removed in #57). The process was described in [docs/SOFTWARE_FACTORY.md](../docs/SOFTWARE_FACTORY.md#retired-the-software-factory-execution-method).
 
 There is one sub-folder per Work Order. A Work Order is a GitHub issue, and `WO-<n>` uses the issue number:
 
@@ -11,12 +13,7 @@ There is one sub-folder per Work Order. A Work Order is a GitHub issue, and `WO-
 | `implementation-plan.md` | The plan, written before any code changes |
 | `review-log.md` | Review rounds written by an independent reviewer (a review subagent, or a person who did not write the change), each ending `APPROVED` or `CHANGES_REQUESTED`. Rounds are appended, never overwritten A retrospective record has no rounds, only a note and the verdict `NOT REVIEWED (retrospective record)` |
 
-The folder is created by the skill's script and committed in the same PR as the change:
-
-```bash
-bash .claude/skills/software-factory/execution/scripts/init-wo-execution.sh \
-  --work-order-number "WO-<issue>" --work-order-title "<title>" --work-order-id "github-issue-<issue>"
-```
+Each folder was created by the skill's `init-wo-execution.sh` script and committed in the same PR as the change.
 
 The method was adopted with [WO-49](WO-49/). The 20 Work Orders resolved before that also have folders here, added by [WO-53](WO-53/) as **retrospective records**: [WO-1](WO-1/) to [WO-10](WO-10/), [WO-15](WO-15/), [WO-31](WO-31/), [WO-33](WO-33/), [WO-35](WO-35/), [WO-37](WO-37/), [WO-39](WO-39/), [WO-41](WO-41/), [WO-43](WO-43/), [WO-45](WO-45/), [WO-47](WO-47/). Each one:
 - starts every file with a "Retrospective record" banner;

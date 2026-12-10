@@ -5,7 +5,7 @@ This document describes how work moves from an idea to code on `main`. Every cha
 ```mermaid
 flowchart LR
   A[1. Intake<br/>issue] --> B[2. Spec<br/>acceptance criteria] --> P[3. Plan<br/>issue + implementation-plan.md] --> G{Plan<br/>approved?}
-  G -- yes --> C[4. Build<br/>branch + code + tests] --> D[5. Verify<br/>CI gates] --> E[6. Review<br/>independent, review-log.md] --> F[7. Merge<br/>squash, closes issue] --> R[8. Release<br/>tag + images]
+  G -- yes --> C[4. Build<br/>branch + code + tests] --> D[5. Verify<br/>CI gates] --> E[6. Review<br/>4 independent reviewers] --> F[7. Merge<br/>squash, closes issue] --> R[8. Release<br/>tag + images]
   G -- no --> P
   C -- plan was wrong --> P
   D -- red --> C
@@ -25,7 +25,7 @@ flowchart LR
 | [TASK_TRACKER.md](TASK_TRACKER.md) | Live status of every task |
 | [TEST_STRATEGY.md](TEST_STRATEGY.md), [TEST_CASES.md](TEST_CASES.md) | How each phase is tested, and the test case catalogue |
 | [AGENTS.md](../AGENTS.md) | The operating manual for AI agents. `CLAUDE.md` imports it |
-| [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) | The Software Factory execution method: checklist, context, plan and review for each Work Order ([below](#software-factory-execution-method)) |
+| [`/factory` skill](../.claude/skills/factory/SKILL.md) + [agents](../.claude/agents/) | The automated loop that runs every station for a job ([below](#the-factory-loop)) |
 | [existing-system/](existing-system/) | How v1 behaves, defects included |
 
 ## Stations
@@ -48,7 +48,7 @@ Acceptance criteria go in the issue as a checklist. Copy them from the PRD, wher
 
 ### 3. Plan: the issue and implementation-plan.md
 
-Before creating the branch, fill in the plan section of the issue. [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) already has a draft for each phase. Copy it and sharpen it. The full plan is also written to `.sw-factory/WO-<n>/implementation-plan.md` before any code changes ([execution method](#software-factory-execution-method)); the issue keeps a summary, so the approval gate still works on GitHub.
+Before creating the branch, fill in the plan section of the issue. [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) already has a draft for each phase. Copy it and sharpen it. In the [/factory loop](#the-factory-loop) the plan is `spec.md`, written by the spec-writer and posted on the issue before any code changes.
 
 | Part | What to write |
 |---|---|
@@ -107,15 +107,17 @@ Opening a PR runs `.github/workflows/ci.yml`:
 
 The [PR template](../.github/pull_request_template.md) asks the author to confirm the Definition of Done ([Principles §7](GOVERNING_PRINCIPLES.md#7-definition-of-done)). The reviewer checks the diff against the issue's acceptance criteria, its plan, the principles and the parity matrix.
 
-**The reviewer is never the author.** When an AI agent builds the change, a separate **review subagent** with fresh context runs the review. When a person builds it, the reviewer is another person or a review subagent. Either way, the reviewer, not the author, writes the round in `review-log.md`. The review subagent follows [`execution/review.md`](../.claude/skills/software-factory/execution/review.md). It covers six dimensions: requirements, blueprints, architecture and conventions, tests and build, user-facing verification, and security. It appends a round to `.sw-factory/WO-<n>/review-log.md` with a verdict:
-- `APPROVED`: no blocking findings.
-- `CHANGES_REQUESTED`: the builder fixes every blocking finding, then a fresh review subagent runs the next round.
+**The reviewer is never the author.** In the [/factory loop](#the-factory-loop), four reviewer agents with fresh context (security, UX, UI design, code) review each round in parallel. Each writes `factory/jobs/<job-id>/round-N/review-<name>.md`, which starts with a verdict:
+- `VERDICT: PASS`: no blocking findings.
+- `VERDICT: CHANGES`: the same builder is resumed to fix every blocking finding, and all four reviewers run again on the next round (at most 2 rounds).
+
+Then the **approver** writes `decision.md`: `APPROVE` or `ESCALATE`. When a person builds a change by hand, the reviewer is another person or the reviewer agents.
 
 Findings that need product or policy judgement go to a person instead of looping.
 
 ### 7. Merge
 
-A PR merges only when CI is green **and** the latest `review-log.md` verdict is `APPROVED`. **Squash merge** only. The PR title (a Conventional Commit) becomes the single commit on `main`. The PR body says `Closes #<issue>`, so merging closes the issue. Then the branch is deleted and [TASK_TRACKER.md](TASK_TRACKER.md) is updated (in the same PR where possible).
+A PR merges only when CI is green **and** every review in the latest round is `VERDICT: PASS` **and** `decision.md` is `APPROVE` (or a person ran `/factory approve`). **Squash merge** only. The PR title (a Conventional Commit) becomes the single commit on `main`. The PR body says `Closes #<issue>`, so merging closes the issue. Then the branch is deleted and [TASK_TRACKER.md](TASK_TRACKER.md) is updated (in the same PR where possible).
 
 ### 8. Release
 
@@ -134,52 +136,37 @@ A PR merges only when CI is green **and** the latest `review-log.md` verdict is 
 | `governance` | Changes the principles, CI gates or ADRs |
 | `security` | Touches authentication, authorization or data exposure |
 
-## Working with AI agents
+## The /factory loop
 
-The factory is built so that AI coding agents such as Claude Code can run it. Building and reviewing are separate roles:
+Since #57 the stations above run as an **automated loop**. In Claude Code, `/factory <feature>` (skill: [.claude/skills/factory/SKILL.md](../.claude/skills/factory/SKILL.md)) makes the session the **orchestrator**. The orchestrator spawns one subagent per station ([.claude/agents/](../.claude/agents/)) and is the only writer of [`factory/board.json`](../factory/README.md), which the live dashboard polls.
 
-1. A person gives the **builder agent** an issue number (the Work Order). The agent loads the `software-factory` skill and creates `.sw-factory/WO-<n>/` with the skill's script.
-2. It gathers context (AGENTS.md, the principles, the PRD section, the parity rows, the blueprints) into `context.md` and ticks `checklist.md` as it goes.
-3. It writes `implementation-plan.md`, posts the summary in the issue (station 3) and stops. A person approves it by removing `status:awaiting-approval`.
-4. It creates the branch, writes the code and tests, runs the checks locally, pushes, and opens the PR with `Closes #N`.
-5. CI is the gate. The agent fixes a red build by fixing the code, never by weakening tests or rules ([Principles §6](GOVERNING_PRINCIPLES.md#6-rules-for-ai-agents)).
-6. A **review subagent** with fresh context reviews the change and records the verdict in `review-log.md` (station 6). The builder acts on the findings and never writes its own verdict.
-7. A person makes the merge decision, unless they have told the agent to merge green PRs with an `APPROVED` review ([Principles 6.5](GOVERNING_PRINCIPLES.md#6-rules-for-ai-agents)).
+```mermaid
+flowchart TD
+  F[feature<br/>GitHub issue] --> S[spec-writer · opus<br/>spec.md]
+  S --> B[builder · opus<br/>branch factory/job-id, build.md]
+  B --> R1[security · opus] & R2[ux · sonnet] & R3[ui design · sonnet] & R4[code · sonnet]
+  R1 & R2 & R3 & R4 --> W{WAIT FOR ALL<br/>4 reviews + CI}
+  W -- any CHANGES or red CI<br/>max 2 rounds --> B
+  W -- all PASS --> A[approver · opus<br/>decision.md]
+  A -- APPROVE --> M[squash merge to main]
+  A -- ESCALATE --> H[needs-human] -- /factory approve --> M
+```
 
-## Software Factory execution method
-
-Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the Software Factory execution method, installed as the [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) (its version is pinned in `skills-lock.json`). The skill's MIT `LICENSE` was added next to it by hand. Check that it is still there after `npx skills update`.
-
-**Records.** The method keeps its records in the Software Factory platform, through an MCP server. That platform is not connected to this project, so the same records are kept in the repository:
-
-| Software Factory record | In this repository |
+| Station | In the loop |
 |---|---|
-| Knowledge Base | [existing-system/](existing-system/) and the other documents in `docs/` |
-| Requirements | [PRD.md](PRD.md) acceptance criteria (`F<n>-AC<m>`) |
-| Blueprints | [ARCHITECTURE.md](ARCHITECTURE.md), [API_SPEC.md](API_SPEC.md), [DATABASE_DESIGN.md](DATABASE_DESIGN.md), [UI_DESIGN.md](UI_DESIGN.md), [ADRs](adr/) |
-| Work Order | A GitHub issue; its folder is `.sw-factory/WO-<issue number>/` |
-| Feedback and Themes | GitHub issues labelled `type:bug` |
+| 1. Intake | The orchestrator opens the issue, labelled `type:feature` and `prd` (new features change the PRD, [Principles 1.3](GOVERNING_PRINCIPLES.md#1-product-boundaries)) |
+| 2–3. Spec and plan | **spec-writer** writes `factory/jobs/<job-id>/spec.md`: acceptance criteria, API, data, UI, tests, risks, out of scope, conflicts. It is posted on the issue as the plan. A conflict with the principles stops the job as `needs-human` |
+| 4. Build | **builder** (spawned as `builder-<job-id>`) commits on `factory/<job-id>`, tests against the acceptance criteria and writes `build.md`. The orchestrator pushes and opens a draft PR |
+| 5. Verify | CI runs on every push. Its result is written to `round-N/ci.md` and counts like a fifth review |
+| 6. Review | **security**, **ux**, **ui** and **code** reviewers run in parallel, each writing `round-N/review-<name>.md` that starts `VERDICT: PASS` or `VERDICT: CHANGES`. The round ends only when all four files exist and CI has finished. Any CHANGES resumes the same builder (SendMessage), for at most 2 rounds |
+| 7. Merge | **approver** writes `decision.md` (`APPROVE` or `ESCALATE`). APPROVE → the orchestrator squash-merges the PR once the required checks are green. ESCALATE → `needs-human`. A person answers with `/factory approve <job-id>` or `/factory rework <job-id> <note>` |
+| 8. Release | Unchanged |
 
-**Execution artifacts.** Each Work Order gets a folder in [`.sw-factory/`](../.sw-factory/README.md), committed with the change:
+Rules: agents get context from files, not the conversation, and each writes only its own file. Builders never review. Jobs run one at a time. The orchestrator merges an `APPROVE`d job only if a person has told it to merge green PRs ([Principles 6.5](GOVERNING_PRINCIPLES.md#6-rules-for-ai-agents)). Otherwise it stops after the decision and asks.
 
-| File | Rule |
-|---|---|
-| `checklist.md` | Every item ends `[x]`, or `[SKIP]` with a reason. An unchecked item is an execution failure. Each phase ends with a certification line |
-| `context.md` | The Work Order, requirements, blueprints and referenced blueprints, and the branch and PR |
-| `implementation-plan.md` | Written before any code changes: summary, reuse, components and flow, steps, testing |
-| `review-log.md` | One round per review, appended, written by the reviewer (a review subagent, or a person who did not write the change), ending `APPROVED` or `CHANGES_REQUESTED` |
+## Retired: the Software Factory execution method
 
-**Where the skill says "MCP".** The skill is written for the Software Factory platform. In this repository each MCP step has a repo equivalent, so an agent never stops because the MCP is missing:
-
-| The skill says | Do this instead |
-|---|---|
-| Create a Work Order, feedback item or theme through the MCP | Open a GitHub issue from a template in `.github/ISSUE_TEMPLATE/` (feedback and bugs: `type:bug`) |
-| Read the Work Order through the MCP | `gh issue view <n>` |
-| Read requirements and blueprints through the MCP, following `@…` mentions and links | Read the PRD section and the linked docs and ADRs in `docs/`, following their relative links |
-| Before writing a record, read its writing rules with `list_skills` / `read_skill`; stop if the MCP is unavailable | Edit the record in `docs/` in the same PR, following that document's own conventions (IDs like `F<n>-AC<m>` and `TC-…`, the [ADR template](adr/0000-template.md)). The PR and its review are the approval |
-| Set the Work Order status to `in_review` | Open the PR with `Closes #<n>`, and set `Current Status: in_review` in `context.md` |
-
-The stations, gates and risk questions above stay as they are. The method adds a recorded checklist, a plan file, and an independent review with a written verdict. Work before WO-49 followed the earlier process. Its 20 Work Orders have retrospective records in `.sw-factory/` ([WO-53](../.sw-factory/WO-53/)), built from GitHub history and marked as such, with no invented review rounds.
+From #49 to #57, Work Orders were executed with the 8090 `software-factory` skill, with records in `.sw-factory/WO-<n>/` (checklist, context, implementation plan, review log). #57 replaced that method with the `/factory` loop and removed the skill. The `.sw-factory/` folder stays as a read-only archive ([.sw-factory/README.md](../.sw-factory/README.md)). Do not create new Work Order folders there.
 
 ## How this repository was bootstrapped
 
