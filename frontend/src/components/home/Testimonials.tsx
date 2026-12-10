@@ -19,8 +19,9 @@ export function Testimonials() {
               {testimonials.heading}
             </h2>
             <p className="font-semibold">{testimonials.lead}</p>
-            {testimonials.paragraphs.map((text) => (
-              <p key={text.slice(0, 40)}>{text}</p>
+            {testimonials.paragraphs.map((text, index) => (
+              // Static copy that never reorders, so the position is a stable key; texts may share an opening.
+              <p key={index}>{text}</p>
             ))}
           </Reveal>
         </div>
