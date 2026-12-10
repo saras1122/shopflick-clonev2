@@ -226,3 +226,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | Product page polished with animation (#43), merged in #44 |
 | 2026-12-10 | Admin panel polished with animation (#45), merged in #46 |
 | 2026-12-10 | Admin orders sortable by order date, oldest or newest first (#47), in review on `feat/47-admin-order-sort` |
+| 2026-12-10 | TC-PWD-10 no longer depends on the wall clock (#51); it failed every run from about 10:01 UTC on 2026-12-10 |
