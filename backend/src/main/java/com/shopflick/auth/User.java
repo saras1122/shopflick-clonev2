@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -93,10 +94,14 @@ public class User {
         return updatedAt;
     }
 
-    /** Changes the password; sessions issued before {@code now} stop working (F1-AC11). */
+    /**
+     * Changes the password; sessions issued before it stop working (F1-AC11, F11-AC6). Session tokens carry
+     * {@code iat} in whole seconds, so the change is recorded at the start of the next second: a session from
+     * the same second as the change ends too (signing in again within that second has to be repeated).
+     */
     public void changePassword(String newHash, Instant now) {
         this.passwordHash = newHash;
-        this.passwordChangedAt = now;
+        this.passwordChangedAt = now.truncatedTo(ChronoUnit.SECONDS).plusSeconds(1);
         this.updatedAt = now;
     }
 

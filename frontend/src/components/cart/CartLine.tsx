@@ -7,6 +7,7 @@ import { ProductImage } from "@/components/catalog/ProductImage";
 import { isApiError } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import { useRemoveCartItem, useUpdateCartItem } from "@/lib/queries";
+import { MAX_LINE_QUANTITY } from "@/lib/schemas";
 import type { CartLineDto } from "@/lib/types";
 
 /** Why a line cannot be bought as it is (F4-AC14), or null. */
@@ -82,7 +83,7 @@ export function CartLine({ line }: { line: CartLineDto }) {
             <button
               type="button"
               onClick={() => setQuantity(line.quantity + 1)}
-              disabled={pending || line.quantity >= line.availableStock}
+              disabled={pending || line.quantity >= Math.min(line.availableStock, MAX_LINE_QUANTITY)}
               aria-label="Increase quantity"
               className={STEP}
             >

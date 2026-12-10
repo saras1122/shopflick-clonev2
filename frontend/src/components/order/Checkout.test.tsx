@@ -151,4 +151,26 @@ describe("stock problems at checkout", () => {
     expect(within(alert).getByRole("link", { name: "Review cart" })).toHaveAttribute("href", "/cart");
     expect(router.push).not.toHaveBeenCalled();
   });
+
+  it("asks for the cart again, so the cart page and badge are not stale (#33)", async () => {
+    servePreview();
+    let cartCalls = 0;
+    server.use(
+      http.get("*/api/cart", () => {
+        cartCalls += 1;
+        return HttpResponse.json({ items: [], itemCount: 0, subtotal: 0 });
+      }),
+      http.post("*/api/orders", () =>
+        HttpResponse.json({ status: 409, code: "PRODUCT_UNAVAILABLE", detail: "A product is no longer sold." }, { status: 409 }),
+      ),
+    );
+    const { client } = renderWithClient(<CheckoutView />);
+    client.setQueryData(["cart"], { items: [], itemCount: 0, subtotal: 0 });
+    await screen.findByRole("region", { name: "Shipping info" });
+    await fillShipping();
+    const before = cartCalls;
+    await userEvent.click(placeOrderButton());
+    await screen.findByRole("alert");
+    await waitFor(() => expect(client.getQueryState(["cart"])?.isInvalidated || cartCalls > before).toBe(true));
+  });
 });
