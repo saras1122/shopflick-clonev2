@@ -1,33 +1,42 @@
+import { Headphones } from "lucide-react";
 import type { StoreContactDto } from "@/lib/types";
+import { BOOKING_CARD, BookingHeading } from "./BookingHeading";
 
-/** Contact info (F5-AC3), from the server's configuration. */
+/** Contact info (F5-AC3), from the server's configuration: a small "need help" card (#39). */
 export function StoreContact({ contact }: { contact: StoreContactDto }) {
   return (
-    <section aria-labelledby="contact-info" className="rounded-[var(--radius-card)] bg-header p-4 text-white">
-      <h2 id="contact-info" className="mb-3 font-display text-xl font-bold">
+    <section aria-labelledby="contact-info" className={BOOKING_CARD}>
+      <BookingHeading id="contact-info" icon={Headphones}>
         Contact info
-      </h2>
-      <h3 className="text-sm font-semibold uppercase tracking-wider text-brand">Address</h3>
-      <address className="mb-3 not-italic">
-        {contact.address.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-        <a href={`mailto:${contact.email}`} className="text-white underline">
-          {contact.email}
-        </a>
-      </address>
-      <h3 className="text-sm font-semibold uppercase tracking-wider text-brand">Phone</h3>
-      <ul>
-        {contact.phones.map((phone) => (
-          <li key={phone}>
-            <a href={`tel:${phone.replace(/\s+/g, "")}`} className="text-white underline">
-              {phone}
+      </BookingHeading>
+      <p className="-mt-3 mb-4 text-sm text-slate-600">Questions about your order? Reach the store.</p>
+      <div className="grid gap-4 text-sm sm:grid-cols-2">
+        <div>
+          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-teal-700">Address</h3>
+          <address className="not-italic text-ink">
+            {contact.address.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+            <a href={`mailto:${contact.email}`} className="text-ink hover:text-teal-700">
+              {contact.email}
             </a>
-          </li>
-        ))}
-      </ul>
+          </address>
+        </div>
+        <div>
+          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-teal-700">Phone</h3>
+          <ul className="text-ink">
+            {contact.phones.map((phone) => (
+              <li key={phone}>
+                <a href={`tel:${phone.replace(/\s+/g, "")}`} className="hover:text-teal-700">
+                  {phone}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
