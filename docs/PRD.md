@@ -33,7 +33,7 @@ Real payment processing, multi-vendor, multi-currency, product reviews and ratin
 | Role | How they get it | Can do |
 |---|---|---|
 | Guest | Not signed in | Browse, search, filter, view products, sign up, sign in, reset password |
-| Shopper (`GENERAL`) | Sign-up | Guest abilities, plus cart, checkout, order history, cancel a pending order |
+| Shopper (`GENERAL`) | Sign-up | Guest abilities, plus cart, wishlist, checkout, order history, cancel a pending order |
 | Admin (`ADMIN`) | First admin from environment variables at start-up; others promoted by an admin | Shopper abilities, plus the admin panel: users and roles, products and images, orders and status, analytics |
 
 ## 5. Features and acceptance criteria
@@ -247,6 +247,25 @@ Built only if Q13 is answered "yes".
 | F12-AC4 | `books` rows are grouped into orders by (userId, `createdAt` to the minute), the same rule v1's UI used. Unit prices use the product's selling price at import time, and those orders are flagged `imported_price_estimated` |
 | F12-AC5 | Running the import again does not duplicate data (checked by a `legacy_id` column) |
 
+### F13. Wishlist (issue [#59](https://github.com/saras1122/shopflick-clonev2/issues/59))
+
+New in v2 (v1 had no wishlist). A signed-in shopper saves products with a heart, reviews them at `/wishlist`, removes them, and moves one to the cart. The server owns what can be saved, the cap and the move. Out of scope: guest wishlists and merging them at sign-in, sharing, price-drop or back-in-stock alerts, "move all to cart", moving from the cart to the wishlist, and the wishlist in admin or analytics.
+
+| ID | Acceptance criterion |
+|---|---|
+| F13-AC1 | A heart button on every product card variant (grid, scroller, showcase, trending) and on `/product/[id]` saves the product (`PUT` → `204`, toast "Saved to wishlist"). Pressing it again removes the product (`DELETE` → `204`, toast "Removed from wishlist"). It shows filled when saved and has `aria-pressed` |
+| F13-AC2 | Saving is idempotent. Saving a product that is already saved returns `204` and leaves one row. Two saves at the same moment leave one row, enforced by a unique `(user_id, product_id)` constraint, and never return `500` |
+| F13-AC3 | An unknown, malformed or archived product returns `404` on save. Out-of-stock products can be saved |
+| F13-AC4 | A wishlist holds at most 100 products. Saving the 101st returns `409` `WISHLIST_FULL`, toast "Your wishlist is full (100 items)" |
+| F13-AC5 | A guest who clicks the heart gets `401`, and the toast "Please log in" with a link to `/login?next=<current page>`, as in F4-AC4 |
+| F13-AC6 | `GET /api/wishlist` is paginated (default 24, max 100, newest saved first). `page`/`size` out of range return `400`. Each item has the product summary, `savedAt` and `available` (false when archived). Prices are server values shown with `formatINR` |
+| F13-AC7 | `GET /api/wishlist/ids` returns the saved product ids (100 at most), so cards can show the heart state without N requests |
+| F13-AC8 | `/wishlist` lists the items with image, brand, name, price, and "Out of stock" or "No longer available" where that applies. Each row has **Move to cart** and **Remove**. Loading shows a skeleton. Empty shows "Your wishlist is empty" with a link to the shop. An error shows Retry. Pages use `?page=` in the URL |
+| F13-AC9 | **Move to cart** (`POST /api/wishlist/items/{productId}/move-to-cart` → `200` `CartDto`) adds one unit to the cart and removes the item from the wishlist in one transaction. The header cart badge updates. If the product is already in the cart, the item is still removed from the wishlist and the call returns `200` |
+| F13-AC10 | Move with stock 0 returns `409` `OUT_OF_STOCK`. Move of an archived product returns `404`. In both cases the item stays in the wishlist, and the button is disabled in the UI |
+| F13-AC11 | Removing or moving a product that is not in *your* wishlist returns `404`. Nobody can read or change another user's wishlist |
+| F13-AC12 | Signed-in users see a "Wishlist" heart link in the header (and in the mobile drawer) to `/wishlist`. `proxy.ts` sends cookie-less requests for `/wishlist` to `/login?next=/wishlist`. On logout the wishlist caches are dropped (F1-AC12) |
+
 ## 6. Non-functional requirements
 
 | Area | Requirement |
@@ -264,7 +283,7 @@ Built only if Q13 is answered "yes".
 
 ## 7. Data model (summary)
 
-`users`, `categories`, `products`, `images`, `product_images`, `cart_items`, `orders`, `order_items`, `order_status_history`, `password_reset_tokens`. See [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
+`users`, `categories`, `products`, `images`, `product_images`, `cart_items`, `wishlist_items`, `orders`, `order_items`, `order_status_history`, `password_reset_tokens`. See [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
 
 ## 8. Release plan
 

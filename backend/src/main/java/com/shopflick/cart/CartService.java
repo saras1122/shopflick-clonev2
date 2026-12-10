@@ -31,6 +31,12 @@ public class CartService {
         return toDto(items.findCart(userId));
     }
 
+    /** Whether this shopper's cart already holds the product (the wishlist's move, F13-AC9). Read-only. */
+    @Transactional(readOnly = true)
+    public boolean contains(long userId, long productId) {
+        return items.existsByUserIdAndProductId(userId, productId);
+    }
+
     /** K2: unknown or archived → 404; stock 0 → OUT_OF_STOCK; already there → CART_ITEM_EXISTS (F4-AC3, F4-AC13). */
     public CartDto add(long userId, long productId) {
         Product product = catalog.requireActiveProduct(productId);

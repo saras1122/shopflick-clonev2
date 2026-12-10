@@ -264,7 +264,7 @@ Add to Cart buttons render here but are wired in Phase 4. Until then they are di
 | T9.04 | QA | Performance: k6 script in `tools/perf/` (catalogue, cart, checkout, analytics) against Docker with 1k products / 10k orders; Lighthouse on the home page | T7.03 | NFR Performance |
 | T9.05 | INF | Backup/restore drill following DEVELOPER_GUIDE §8; image tagging on release (`v2.0.0`) in CI | all | NFR Reliability |
 | T9.06 | DOC | Final docs: README, DEVELOPER_GUIDE verified, `CHANGES_FROM_V1.md` (user-facing summary of the matrix), API_SPEC vs OpenAPI diff clean, ADR statuses | all | DoD |
-| T9.07 | BE | **Optional (Q13 = yes):** v1 data importer (F12): `V8__legacy_ids.sql`, `LegacyImportCommand` reading `mongoexport` JSON, grouping books into orders, image download, report, idempotent | T7.01 | F12-AC1…5 |
+| T9.07 | BE | **Optional (Q13 = yes):** v1 data importer (F12): `V9__legacy_ids.sql` (V8 went to the wishlist, F13), `LegacyImportCommand` reading `mongoexport` JSON, grouping books into orders, image download, report, idempotent | T7.01 | F12-AC1…5 |
 | T9.08 | — | Owner acceptance: walk through the [acceptance checklist](TEST_CASES.md#10-release-acceptance-checklist); tag `v2.0.0` | all | G1–G5 |
 
 **Exit:** every PRD acceptance criterion has a passing test, NFR targets are met (or deviations accepted in writing), and `v2.0.0` is tagged with images built.

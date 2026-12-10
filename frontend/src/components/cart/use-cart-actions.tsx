@@ -15,7 +15,8 @@ export function loginHref(next: string): string {
   return `/login?next=${encodeURIComponent(next)}`;
 }
 
-function toastPleaseLogIn() {
+/** The guest toast with a link back to this page (F4-AC4, F13-AC5). */
+export function toastPleaseLogIn() {
   toast.error("Please log in", {
     description: (
       <Link href={loginHref(currentPath())} className="font-semibold underline">

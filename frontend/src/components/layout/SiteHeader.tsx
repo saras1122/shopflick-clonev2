@@ -4,6 +4,7 @@ import { Search, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { CartBadge } from "@/components/cart/CartBadge";
+import { WishlistLink } from "@/components/wishlist/WishlistLink";
 import { Logo } from "./Logo";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
@@ -12,7 +13,8 @@ import { SessionNav } from "./SessionNav";
 
 /**
  * The fixed black header (UI_DESIGN §3, F3-AC1). Below 768 px the links move into a drawer and the
- * search box opens from an icon, and a cart icon carries the badge (F4-AC12).
+ * search box opens from an icon, and a cart icon carries the badge (F4-AC12). Signed-in users get a Wishlist
+ * heart link (F13-AC12), which moves into the drawer on phones.
  */
 export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -50,6 +52,7 @@ export function SiteHeader() {
             <span className="sr-only">Cart</span>
             <CartBadge className="absolute -right-1 -top-0.5" />
           </Link>
+          <WishlistLink />
           <SessionNav />
         </div>
       </div>

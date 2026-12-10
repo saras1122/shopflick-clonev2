@@ -12,6 +12,7 @@ import { isApiError } from "@/lib/api";
 import { categoryHref } from "@/lib/browse-params";
 import { useProduct, useRecommendations } from "@/lib/queries";
 import type { ProductDetailDto } from "@/lib/types";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { AddToCartButton, BuyButton } from "./AddToCartButton";
 import { DeliveryOptions } from "./DeliveryOptions";
 import { Price } from "./Price";
@@ -109,12 +110,16 @@ function ProductInfo({ product }: { product: ProductDetailDto }) {
                 <p className="text-lg font-bold text-danger">Not Available</p>
               )}
             </div>
-            {product.inStock && (
-              <div className={`mt-6 grid grid-cols-2 gap-3 ${RISE}`} style={riseDelay(++step)}>
-                <AddToCartButton productId={product.id} variant="secondary" />
-                <BuyButton productId={product.id} />
-              </div>
-            )}
+            {/* Out-of-stock products can still be saved (F13-AC3), so the heart is always here. */}
+            <div className={`mt-6 flex items-center gap-3 ${RISE}`} style={riseDelay(++step)}>
+              {product.inStock && (
+                <div className="grid flex-1 grid-cols-2 gap-3">
+                  <AddToCartButton productId={product.id} variant="secondary" />
+                  <BuyButton productId={product.id} />
+                </div>
+              )}
+              <WishlistButton productId={product.id} productName={product.name} variant="outline" />
+            </div>
           </div>
           <div className={`${CARD} ${RISE}`} style={riseDelay(++step)}>
             <DeliveryOptions />

@@ -1,1 +1,27 @@
-{ "repo": "saras1122/shopflick-clonev2", "jobs": [] }
+{
+  "repo": "saras1122/shopflick-clonev2",
+  "jobs": [
+    {
+      "id": "059-wishlist",
+      "title": "Wishlist",
+      "issue": 59,
+      "pr": 60,
+      "branch": "factory/059-wishlist",
+      "base": "chore/57-factory-loop",
+      "builder": "a7dd159db29d71013",
+      "stage": "approve",
+      "round": 1,
+      "reviews": {
+        "security": "PASS",
+        "ux": "PASS",
+        "ui": "PASS",
+        "code": "PASS"
+      },
+      "ci": "PASS",
+      "history": [],
+      "decision": "APPROVE",
+      "note": "approved, waiting for a person to merge (follow-ups #61)",
+      "updated": "2026-12-10T17:36:20+00:00"
+    }
+  ]
+}

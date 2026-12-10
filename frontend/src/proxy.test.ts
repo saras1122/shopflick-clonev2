@@ -18,6 +18,15 @@ describe("proxy route guard", () => {
   });
 
   it("guards the shopper and admin paths only", () => {
-    expect(config.matcher).toEqual(["/cart", "/booking", "/history/:path*", "/admin-panel/:path*"]);
+    expect(config.matcher).toEqual(["/cart", "/wishlist", "/booking", "/history/:path*", "/admin-panel/:path*"]);
+  });
+
+  // TC-WSH-17 (F13-AC12)
+  it("sends cookie-less requests for /wishlist to /login?next=/wishlist", () => {
+    const response = proxy(new NextRequest("http://localhost:3000/wishlist"));
+    expect(response.status).toBe(307);
+    const location = new URL(response.headers.get("location")!);
+    expect(location.pathname).toBe("/login");
+    expect(location.searchParams.get("next")).toBe("/wishlist");
   });
 });

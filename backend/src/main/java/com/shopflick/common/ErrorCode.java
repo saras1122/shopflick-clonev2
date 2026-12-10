@@ -15,6 +15,7 @@ public enum ErrorCode {
     NOT_ACCEPTABLE(HttpStatus.NOT_ACCEPTABLE),
     EMAIL_TAKEN(HttpStatus.CONFLICT),
     CART_ITEM_EXISTS(HttpStatus.CONFLICT),
+    WISHLIST_FULL(HttpStatus.CONFLICT),
     OUT_OF_STOCK(HttpStatus.CONFLICT),
     INSUFFICIENT_STOCK(HttpStatus.CONFLICT),
     CART_EMPTY(HttpStatus.CONFLICT),

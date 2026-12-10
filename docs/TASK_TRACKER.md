@@ -4,7 +4,7 @@ This tracker holds the live status of every task in [IMPLEMENTATION_PLAN.md](IMP
 
 **Legend:** ✅ Done · 🔄 In progress · 👀 In review (PR open) · ⏳ Pending · ⛔ Blocked (reason in Notes)
 
-_Last updated: 2026-12-10, by the Phase 9 PR._
+_Last updated: 2026-12-10, by the wishlist job (#59)._
 
 ## 1. Dashboard
 
@@ -20,7 +20,8 @@ _Last updated: 2026-12-10, by the Phase 9 PR._
 | 7. Admin: orders and analytics | [#8](https://github.com/saras1122/shopflick-clonev2/issues/8) | 6 | 6 | 0 | 0 | 0 | ✅ PR [#20](https://github.com/saras1122/shopflick-clonev2/pull/20) |
 | 8. Password reset | [#9](https://github.com/saras1122/shopflick-clonev2/issues/9) | 5 | 5 | 0 | 0 | 0 | ✅ PR [#21](https://github.com/saras1122/shopflick-clonev2/pull/21) |
 | 9. Hardening and release | [#10](https://github.com/saras1122/shopflick-clonev2/issues/10) | 8 | 7 | 0 | 1 | 0 | ✅ PR [#22](https://github.com/saras1122/shopflick-clonev2/pull/22), `v2.0.0`; T9.07 not built (Q13) |
-| **Total** | | **85** | **84** | **0** | **1** | **0** | |
+| Post-release: F13 Wishlist | [#59](https://github.com/saras1122/shopflick-clonev2/issues/59) | 5 | 0 | 5 | 0 | 0 | 👀 branch `factory/059-wishlist` |
+| **Total** | | **90** | **84** | **5** | **1** | **0** | |
 
 ## 2. Tasks
 
@@ -159,6 +160,18 @@ _Last updated: 2026-12-10, by the Phase 9 PR._
 | T9.07 | BE | Optional v1 data importer (F12) | ⏳ | | Not built: Q13 = no (deviation D6) |
 | T9.08 | — | Owner acceptance, tag `v2.0.0` | ✅ | #22 | Accepted 2026-12-10 ([RELEASE_READINESS §4](RELEASE_READINESS.md#4-owner-acceptance-t908)) |
 
+### Post-release: F13 Wishlist (#59)
+
+Built by the `/factory` loop, job `059-wishlist` ([spec](../factory/jobs/059-wishlist/spec.md)).
+
+| Task | Tag | Title | Status | PR | Notes |
+|---|---|---|---|---|---|
+| T13.01 | DB | `V8__wishlist.sql` (`wishlist_items`); optional legacy-ids migration renumbered to V9 in the docs | 👀 | | Q13 = no |
+| T13.02 | BE | `com.shopflick.wishlist`: W1–W5, `WISHLIST_FULL`, `CartService.contains` | 👀 | | |
+| T13.03 | FE | Heart on every card and the product page, `/wishlist`, header and drawer links, proxy guard | 👀 | | |
+| T13.04 | QA | TC-WSH-1…17 | 👀 | | |
+| T13.05 | DOC | PRD F13, API_SPEC §4a, ARCHITECTURE §3.6/§4, DATABASE_DESIGN V8, UI_DESIGN route, TEST_CASES §8a | 👀 | | |
+
 ## 3. Open questions status
 
 | Q | Topic | Blocks | Answer |
@@ -231,3 +244,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | Retrospective `.sw-factory` records for the 20 Work Orders resolved before the method (#53), built from GitHub history; verdicts NOT REVIEWED; merged in #54 |
 | 2026-12-10 | Automated `/factory` loop (#57): orchestrator skill, 7 agents (spec-writer, builder, security/ux/ui/code reviewers, approver), `factory/board.json` + live dashboard + backlog; the `software-factory` skill is retired and `.sw-factory/` is now an archive |
 | 2026-12-10 | Build prompt added as `prompt_build.md` (#55); in review on `docs/55-build-prompt` |
+| 2026-12-10 | F13 Wishlist (#59) built by the `/factory` loop on `factory/059-wishlist`; in review |

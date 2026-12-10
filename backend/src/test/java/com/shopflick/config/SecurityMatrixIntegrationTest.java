@@ -38,6 +38,8 @@ class SecurityMatrixIntegrationTest extends IntegrationTest {
             "GET /api/categories", "GET /api/products", "GET /api/products/1", "GET /api/products/1/recommendations",
             "GET /api/images/1",
             "GET /api/cart", "POST /api/cart/items", "PATCH /api/cart/items/1", "DELETE /api/cart/items/1",
+            "GET /api/wishlist", "GET /api/wishlist/ids", "PUT /api/wishlist/items/1", "DELETE /api/wishlist/items/1",
+            "POST /api/wishlist/items/1/move-to-cart",
             "GET /api/checkout/preview", "POST /api/orders", "GET /api/orders", "GET /api/orders/1",
             "POST /api/orders/1/cancel",
             "GET /api/admin/users", "PATCH /api/admin/users/1/role",

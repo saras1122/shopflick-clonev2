@@ -43,6 +43,7 @@ shopflick-clonev2/
 │       │   ├── catalog/          # CatalogController, CatalogService, Product, Category, repositories, ProductSearchSpec, CatalogSeeder
 │       │   ├── media/            # ImageController, ImageService, ImageStorage, FileSystemImageStorage, Image, ImageTypeSniffer
 │       │   ├── cart/             # CartController, CartService, CartItem, CartItemRepository
+│       │   ├── wishlist/         # WishlistController, WishlistService, WishlistItem, WishlistItemRepository (F13)
 │       │   ├── order/            # CheckoutController, OrderController, OrderService, Order, OrderItem, OrderStatus,
 │       │   │                     # OrderStatusPolicy, OrderStatusHistory, OrderNumberGenerator, PricingPolicy
 │       │   ├── admin/            # AdminUserController, AdminProductController, AdminOrderController (delegate to feature services)
@@ -188,11 +189,12 @@ stateDiagram-v2
 | Wrong email or password at sign-in | 401 | `BAD_CREDENTIALS` (one message for both cases) |
 | `AccessDeniedException` | 403 | `FORBIDDEN` |
 | `ApiException.notFound` (including someone else's resource) | 404 | `NOT_FOUND` |
-| `ApiException.conflict` | 409 | `EMAIL_TAKEN`, `CART_ITEM_EXISTS`, `OUT_OF_STOCK`, `INSUFFICIENT_STOCK`, `CART_EMPTY`, `PRODUCT_UNAVAILABLE`, `ORDER_NOT_CANCELLABLE`, `INVALID_STATUS_TRANSITION`, `SELF_ROLE_CHANGE`, `LAST_ADMIN`, `CONCURRENT_UPDATE` |
+| `ApiException.conflict` | 409 | `EMAIL_TAKEN`, `CART_ITEM_EXISTS`, `WISHLIST_FULL`, `OUT_OF_STOCK`, `INSUFFICIENT_STOCK`, `CART_EMPTY`, `PRODUCT_UNAVAILABLE`, `ORDER_NOT_CANCELLABLE`, `INVALID_STATUS_TRANSITION`, `SELF_ROLE_CHANGE`, `LAST_ADMIN`, `CONCURRENT_UPDATE` |
 | `MaxUploadSizeExceededException` | 413 | `FILE_TOO_LARGE` |
 | Unsupported image type | 415 | `UNSUPPORTED_MEDIA_TYPE` |
 | Login lockout | 429 | `TOO_MANY_ATTEMPTS` (+ `Retry-After`) |
 | `DataIntegrityViolationException` on a unique key (race) | 409 | mapped by constraint name (e.g. `uk_users_email` → `EMAIL_TAKEN`) |
+| `uk_wishlist_items_user_product` on a wishlist save (race) | 204 | none: `WishlistService.save` runs without an outer transaction, catches the failed insert and answers the idempotent `204` (F13-AC2) |
 | Other framework errors (no route, wrong method, wrong media type) | 404 / 405 / 406 / 415 | `NOT_FOUND`, `METHOD_NOT_ALLOWED`, `NOT_ACCEPTABLE`, `UNSUPPORTED_MEDIA_TYPE`; any other 4xx → `BAD_REQUEST` |
 | `DataIntegrityViolationException` with an unknown constraint | 409 | `CONFLICT` |
 | Anything else | 500 | `INTERNAL_ERROR` (no stack trace in the body; logged with `requestId`) |
@@ -203,10 +205,10 @@ stateDiagram-v2
 |---|---|
 | Rendering | Server components for layout shells and static content. Client components fetch data with TanStack Query through `/api` |
 | API client | `lib/api.ts`: `fetch` with `credentials: 'same-origin'`, adds `X-XSRF-TOKEN`, parses problem JSON into `ApiError {status, code, detail, errors}` |
-| Query keys | `queryKeys` factory in `lib/queries.ts`: `session`, `categories`, `products(params)`, `product(id)`, `cart`, `checkoutPreview`, `orders(tab)`, `order(id)`, `admin.*` |
-| Invalidation | Mutations invalidate exactly the stale views: add-to-cart → `cart`, `checkoutPreview`; place order → `cart`, `orders`, `products`, `product(id)`; cancel → `orders`, `order(id)`, `products`; admin product save → `products`, `product(id)`, `categories` |
+| Query keys | `queryKeys` factory in `lib/queries.ts`: `session`, `categories`, `products(params)`, `product(id)`, `cart`, `checkoutPreview`, `wishlist(page)`, `wishlistIds`, `orders(tab)`, `order(id)`, `admin.*` |
+| Invalidation | Mutations invalidate exactly the stale views: add-to-cart → `cart`, `checkoutPreview`; place order → `cart`, `orders`, `products`, `product(id)`; cancel → `orders`, `order(id)`, `products`; admin product save → `products`, `product(id)`, `categories`; wishlist save / remove → `wishlist`, `wishlistIds`; move to cart → `wishlist`, `wishlistIds`, `cart`, `checkoutPreview` |
 | Session | `useSession()` = `useQuery(queryKeys.session)`. Logout and sign-in call `queryClient.clear()` (F1-AC12: whose data) |
-| Route guard | `proxy.ts` sends requests without the session cookie on `/cart`, `/booking`, `/history/*` and `/admin-panel/*` to `/login?next=…`. The admin layout also checks `role === 'ADMIN'` from `useSession()` and renders "No access" otherwise. The server remains the authority |
+| Route guard | `proxy.ts` sends requests without the session cookie on `/cart`, `/wishlist`, `/booking`, `/history/*` and `/admin-panel/*` to `/login?next=…`. The admin layout also checks `role === 'ADMIN'` from `useSession()` and renders "No access" otherwise. The server remains the authority |
 | Forms | React Hook Form + Zod. `schemas.ts` mirrors the server's Bean Validation. Server field errors are mapped onto the form |
 | Errors | Every page uses `<QueryState>`, which renders loading (skeleton), empty and error (retry) states consistently |
 | Images | `next/image` with `/api/images/{id}` (same origin, no remote patterns needed). Width-based `sizes` |
@@ -217,7 +219,7 @@ REST under `/api` with JSON bodies. Lists return `PageResponse<T> {items, page, 
 
 ## 6. Data
 
-H2 2.x in file mode, using its default mode and portable SQL. Flyway migrations V1–V8. Hibernate `validate`. See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) and [ADR-0003](adr/0003-h2-with-flyway.md).
+H2 2.x in file mode, using its default mode and portable SQL. Flyway migrations V1–V8 (V9 only if Q13 = yes). Hibernate `validate`. See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) and [ADR-0003](adr/0003-h2-with-flyway.md).
 
 ## 7. Deployment
 

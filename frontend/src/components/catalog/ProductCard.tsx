@@ -1,5 +1,6 @@
 import { Store } from "lucide-react";
 import Link from "next/link";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import type { ProductSummaryDto } from "@/lib/types";
 import { AddToCartButton } from "./AddToCartButton";
 import { Price } from "./Price";
@@ -26,15 +27,18 @@ export function ProductCard({ product, variant = "grid" }: Props) {
         variant === "scroller" ? "w-56 shrink-0" : ""
       }`}
     >
-      {/* #41: the image zooms gently and the card lifts on hover. */}
-      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square overflow-hidden bg-tile">
-        <ProductImage
-          src={product.imageUrl}
-          alt=""
-          sizes={SIZES[variant]}
-          className="p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
-        />
-      </Link>
+      {/* #41: the image zooms gently and the card lifts on hover. The heart is the link's sibling (F13-AC1). */}
+      <div className="relative">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square overflow-hidden bg-tile">
+          <ProductImage
+            src={product.imageUrl}
+            alt=""
+            sizes={SIZES[variant]}
+            className="p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
+          />
+        </Link>
+        <WishlistButton productId={product.id} productName={product.name} />
+      </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-slate-600">{product.brand}</p>
         <h3 className="line-clamp-2 font-semibold">
@@ -62,9 +66,12 @@ function HomeCard({ product, variant }: { product: ProductSummaryDto; variant: "
   const showcase = variant === "showcase";
   return (
     <article className={`flex h-full flex-col overflow-hidden bg-white ${HOME_SHELL[variant]}`}>
-      <Link href={href} tabIndex={-1} aria-hidden="true" className={`group relative block shrink-0 bg-tile ${showcase ? "h-52 rounded-lg" : "h-48"}`}>
-        <ProductImage src={product.imageUrl} alt="" sizes={SIZES[variant]} className="p-4 mix-blend-multiply transition-transform group-hover:scale-110" />
-      </Link>
+      <div className="relative shrink-0">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className={`group relative block bg-tile ${showcase ? "h-52 rounded-lg" : "h-48"}`}>
+          <ProductImage src={product.imageUrl} alt="" sizes={SIZES[variant]} className="p-4 mix-blend-multiply transition-transform group-hover:scale-110" />
+        </Link>
+        <WishlistButton productId={product.id} productName={product.name} />
+      </div>
       <div className={`flex flex-1 flex-col gap-2 ${showcase ? "pt-4" : "p-4"}`}>
         {showcase && (
           <p className="flex items-center gap-2 text-gray-600">
