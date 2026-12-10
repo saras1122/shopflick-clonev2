@@ -278,4 +278,117 @@ Status of Round 1 findings:
 
 ---
 
+## Round 3
+
+Reviewer: independent review subagent (station 6, fresh pass), 2026-12-10. Scope: the Round 2 fix commit `fba0476` (26 files; PR #54 head is `fba0476`, base `docs/49-software-factory-method`, `MERGEABLE`), plus an honesty spot-check of six retrospective records against live GitHub data: WO-1, WO-6, WO-10, WO-31, WO-39 and WO-43. This round does not re-audit all 20 records; Rounds 1 and 2 did that by script.
+
+Status of Round 2 findings:
+- **B3, resolved.** `WO-53/implementation-plan.md` "Components And Flow → Evidence" now states the rules actually used: the PRD-feature rule without a criterion ID, the inline `Plan:`/`Plan,` and `Owner decision` plan rules, the extra approval phrase, the `**Tests:**` line and inline test-sentence rule, the strict test-file paths with the paginated file list and the WO-1 exception, the bare-name docs rule, the four self-review comment forms, and the two/three-level demotion. The Testing section no longer claims the author checked all 20. One stale phrase remains (see A13).
+- **A9, resolved.** WO-10 "Testing section documented" is now `[x]` with the `**Tests:**` line as evidence (true: the issue body has it). WO-33 quotes "One test per fix." and WO-35 quotes the inline plan sentence that says "add a test"; both match the issue bodies. WO-2 to WO-8, 37–45 now say "a tests section", and WO-15 "TC- IDs". The quoting has a small defect (see A14).
+- **A10, resolved.** The WO-53 checklist note now gives the correct counts (five wrong skip reasons, one wrong `[x]`, three more found in Round 2, the outdated plan) and states the re-checks done after regenerating.
+- **A11, resolved.** `WO-47/context.md` now lists "PRD feature named in the issue without a criterion ID: F9", and the WO-47 checklist evidence names PRD F9. `WO-1/context.md` and its checklist now list `docs/existing-system/README.md`. The other context changes in `fba0476` (WO-2, WO-4) only reorder the same blueprint list.
+- **A12, still open (advisory):** see A15.
+
+### Requirements Alignment
+
+Spot-check against GitHub (six records):
+- **Plans word for word:** for WO-1, 6, 10, 31, 39 and 43, the issue body (un-demoted by 2) equals `gh issue view <n> --json body` exactly, and every copied comment (un-demoted by 3) equals a GitHub comment exactly. The comments not copied are only approval notes (#1 "Plan approved by the owner…", #6 "Plan approved under the owner's standing delegation…", #10 "Plan posted above; approval delegated…"), the #10 "Done: …" note and the #31 "Follow-up: the two GHCR packages…" note. None is a plan. #39 and #43 have no comments.
+- **`[x]` evidence:** test counts recounted from `pulls/<m>/files --paginate` with the strict rule match every record: PR #22 4 (`RequestIdIntegrationTest.java` present), PR #18 11 (`OrderConcurrencyTest.java` present), PR #40 2 (`Home.test.tsx`), PR #44 1 (`ProductView.test.tsx`), PR #32 0 (WO-31 `[SKIP]` true), PR #12 28 (not claimed by WO-1; `[SKIP]` reason true). `docs/` counts match: 34, 6, 5, 2, 2, 2. Acceptance-criteria `[x]` (WO-1, 6, 10) matches an "Acceptance criteria" heading; WO-10's five `F12-AC*` IDs match. Plan `[x]` for WO-6, 10, 31, 39, 43 matches a plan heading, inline plan or plan comment; approval counts match the comments.
+- **`[SKIP]` reasons:** WO-1 "no plan section or plan comment" (headings are Goal / Acceptance criteria / Decisions / Security note / Out of scope; the only comment is an approval note) and "no testing section" are true. WO-31 "no testing section" (no heading, no `**Tests:**`, no TC- ID, no sentence mentioning tests) and "no acceptance-criteria section" are true. WO-39 and WO-43 "names no PRD criteria or design documents" and "no acceptance-criteria section" are true (headings are Problem / Plan / Tests).
+- **Review claims:** `gh pr view <m> --json comments,reviews`: `reviews` is empty on all six PRs. PR #12 has zero comments, so WO-1's "No review comment was posted on the PR" is true. PRs #18, #22, #32, #40 and #44 each have exactly one author comment, the station-6 self-review, and each record links exactly that comment ID (7558680622, 7564310167, 7564613467, 7576004557, 7576349127). PR #22's `github-advanced-security` comment is correctly not counted.
+- **Delivery facts:** branch, merge commit, merge date and every CI check name and result in the six `context.md` / `review-log.md` files match GitHub. WO-10 correctly says the issue was closed by hand (no `closedByPullRequestsReferences`).
+- **Verdicts:** all 20 retrospective review logs have exactly one `NOT REVIEWED (retrospective record)` verdict, no `## Round` header and no `APPROVED`. No `- [ ]` in any of the 20 retrospective checklists.
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- **A14. `WO-9/checklist.md`, `WO-10/checklist.md` and `WO-47/checklist.md`, "Testing section documented" evidence.** *Requirements alignment: a quote is cut short.* The evidence is presented as a quote of the plan's tests line, but WO-9 and WO-10 stop mid-URL (`…[TEST_CASES.md](https://github.com/saras1122/shopflick-clonev2/blob/mai"`) and WO-47 quotes only `"**Tests:**"`. The `[x]` is true in all three; only the quoted text is truncated. **Fix (optional):** quote to the end of the sentence or line, or end a truncated quote with "…".
+
+### Blueprint Alignment
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- None.
+
+### Architecture And Conventions
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- **A13. `.sw-factory/WO-53/implementation-plan.md`, "Files written → `context.md`".** *Conventions: one stale phrase.* It still says "blueprints = `docs/*.md` links found in the issue", while the Evidence list now (correctly) says docs named in the issue include bare `NAME.md` and upper-case names such as `DEVELOPER_GUIDE`, and docs in sub-folders. **Fix (optional):** point this bullet at the "Docs touched and docs named" rule.
+
+### Tests And Build
+
+**Commands run:**
+
+- `git log --oneline -6`; `git status --short`; `git rev-parse HEAD`
+- `git show --stat fba0476`; `git show fba0476 -- <WO-1, 2, 3, 4, 10, 15, 33, 35, 47, 53 files>`
+- `git diff --name-only origin/docs/49-software-factory-method...HEAD`
+- `gh -R saras1122/shopflick-clonev2 issue view <n> --json number,title,body,comments,closedByPullRequestsReferences` for #1, 6, 10, 31, 39 and 43
+- `gh -R saras1122/shopflick-clonev2 pr view <m> --json number,body,comments,reviews,statusCheckRollup,mergeCommit,mergedAt,headRefName` for PRs 12, 18, 22, 32, 40 and 44
+- `gh api repos/saras1122/shopflick-clonev2/pulls/<m>/files --paginate --jq '.[].filename'` for the same six PRs
+- `gh pr view 54 --json headRefOid,baseRefName,mergeable`; `gh pr checks 54`
+- Python in the session scratchpad (`r3/cmp.py`): word-for-word plan comparison for the six records; strict test-file and `docs/` recounts; issue-heading, inline-plan, `**Tests:**`, TC- and PRD-ID scans.
+- Greps over all 20 retrospective folders: `## Round`, `APPROVED`, verdict count, `- [ ]`; and over every "Testing section documented" evidence line.
+
+**Results:**
+
+- All six spot-checked records match GitHub on every point checked (see Requirements Alignment).
+- `fba0476` touches only `.sw-factory/` files. The branch diff still touches only `.sw-factory/`, `.sw-factory/README.md`, `AGENTS.md`, `docs/SOFTWARE_FACTORY.md` and `docs/TASK_TRACKER.md`.
+- The unchecked items in `WO-53/checklist.md` are the Phase 3 review gates and Final Completion items, which are expected to stay open until this verdict is recorded.
+
+**Blocking:**
+
+- None attributable to this change.
+
+**Advisory:**
+
+- **A15. CI on PR #54 (`fba0476`) at review time.** `backend`, `frontend`, `docker` and GitGuardian pass; `e2e` is **pending**. This diff is docs-only. **Fix:** confirm `e2e` is green before merging; AGENTS.md requires green CI to merge.
+
+### User-Facing Verification
+
+**Skipped:** yes - docs-only change, with no runtime or UI behaviour.
+
+**Evidence:** n/a
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- None.
+
+### Security, Privacy, And Data Safety
+
+**Skipped:** no
+
+**Blocking:**
+
+- None.
+
+**Advisory:**
+
+- None. `fba0476` regenerates records from public issue and PR text and edits the WO-53 records. No paths outside the allowed set changed.
+
+### Round 3 Verdict
+
+- Total blocking: 0
+- Total advisory: 3 (A13–A15)
+- Round 2 B3, A9, A10 and A11 resolved; A12 carried into A15.
+- Files reviewed: the 26 files in `fba0476`, and the four files of each of WO-1, 6, 10, 31, 39 and 43 checked against GitHub. The verdict, round-header and unchecked-item greps covered all 20 retrospective folders.
+- **Verdict:** APPROVED
+
+---
+
 <!-- Subsequent rounds: copy the structure above and increment the round number. -->

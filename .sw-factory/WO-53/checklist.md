@@ -52,19 +52,26 @@
 
 ### Review
 
-- [ ] Review subagent spawned per `execution/review.md` and returned a verdict
-- [ ] All acceptance criteria from the Work Order and linked requirements are satisfied
-- [ ] Architecture is aligned with linked blueprints, or documented drift is accepted
-- [ ] Exploratory pass on user-visible or external behavior — not only automated tests; for browser apps, use browser-based testing if available. Brief notes in `review-log.md` or evidence.
-- [ ] Latest `review-log.md` verdict is `APPROVED`
+- [x] Review subagent spawned per `execution/review.md` and returned a verdict
+  Note: three rounds, each by a fresh review subagent: Rounds 1 and 2 CHANGES_REQUESTED, Round 3 APPROVED. See `review-log.md`.
+- [x] All acceptance criteria from the Work Order and linked requirements are satisfied
+  Note: a record for each of the 20 resolved Work Orders, each with the four files, a banner and the verdict `NOT REVIEWED (retrospective record)`; Round 3 checked six of them against GitHub and found them all matching.
+- [x] Architecture is aligned with linked blueprints, or documented drift is accepted
+  Note: no code; the records follow the folder layout in `docs/SOFTWARE_FACTORY.md` and `.sw-factory/README.md`.
+- [x] Exploratory pass on user-visible or external behavior — not only automated tests; for browser apps, use browser-based testing if available. Brief notes in `review-log.md` or evidence.
+  Note: no runtime behaviour. The reviewers compared records with the issues and PRs on GitHub (Rounds 1 to 3).
+- [x] Latest `review-log.md` verdict is `APPROVED`
+  Note: Round 3. Its advisories A13 (an out-of-date phrase in the plan) and A14 (three tests-line quotes cut short, in WO-9, WO-10 and WO-47) were fixed after approval: the plan phrase was reworded and the generator now quotes the whole `**Tests:**` line; regenerating changed only those three checklists. A15 (CI) is checked before merge.
 
-- [ ] **Certification: Phase 3 complete. Proceeding to Final Completion.**
+- [x] **Certification: Phase 3 complete. Proceeding to Final Completion.**
 
 ## Final Completion Check
 
-- [ ] All phase certifications above are complete
-- [ ] Checklist is fully filled out with evidence
-- [ ] Review log is complete (`review-log.md`)
-- [ ] Implementation plan was followed (`implementation-plan.md`)
-- [ ] All intended files are present in the working tree
-- [ ] Work order status updated to `in_review`
+- [x] All phase certifications above are complete
+- [x] Checklist is fully filled out with evidence
+- [x] Review log is complete (`review-log.md`)
+- [x] Implementation plan was followed (`implementation-plan.md`)
+  Note: with the evidence rules corrected during review (see the plan).
+- [x] All intended files are present in the working tree
+- [x] Work order status updated to `in_review`
+  Note: `context.md` Current Status; PR #54 open for merge.
