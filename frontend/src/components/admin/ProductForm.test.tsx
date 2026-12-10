@@ -191,7 +191,8 @@ describe("ProductForm", () => {
     await user.type(screen.getByLabelText("Stock"), "12");
     await user.upload(screen.getByLabelText("Add images"), [png("front.png"), png("back.png")]);
     await waitFor(() => expect(chosen()).toHaveLength(2));
-    await user.click(screen.getByRole("button", { name: "Upload product" }));
+    // The button reads "Waiting for images…" until the picker reports its uploads done (#33), a render later.
+    await user.click(await screen.findByRole("button", { name: "Upload product" }));
     await waitFor(() => expect(onDone).toHaveBeenCalled());
     expect(toast.success).toHaveBeenCalledWith("Product uploaded");
     expect(body).toEqual({
