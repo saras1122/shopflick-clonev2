@@ -4,6 +4,7 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { ProductImage } from "@/components/catalog/ProductImage";
+import { CARD, RISE, riseDelay } from "@/components/ui/surface";
 import { isApiError } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import { useRemoveCartItem, useUpdateCartItem } from "@/lib/queries";
@@ -18,10 +19,10 @@ export function lineWarning(line: CartLineDto): string | null {
 }
 
 const STEP =
-  "flex h-8 w-8 items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40";
+  "flex h-8 w-8 items-center justify-center rounded-full text-ink transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40";
 
 /** One cart line: image, name, price, stepper, remove and stock warnings (F4-AC5…7, F4-AC14). */
-export function CartLine({ line }: { line: CartLineDto }) {
+export function CartLine({ line, index = 0 }: { line: CartLineDto; index?: number }) {
   const update = useUpdateCartItem();
   const remove = useRemoveCartItem();
   const pending = update.isPending || remove.isPending;
@@ -37,9 +38,9 @@ export function CartLine({ line }: { line: CartLineDto }) {
   }
 
   return (
-    <li className="flex gap-3 rounded-[var(--radius-card)] border border-gray-200 bg-white p-3 shadow-sm">
-      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block h-24 w-24 shrink-0 rounded bg-surface-alt">
-        <ProductImage src={product.imageUrl} alt="" sizes="6rem" className="p-2" />
+    <li className={`group flex gap-4 ${CARD} p-4 ${RISE}`} style={riseDelay(index)}>
+      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-tile sm:h-28 sm:w-28">
+        <ProductImage src={product.imageUrl} alt="" sizes="7rem" className="p-2 mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-start justify-between gap-2">
@@ -56,7 +57,7 @@ export function CartLine({ line }: { line: CartLineDto }) {
             }
             disabled={pending}
             aria-label={`Remove ${product.name}`}
-            className="rounded p-1 text-danger hover:bg-red-50 disabled:opacity-40"
+            className="rounded-full p-2 text-slate-500 transition-colors hover:bg-red-50 hover:text-danger disabled:opacity-40"
           >
             <Trash2 aria-hidden="true" size={20} />
           </button>
@@ -67,7 +68,7 @@ export function CartLine({ line }: { line: CartLineDto }) {
             <span className="sr-only">Price </span>
             {formatINR(line.unitPrice)}
           </p>
-          <div role="group" aria-label={`Quantity of ${product.name}`} className="flex items-center gap-2">
+          <div role="group" aria-label={`Quantity of ${product.name}`} className="flex items-center gap-1 rounded-full bg-slate-100 p-1">
             <button
               type="button"
               onClick={() => setQuantity(line.quantity - 1)}
@@ -90,7 +91,7 @@ export function CartLine({ line }: { line: CartLineDto }) {
               <Plus aria-hidden="true" size={16} />
             </button>
           </div>
-          <p className="font-bold">
+          <p className="text-lg font-bold">
             <span className="sr-only">Line total </span>
             {formatINR(line.lineTotal)}
           </p>

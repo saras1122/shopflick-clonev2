@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { TextField } from "@/components/auth/TextField";
-import { BOOKING_CARD, BookingHeading, RISE, riseDelay } from "./BookingHeading";
+import { CARD, CardHeading, PRIMARY_BUTTON, RISE, riseDelay } from "@/components/ui/surface";
 import { isApiError } from "@/lib/api";
 import { usePlaceOrder, useRefreshCart } from "@/lib/queries";
 import { shippingSchema, type ShippingInput } from "@/lib/schemas";
@@ -68,10 +68,10 @@ export function ShippingForm({ onStale }: { onStale: () => void }) {
   });
 
   return (
-    <section aria-labelledby="shipping-info" className={BOOKING_CARD}>
-      <BookingHeading id="shipping-info" icon={MapPin}>
+    <section aria-labelledby="shipping-info" className={CARD}>
+      <CardHeading id="shipping-info" icon={MapPin}>
         Shipping info
-      </BookingHeading>
+      </CardHeading>
       {problem && (
         <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-danger">
           {problem.kind === "shortage" ? (
@@ -138,7 +138,7 @@ export function ShippingForm({ onStale }: { onStale: () => void }) {
           type="submit"
           disabled={placeOrder.isPending}
           style={riseDelay(5)}
-          className={`group mt-2 flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-brand-ink hover:shadow-md active:translate-y-0 active:scale-[0.98] disabled:opacity-60 motion-reduce:transform-none sm:col-span-2 ${RISE}`}
+          className={`${PRIMARY_BUTTON} mt-2 sm:col-span-2 ${RISE}`}
         >
           <Lock aria-hidden="true" size={16} className="transition-transform group-hover:scale-110" />
           {placeOrder.isPending ? "Placing order…" : "Place order"}

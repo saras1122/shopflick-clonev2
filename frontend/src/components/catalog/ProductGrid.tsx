@@ -1,4 +1,5 @@
 import type { ProductSummaryDto } from "@/lib/types";
+import { RISE, riseDelay } from "@/components/ui/surface";
 import { type CardVariant, ProductCard, ProductCardSkeleton } from "./ProductCard";
 
 const GRID = "grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
@@ -14,8 +15,8 @@ export function ProductGrid({
 }) {
   return (
     <ul className={className}>
-      {products.map((p) => (
-        <li key={p.id}>
+      {products.map((p, index) => (
+        <li key={p.id} className={RISE} style={riseDelay(index % 20, 50)}>
           <ProductCard product={p} variant={variant} />
         </li>
       ))}

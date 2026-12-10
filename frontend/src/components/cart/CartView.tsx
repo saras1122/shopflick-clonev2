@@ -1,20 +1,22 @@
 "use client";
 
+import { LogIn, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { QueryState } from "@/components/ui/QueryState";
+import { CheckoutSteps, EmptyState, PageHeader, PRIMARY_BUTTON } from "@/components/ui/surface";
 import { useCart, useSession } from "@/lib/queries";
 import { CartLine } from "./CartLine";
 import { CartSummary } from "./CartSummary";
 
 function CartSkeleton() {
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-      <div className="space-y-3">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="space-y-4">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-32 animate-pulse rounded-[var(--radius-card)] bg-gray-200" />
+          <div key={i} className="h-36 animate-pulse rounded-xl bg-tile" />
         ))}
       </div>
-      <div className="h-48 animate-pulse rounded-[var(--radius-card)] bg-gray-200" />
+      <div className="h-64 animate-pulse rounded-xl bg-tile" />
     </div>
   );
 }
@@ -27,55 +29,66 @@ export function CartView() {
   // elsewhere, account removed) leaves the session empty, so say so instead of loading forever.
   if (session.status === "error") {
     return (
-      <div className="mx-auto max-w-7xl px-3 py-6 md:px-6">
-        <h1 className="mb-4 font-display text-2xl font-bold md:text-3xl">Cart</h1>
+      <Page>
         <QueryState query={session} label="your session" loading={<CartSkeleton />}>
           {() => null}
         </QueryState>
-      </div>
+      </Page>
     );
   }
   if (session.status === "success" && !session.data) {
     return (
-      <div className="mx-auto max-w-7xl px-3 py-6 md:px-6">
-        <h1 className="mb-4 font-display text-2xl font-bold md:text-3xl">Cart</h1>
-        <div role="status" className="flex flex-col items-center gap-3 py-10 text-center">
-          <p className="text-lg font-semibold text-ink">Please log in to see your cart</p>
-          <Link href="/login?next=%2Fcart" className="rounded-full bg-brand px-5 py-2 font-semibold text-brand-ink hover:no-underline">
-            Log in
-          </Link>
+      <Page>
+        <div role="status">
+          <EmptyState icon={LogIn} title="Please log in to see your cart">
+            <Link href="/login?next=%2Fcart" className={PRIMARY_BUTTON}>
+              Log in
+            </Link>
+          </EmptyState>
         </div>
-      </div>
+      </Page>
     );
   }
   return (
-    <div className="mx-auto max-w-7xl px-3 py-6 md:px-6">
-      <h1 className="mb-4 font-display text-2xl font-bold md:text-3xl">Cart</h1>
+    <Page>
       <QueryState
         query={cart}
         label="your cart"
         loading={<CartSkeleton />}
         isEmpty={(data) => data.items.length === 0}
         empty={
-          <div className="flex flex-col items-center gap-3">
-            <p className="text-lg font-semibold text-ink">Your cart is empty</p>
-            <Link href="/product-category" className="rounded-full bg-brand px-5 py-2 font-semibold text-brand-ink hover:no-underline">
+          <EmptyState icon={ShoppingCart} title="Your cart is empty">
+            <Link href="/product-category" className={PRIMARY_BUTTON}>
               Shop now
             </Link>
-          </div>
+          </EmptyState>
         }
       >
         {(data) => (
-          <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
-            <ul aria-label="Cart items" className="space-y-3">
-              {data.items.map((line) => (
-                <CartLine key={line.id} line={line} />
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <ul aria-label="Cart items" className="space-y-4">
+              {data.items.map((line, index) => (
+                <CartLine key={line.id} line={line} index={index} />
               ))}
             </ul>
-            <CartSummary cart={data} />
+            <div className="lg:sticky lg:top-24">
+              <CartSummary cart={data} />
+            </div>
           </div>
         )}
       </QueryState>
+    </Page>
+  );
+}
+
+/** The cart's page frame: slate-100, the serif title and the checkout steps (#41). */
+function Page({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="bg-slate-100">
+      <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
+        <PageHeader title="Cart" back={{ href: "/product-category", label: "Continue shopping" }} aside={<CheckoutSteps current={0} />} />
+        {children}
+      </div>
     </div>
   );
 }

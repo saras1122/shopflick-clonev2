@@ -22,15 +22,21 @@ export function ProductCard({ product, variant = "grid" }: Props) {
   const href = `/product/${product.id}`;
   return (
     <article
-      className={`flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-gray-200 bg-white shadow-sm ${
+      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
         variant === "scroller" ? "w-56 shrink-0" : ""
       }`}
     >
-      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square bg-surface-alt">
-        <ProductImage src={product.imageUrl} alt="" sizes={SIZES[variant]} className="p-4" />
+      {/* #41: the image zooms gently and the card lifts on hover. */}
+      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square overflow-hidden bg-tile">
+        <ProductImage
+          src={product.imageUrl}
+          alt=""
+          sizes={SIZES[variant]}
+          className="p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
+        />
       </Link>
-      <div className="flex flex-1 flex-col gap-1 p-3">
-        <p className="text-sm text-muted">{product.brand}</p>
+      <div className="flex flex-1 flex-col gap-1 p-4">
+        <p className="text-xs font-medium uppercase tracking-wide text-slate-600">{product.brand}</p>
         <h3 className="line-clamp-2 font-semibold">
           <Link href={href}>{product.name}</Link>
         </h3>

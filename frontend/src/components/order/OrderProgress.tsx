@@ -14,10 +14,10 @@ export function OrderProgress({ status }: { status: OrderStatus }) {
         const done = i <= current;
         return (
           <li key={step} aria-current={i === current ? "step" : undefined} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden="true" className={`h-0.5 w-4 sm:w-8 ${done ? "bg-success" : "bg-gray-300"}`} />}
+            {i > 0 && <span aria-hidden="true" className={`h-0.5 w-4 rounded-full transition-colors duration-500 sm:w-8 ${done ? "bg-success" : "bg-slate-300"}`} />}
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium ${
-                done ? "bg-green-100 text-green-900" : "bg-gray-100 text-muted"
+                done ? "bg-green-100 text-green-900" : "bg-slate-100 text-slate-600"
               }`}
             >
               {done && <Check aria-hidden="true" size={14} />}
