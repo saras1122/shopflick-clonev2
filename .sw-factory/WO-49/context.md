@@ -3,11 +3,11 @@
 # Work Order Entity Index: WO-49
 
 **Initialized At (UTC):** 2026-12-10T11:04:25Z
-**Current Status:** in_progress
+**Current Status:** in_review
 
 ## Work Order
 
-- WO-49: Adopt the 8090 Software Factory execution method (`github-issue-49`)
+- WO-49: Adopt the Software Factory execution method (`github-issue-49`)
 
 ## Requirements
 
@@ -27,9 +27,9 @@ Blueprints reached through `@…` mentions and links while reading linked bluepr
 - Contributing summary (`CONTRIBUTING.md`)
 - Architecture context diagram (`docs/ARCHITECTURE.md`)
 - PR template checklist (`.github/pull_request_template.md`)
-- 8090 software-factory skill (`.claude/skills/software-factory/SKILL.md`)
+- software-factory skill (`.claude/skills/software-factory/SKILL.md`)
 
 ## Delivery
 
 - Branch: docs/49-software-factory-method
-- Pull Request URL:
+- Pull Request URL: https://github.com/saras1122/shopflick-clonev2/pull/50

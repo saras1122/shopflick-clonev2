@@ -2,12 +2,12 @@
 
 # Implementation Plan: WO-49
 
-**Work Order:** WO-49 — Adopt the 8090 Software Factory execution method
+**Work Order:** WO-49 — Adopt the Software Factory execution method
 **Created At (UTC):** 2026-12-10T11:04:25Z
 
 ## Summary
 
-Adopt the 8090 Software Factory execution method in this repository: commit the installed `software-factory` skill, run every Work Order through a committed `.sw-factory/WO-<n>/` folder, and move station 6 (review) to an independent review subagent that records its verdict in `review-log.md`. Make the factory visible from the README. The change is documentation and agent configuration only. This Work Order is the first one executed with the method.
+Adopt the Software Factory execution method in this repository: commit the installed `software-factory` skill, run every Work Order through a committed `.sw-factory/WO-<n>/` folder, and move station 6 (review) to an independent review subagent that records its verdict in `review-log.md`. Make the factory visible from the README. The change is documentation and agent configuration only. This Work Order is the first one executed with the method.
 
 Bootstrap note: the skill was installed (deliverable 1) before this plan was written, because the script that creates this folder ships inside the skill. Every other change follows this plan.
 
@@ -15,7 +15,7 @@ Bootstrap note: the skill was installed (deliverable 1) before this plan was wri
 
 Reused as they are:
 - The skill's own files in `.claude/skills/software-factory/` (SKILL.md, execution guides, templates, scripts). They are not edited, so `skills-lock.json` stays valid and `npx skills update` keeps working.
-- The existing process in `docs/SOFTWARE_FACTORY.md`: stations 1–8, the six risk questions, labels and CI gates stay. The 8090 method is layered onto stations 3 (plan), 6 (review) and the agent workflow, not a replacement.
+- The existing process in `docs/SOFTWARE_FACTORY.md`: stations 1–8, the six risk questions, labels and CI gates stay. The method is layered onto stations 3 (plan), 6 (review) and the agent workflow, not a replacement.
 - The mermaid context diagram in `docs/ARCHITECTURE.md` §1, as the pattern for the README sketch (simplified, not copied whole).
 - The environment variable names in `docs/DEVELOPER_GUIDE.md` (`SHOPFLICK_ADMIN_EMAIL`, `SHOPFLICK_ADMIN_PASSWORD`) for the README admin sign-in note. Names only, no values.
 
@@ -26,7 +26,7 @@ Created:
 
 Modified:
 - `docs/SOFTWARE_FACTORY.md`:
-  - new section "8090 Software Factory method", with the record mapping table and the `.sw-factory` artifacts;
+  - new section "Software Factory execution method", with the record mapping table and the `.sw-factory` artifacts;
   - station 3 notes that the plan is also kept in `implementation-plan.md`;
   - station 6 is now done by a review subagent, with `APPROVED` / `CHANGES_REQUESTED` and rounds appended;
   - "Working with AI agents" steps rewritten;
@@ -58,7 +58,7 @@ The process after this Work Order:
 
 Record mapping (no MCP connected):
 
-| 8090 record | Repo equivalent |
+| Software Factory record | Repo equivalent |
 |---|---|
 | Knowledge Base | `docs/existing-system/` and `docs/` |
 | Requirements | `docs/PRD.md` acceptance criteria |

@@ -4,8 +4,8 @@ This document describes how work moves from an idea to code on `main`. Every cha
 
 ```mermaid
 flowchart LR
-  A[1. Intake<br/>issue] --> B[2. Spec<br/>acceptance criteria] --> P[3. Plan<br/>in the issue] --> G{Plan<br/>approved?}
-  G -- yes --> C[4. Build<br/>branch + code + tests] --> D[5. Verify<br/>CI gates] --> E[6. Review<br/>PR checklist] --> F[7. Merge<br/>squash, closes issue] --> R[8. Release<br/>tag + images]
+  A[1. Intake<br/>issue] --> B[2. Spec<br/>acceptance criteria] --> P[3. Plan<br/>issue + implementation-plan.md] --> G{Plan<br/>approved?}
+  G -- yes --> C[4. Build<br/>branch + code + tests] --> D[5. Verify<br/>CI gates] --> E[6. Review<br/>independent, review-log.md] --> F[7. Merge<br/>squash, closes issue] --> R[8. Release<br/>tag + images]
   G -- no --> P
   C -- plan was wrong --> P
   D -- red --> C
@@ -25,7 +25,7 @@ flowchart LR
 | [TASK_TRACKER.md](TASK_TRACKER.md) | Live status of every task |
 | [TEST_STRATEGY.md](TEST_STRATEGY.md), [TEST_CASES.md](TEST_CASES.md) | How each phase is tested, and the test case catalogue |
 | [AGENTS.md](../AGENTS.md) | The operating manual for AI agents. `CLAUDE.md` imports it |
-| [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) | The 8090 Software Factory execution method: checklist, context, plan and review for each Work Order ([below](#8090-software-factory-method)) |
+| [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) | The Software Factory execution method: checklist, context, plan and review for each Work Order ([below](#software-factory-execution-method)) |
 | [existing-system/](existing-system/) | How v1 behaves, defects included |
 
 ## Stations
@@ -46,9 +46,9 @@ Acceptance criteria go in the issue as a checklist. Copy them from the PRD, wher
 > - [ ] F4-AC3 `POST /api/cart/items` for a product already in the cart returns `409` with code `CART_ITEM_EXISTS`
 > - [ ] F4-AC9 A signed-out request returns `401`
 
-### 3. Plan: write it in the issue
+### 3. Plan: the issue and implementation-plan.md
 
-Before creating the branch, fill in the plan section of the issue. [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) already has a draft for each phase. Copy it and sharpen it. The full plan is also written to `.sw-factory/WO-<n>/implementation-plan.md` before any code changes ([8090 method](#8090-software-factory-method)); the issue keeps a summary, so the approval gate still works on GitHub.
+Before creating the branch, fill in the plan section of the issue. [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) already has a draft for each phase. Copy it and sharpen it. The full plan is also written to `.sw-factory/WO-<n>/implementation-plan.md` before any code changes ([execution method](#software-factory-execution-method)); the issue keeps a summary, so the approval gate still works on GitHub.
 
 | Part | What to write |
 |---|---|
@@ -103,11 +103,11 @@ Opening a PR runs `.github/workflows/ci.yml`:
 
 `main` is protected. A PR can merge only when the required jobs pass and every review conversation is resolved.
 
-### 6. Review: PR checklist
+### 6. Review: independent review
 
 The [PR template](../.github/pull_request_template.md) asks the author to confirm the Definition of Done ([Principles §7](GOVERNING_PRINCIPLES.md#7-definition-of-done)). The reviewer checks the diff against the issue's acceptance criteria, its plan, the principles and the parity matrix.
 
-**The reviewer is never the author.** When an AI agent builds the change, a separate **review subagent** with fresh context runs the review ([`execution/review.md`](../.claude/skills/software-factory/execution/review.md)). It covers six dimensions: requirements, blueprints, architecture and conventions, tests and build, user-facing verification, and security. It appends a round to `.sw-factory/WO-<n>/review-log.md` with a verdict:
+**The reviewer is never the author.** When an AI agent builds the change, a separate **review subagent** with fresh context runs the review. When a person builds it, the reviewer is another person or a review subagent. Either way, the reviewer, not the author, writes the round in `review-log.md`. The review subagent follows ([`execution/review.md`](../.claude/skills/software-factory/execution/review.md)). It covers six dimensions: requirements, blueprints, architecture and conventions, tests and build, user-facing verification, and security. It appends a round to `.sw-factory/WO-<n>/review-log.md` with a verdict:
 - `APPROVED`: no blocking findings.
 - `CHANGES_REQUESTED`: the builder fixes every blocking finding, then a fresh review subagent runs the next round.
 
@@ -146,13 +146,13 @@ The factory is built so that AI coding agents such as Claude Code can run it. Bu
 6. A **review subagent** with fresh context reviews the change and records the verdict in `review-log.md` (station 6). The builder acts on the findings and never writes its own verdict.
 7. A person makes the merge decision, unless they have told the agent to merge green PRs with an `APPROVED` review ([Principles 6.5](GOVERNING_PRINCIPLES.md#6-rules-for-ai-agents)).
 
-## 8090 Software Factory method
+## Software Factory execution method
 
-Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the [8090 Software Factory](https://github.com/8090-inc/software-factory-plugin) method, installed as the [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) (`npx skills add 8090-inc/software-factory-plugin --skill software-factory`; the version is pinned in `skills-lock.json`).
+Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the Software Factory execution method, installed as the [`software-factory` skill](../.claude/skills/software-factory/SKILL.md) (its version is pinned in `skills-lock.json`).
 
 **Records.** The method keeps its records in the Software Factory platform, through an MCP server. That platform is not connected to this project, so the same records are kept in the repository:
 
-| 8090 record | In this repository |
+| Software Factory record | In this repository |
 |---|---|
 | Knowledge Base | [existing-system/](existing-system/) and the other documents in `docs/` |
 | Requirements | [PRD.md](PRD.md) acceptance criteria (`F<n>-AC<m>`) |
@@ -168,6 +168,15 @@ Since [WO-49](../.sw-factory/WO-49/), Work Orders are executed with the [8090 So
 | `context.md` | The Work Order, requirements, blueprints and referenced blueprints, and the branch and PR |
 | `implementation-plan.md` | Written before any code changes: summary, reuse, components and flow, steps, testing |
 | `review-log.md` | One round per review, appended, written by the review subagent, ending `APPROVED` or `CHANGES_REQUESTED` |
+
+**Where the skill says "MCP".** The skill is written for the Software Factory platform. In this repository each MCP step has a repo equivalent, so an agent never stops because the MCP is missing:
+
+| The skill says | Do this instead |
+|---|---|
+| Read the Work Order through the MCP | `gh issue view <n>` |
+| Read requirements and blueprints through the MCP, following `@…` mentions and links | Read the PRD section and the linked docs and ADRs in `docs/`, following their relative links |
+| Before writing a record, read its writing rules with `list_skills` / `read_skill`; stop if the MCP is unavailable | Edit the record in `docs/` in the same PR, following that document's own conventions (IDs like `F<n>-AC<m>` and `TC-…`, the [ADR template](adr/0000-template.md)). The PR and its review are the approval |
+| Set the Work Order status to `in_review` | Open the PR with `Closes #<n>`, and set `Current Status: in_review` in `context.md` |
 
 The stations, gates and risk questions above stay as they are. The method adds a recorded checklist, a plan file, and an independent review with a written verdict. Work before WO-49 (issues #1–#48) followed the earlier process and has no `.sw-factory` folder.
 

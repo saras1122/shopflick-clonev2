@@ -11,18 +11,18 @@ ShopFlick is a single-store web shop for consumer electronics and shoes, priced 
 | Database | MongoDB (Mongoose) | **H2** with Flyway migrations |
 | Images | Cloudinary (unsigned browser upload) | Backend upload, stored on a Docker volume |
 | Delivery | Vercel / Netlify (inferred) | **Docker Compose**, GitHub Actions CI |
-| Process | — | Software factory ([8090 method](#software-factory)): Work Order → plan → build → CI → independent review → merge |
+| Process | — | Software factory ([execution method](#software-factory)): Work Order → plan → build → CI → independent review → merge |
 
 ## Status
 
 **`v2.0.0` is released (2026-12-10): phases 1–9 are built and accepted** ([release readiness](docs/RELEASE_READINESS.md)). What changed for users is in [docs/CHANGES_FROM_V1.md](docs/CHANGES_FROM_V1.md); progress is tracked in [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md).
 
-Since the release:
+Since the release (#36–#48):
 - the home page was matched to the live v1 site;
 - checkout, cart, orders, shop, the product page and the admin panel were restyled with motion that respects reduced-motion settings;
-- admins can sort orders by date (#36–#48).
+- admins can sort orders by date.
 
-From [WO-49](.sw-factory/WO-49/) on, work runs on the [8090 Software Factory](#software-factory) method.
+From [WO-49](.sw-factory/WO-49/) on, work runs on the [Software Factory](#software-factory) execution method.
 
 ## What it does
 
@@ -58,20 +58,20 @@ docker compose up --build   # then open http://localhost:3000
 
 Without Docker: `cd backend && ./mvnw spring-boot:run` and, in another terminal, `cd frontend && npm ci && npm run dev`.
 
-**Admin sign-in:** the first admin is created at start-up from `SHOPFLICK_ADMIN_EMAIL` and `SHOPFLICK_ADMIN_PASSWORD` in `.env`. Set your own values there before the first start, then log in with them to open `/admin-panel`.
+**Admin sign-in:** the first admin is created at start-up from `SHOPFLICK_ADMIN_EMAIL` and `SHOPFLICK_ADMIN_PASSWORD`. Docker Compose reads them from `.env`. When you run the backend with `./mvnw`, export them in that shell first (for example `set -a && . ./.env && set +a`). Set your own values before the first start, then log in with them to open `/admin-panel`.
 
 Details, local development without Docker, and tests: [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md).
 
 ## Software factory
 
-Every change goes through the same line, whether a person or an AI agent makes it. Since [WO-49](.sw-factory/WO-49/), it runs on the [8090 Software Factory](https://github.com/8090-inc/software-factory-plugin) method.
+Every change goes through the same line, whether a person or an AI agent makes it. Since [WO-49](.sw-factory/WO-49/), it runs on the Software Factory execution method.
 
 | Piece | Where |
 |---|---|
 | The process: stations, gates, risk questions, record mapping | [docs/SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md) |
 | The rules every PR is checked against | [docs/GOVERNING_PRINCIPLES.md](docs/GOVERNING_PRINCIPLES.md) |
 | The agent operating manual | [AGENTS.md](AGENTS.md) |
-| The 8090 execution method (skill) | [.claude/skills/software-factory/](.claude/skills/software-factory/SKILL.md) |
+| The execution method (skill) | [.claude/skills/software-factory/](.claude/skills/software-factory/SKILL.md) |
 | Per-Work-Order checklist, context, plan and independent review log | [.sw-factory/](.sw-factory/README.md) |
 | Requirements → Blueprints → Work Orders | [PRD](docs/PRD.md) → [architecture docs and ADRs](docs/ARCHITECTURE.md) → GitHub issues |
 | Intake and review templates | [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/), [PR template](.github/pull_request_template.md) |
@@ -97,7 +97,7 @@ Every change goes through the same line, whether a person or an AI agent makes i
 | [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md) | Run, configure, test and operate |
 | [docs/existing-system/](docs/existing-system/) | How v1 works today, defects included |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents (and people) |
-| [.sw-factory/](.sw-factory/README.md) | Work Order execution records (8090 Software Factory) |
+| [.sw-factory/](.sw-factory/README.md) | Work Order execution records (Software Factory) |
 
 ## Contributing
 

@@ -3,7 +3,7 @@
 # Work Order Execution Checklist: WO-49
 
 **Work Order Number:** WO-49
-**Work Order Title:** Adopt the 8090 Software Factory execution method
+**Work Order Title:** Adopt the Software Factory execution method
 **Initialized At (UTC):** 2026-12-10T11:04:25Z
 
 ## Phase 1: Context Gathering
@@ -42,7 +42,7 @@
 - [x] Implemented changes are scoped to the Work Order
   Note: changed files are only the skill, `skills-lock.json`, `.sw-factory/`, README, AGENTS, CONTRIBUTING, SOFTWARE_FACTORY and TASK_TRACKER (`git add -n` checked). No product code.
 - [SKIP] Tests added or updated for changed behavior
-  Skip reason: documentation and agent configuration only; no runtime behaviour changes. Verified instead by the plan's checks: 0 broken relative links or anchors across the 5 changed docs, 0 `.env` values in the change, `npx skills ls` lists `software-factory`.
+  Skip reason: documentation and agent configuration only; no runtime behaviour changes. Verified instead by the plan's checks: 0 broken relative links or anchors across the 5 changed docs, no secret values in the change (the only `.env` value it contains is the public `http://localhost:3000`, which is also in `.env.example`), `npx skills ls` lists `software-factory`.
 - [x] Documentation, generated files, fixtures, migrations, or config updated where relevant
   Note: TASK_TRACKER change log updated; CONTRIBUTING aligned with SOFTWARE_FACTORY.
 

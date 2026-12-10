@@ -1,6 +1,6 @@
 # `.sw-factory/`: Work Order execution records
 
-This folder holds the execution records of the [8090 Software Factory](https://github.com/8090-inc/software-factory-plugin) method, which is installed as the `software-factory` skill in [`.claude/skills/software-factory/`](../.claude/skills/software-factory/SKILL.md). The process itself is described in [docs/SOFTWARE_FACTORY.md](../docs/SOFTWARE_FACTORY.md#8090-software-factory-method).
+This folder holds the execution records of the Software Factory execution method, which is installed as the `software-factory` skill in [`.claude/skills/software-factory/`](../.claude/skills/software-factory/SKILL.md). The process itself is described in [docs/SOFTWARE_FACTORY.md](../docs/SOFTWARE_FACTORY.md#software-factory-execution-method).
 
 There is one sub-folder per Work Order. A Work Order is a GitHub issue, and `WO-<n>` uses the issue number:
 

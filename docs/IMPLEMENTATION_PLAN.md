@@ -50,7 +50,7 @@ Phases 2 and 3 can run in parallel after Phase 1, and so can Phases 6 and 5. Est
 
 ### Rules that apply to every phase
 
-1. Copy the phase plan into its issue, sharpen it, answer the six risk questions ([SOFTWARE_FACTORY §3](SOFTWARE_FACTORY.md#3-plan-write-it-in-the-issue)), and wait for approval.
+1. Copy the phase plan into its issue, sharpen it, answer the six risk questions ([SOFTWARE_FACTORY §3](SOFTWARE_FACTORY.md#3-plan-the-issue-and-implementation-planmd)), and wait for approval.
 2. Backend first within a feature (migration → entity → service + unit tests → controller + MockMvc tests), then the frontend against the real API, with MSW only in component tests.
 3. A phase is done when its exit criteria hold, CI is green, [TASK_TRACKER.md](TASK_TRACKER.md) is updated, and `v2.0.0-alpha/beta/rc` is tagged where the [PRD release plan](PRD.md#8-release-plan) says so.
 
