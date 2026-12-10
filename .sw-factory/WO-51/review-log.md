@@ -101,4 +101,83 @@ The security rule (`SessionUserConverter`, `User.changePassword`, `JwtConfig`) i
 
 ---
 
+## Round 2
+
+Reviewer: independent review subagent (did not write the change). Scope: `git diff main...HEAD` at `25e85c4` (commits `3d31114`, `25e85c4`), PR #52 body, issue #51. `25e85c4` touches only `context.md`, `review-log.md` (commits the Round 1 text) and the `docs/TASK_TRACKER.md` line; no Java changed since Round 1.
+
+### Requirements Alignment
+
+Unchanged from Round 1 and re-checked: the test diff in `PasswordResetIntegrationTest.aSessionFromTheSameSecondAsTheResetEndsToo` still replaces only the four `clock.set(...)` instants with `base` (`truncate(clock) + 60 s`) plus 50 ms / 100 ms / 900 ms / 1 s, exactly the issue #51 plan; the four assertions (200, 204, 401, 200) and their order are identical. No production code changed. F11-AC6 / TC-PWD-10 stay fully tested.
+
+**Blocking:** none
+
+**Advisory:** none
+
+### Blueprint Alignment
+
+Test-only change, still on the test-clock approach of `docs/TEST_STRATEGY.md`; session-revocation rule untouched.
+
+**Blocking:** none
+
+**Advisory:** none
+
+### Architecture And Conventions
+
+Round 1 findings:
+- **Blocking 1 (PR template): resolved.** PR #52 body now has every template section: `Closes #51`, What changed, Acceptance criteria (F11-AC6 ticked, kept tested), Parity "none", How it was tested (TC-PWD-10, before/after), Plan (ticked), Definition of Done (8 items). Ticks are honest: the build/CI item is reworded to "Targeted local checks pass (the full class). CI is the full gate." instead of claiming `./mvnw verify` or green CI, which matches what was done; UI/API-doc items are marked n/a; TASK_TRACKER updated (true); no new dependencies (true). The "confirmed by the independent reviewer" 16/16 claim matches Round 1's surefire evidence.
+- **Advisory 1 (context.md PR URL): resolved.** `Pull Request URL: https://github.com/saras1122/shopflick-clonev2/pull/52`; status set to `in_review`.
+- **Advisory 2 (failure time wording): resolved.** TASK_TRACKER line and PR body now say "from about 10:01 UTC". The WO/issue title keeps "after 10:00 UTC", which is the issue's own title and acceptable.
+
+Records check: `checklist.md` Phase 1–2 notes remain truthful; Phase 3 and Final are unchecked, correct while review is in progress (the Final "status updated to `in_review`" box can be ticked now that `context.md` says so, at final completion). `implementation-plan.md` matches the code.
+
+**Blocking:** none
+
+**Advisory:**
+
+1. **PR #52 body, "Software Factory records"** — dimension: Architecture and conventions (record freshness). It says "Round 2 is pending", which becomes stale after this round. **Fix (optional):** update it to the Round 2 verdict when finalising the PR.
+
+### Tests And Build
+
+**Commands run:**
+
+- `git diff main...HEAD --stat`; `git diff main...HEAD -- backend docs`; `git show 25e85c4 --stat` and its diff of `.sw-factory/WO-51/`
+- `gh pr view 52 --json body,title,headRefOid` vs `.github/pull_request_template.md`
+- `gh issue view 51`; `gh pr checks 52`
+- Targeted test not rerun: the Java diff is byte-identical to the one Round 1 ran (16/16, `failures="0"`), and `25e85c4` changes no code.
+
+`gh pr checks 52` (as-is, head `25e85c4`, exit 8 = pending): GitGuardian Security Checks **pass**; backend, frontend, e2e, docker, codeql (java-kotlin), codeql (javascript-typescript) **pending**. CI has rerun for the new head and is not yet green — merge must wait for all checks to pass (§6.3), in particular the backend job, which proves the test passes at a different time of day.
+
+**Blocking:** none
+
+**Advisory:** none
+
+### User-Facing Verification
+
+**Skipped:** yes - test-only change plus records; no UI, API, email or other observable behaviour changes.
+
+**Evidence:** `git diff main...HEAD --stat` touches only `backend/src/test/...`, `docs/TASK_TRACKER.md` and `.sw-factory/WO-51/`.
+
+**Blocking:** none
+
+**Advisory:** none
+
+### Security, Privacy, And Data Safety
+
+**Skipped:** no - re-checked because the test covers session revocation.
+
+No change since Round 1 in code; the same-second revocation assertion (401) is still present. No secrets, config, migrations or dependencies in the diff; PR body contains no tokens or credentials.
+
+**Blocking:** none
+
+**Advisory:** none
+
+### Round 2 Verdict
+
+- Total blocking: 0
+- Total advisory: 1
+- Files reviewed: `backend/src/test/java/com/shopflick/auth/PasswordResetIntegrationTest.java` (diff), `docs/TASK_TRACKER.md`, `.sw-factory/WO-51/{checklist,context,implementation-plan,review-log}.md`, `.github/pull_request_template.md`, PR #52 body and checks, issue #51
+- **Verdict:** APPROVED
+
+---
+
 <!-- Subsequent rounds: copy the structure above and increment the round number. -->

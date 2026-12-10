@@ -52,19 +52,24 @@
 
 ### Review
 
-- [ ] Review subagent spawned per `execution/review.md` and returned a verdict
-- [ ] All acceptance criteria from the Work Order and linked requirements are satisfied
-- [ ] Architecture is aligned with linked blueprints, or documented drift is accepted
-- [ ] Exploratory pass on user-visible or external behavior — not only automated tests; for browser apps, use browser-based testing if available. Brief notes in `review-log.md` or evidence.
-- [ ] Latest `review-log.md` verdict is `APPROVED`
+- [x] Review subagent spawned per `execution/review.md` and returned a verdict
+  Note: Round 1 (fresh subagent) CHANGES_REQUESTED: PR description off-template (blocking), PR URL missing, failure time wording. Fixed in 25e85c4. Round 2 (another fresh subagent) APPROVED.
+- [x] All acceptance criteria from the Work Order and linked requirements are satisfied
+  Note: F11-AC6 still proven by TC-PWD-10 with unchanged assertions; 16/16 pass locally; independent of wall-clock time (reviewer confirmed). CI result recorded on PR #52.
+- [x] Architecture is aligned with linked blueprints, or documented drift is accepted
+  Note: test-only; no production code changed.
+- [SKIP] Exploratory pass on user-visible or external behavior — not only automated tests; for browser apps, use browser-based testing if available. Brief notes in `review-log.md` or evidence.
+  Skip reason: test-only change; no user-visible or external behaviour changed.
+- [x] Latest `review-log.md` verdict is `APPROVED`
 
-- [ ] **Certification: Phase 3 complete. Proceeding to Final Completion.**
+- [x] **Certification: Phase 3 complete. Proceeding to Final Completion.**
 
 ## Final Completion Check
 
-- [ ] All phase certifications above are complete
-- [ ] Checklist is fully filled out with evidence
-- [ ] Review log is complete (`review-log.md`)
-- [ ] Implementation plan was followed (`implementation-plan.md`)
-- [ ] All intended files are present in the working tree
-- [ ] Work order status updated to `in_review`
+- [x] All phase certifications above are complete
+- [x] Checklist is fully filled out with evidence
+- [x] Review log is complete (`review-log.md`)
+- [x] Implementation plan was followed (`implementation-plan.md`)
+- [x] All intended files are present in the working tree
+- [x] Work order status updated to `in_review`
+  Note: no MCP; PR #52 open with `Closes #51`, `context.md` status `in_review`.
