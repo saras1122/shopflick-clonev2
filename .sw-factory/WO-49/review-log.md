@@ -204,4 +204,76 @@ No new secrets: the Round 1 fixes add only prose, a LICENSE (MIT, identical to u
 
 ---
 
+## Round 3 (post-approval delta c8031f7)
+
+Reviewer: a new independent review subagent with fresh context (not the builder, not the Round 1 or Round 2 reviewer). Scope: only `git show c8031f7` (5 files: `.sw-factory/README.md`, `.sw-factory/WO-49/{checklist,implementation-plan,review-log}.md`, `docs/SOFTWARE_FACTORY.md`). The `review-log.md` part of the delta is the Round 2 record itself and was not re-reviewed.
+
+Round 2 findings:
+
+| Finding | Status | Evidence |
+|---|---|---|
+| A8 plan out of date | **Resolved**, small residue (A15) | "mermaid flow unchanged" replaced; new "Added during review" list names the MCP table, renamed station 3/6 headings and the IMPLEMENTATION_PLAN anchor, the reviewer wording, the licence note, the LICENSE file and the TASK_TRACKER corrections |
+| A9 checklist evidence | **Partly resolved** (A14) | Scope note now lists the LICENSE and IMPLEMENTATION_PLAN and the check command; the `[SKIP]` link-check list still names 5 docs |
+| A10 PR #50 body | **Resolved** | Body now says the LICENSE was added, carries the corrected `.env` wording, and mentions the #39/#41/#47 rows and the #52 rebase. Same 5-doc list as A14 |
+| A11 reviewer wording, stray parentheses | **Resolved** | Both tables now say "the reviewer (a review subagent, or a person who did not write the change)"; station 6 reads "follows [`execution/review.md`](…)." |
+| A12 Work Order creation not mapped | **Resolved** | New first row in "Where the skill says MCP": open a GitHub issue from `.github/ISSUE_TEMPLATE/`. Templates exist (`bug.yml`, `chore.yml`, `feature.yml`) and `bug.yml` applies `type:bug`, matching the plan's Feedback / Themes mapping |
+| A13 LICENSE after updates | **Resolved** | One sentence in SOFTWARE_FACTORY §execution method: check the LICENSE is still there after `npx skills update` |
+
+### Requirements Alignment
+
+Everything in the delta closes a Round 2 advisory; nothing new outside issue #49's scope. Vendor name: a case-insensitive `git grep` for it outside `.claude/skills` and `skills-lock.json` finds matches only in `.sw-factory/WO-49/review-log.md`, all inside Round 1 and Round 2 (lines 18–162). The delta adds none to the repo's own docs.
+
+**Blocking:** none.
+
+**Advisory:** none.
+
+### Blueprint Alignment
+
+**Blocking:** none.
+
+**Advisory:** none. The new MCP row and the reviewer wording agree with AGENTS.md, CONTRIBUTING step 5, station 6 and the plan's record mapping.
+
+### Architecture And Conventions
+
+**Blocking:** none.
+
+**Advisory:**
+
+- **A15 — `.sw-factory/WO-49/implementation-plan.md` Steps, step 1 (Architecture and conventions: plan matches what landed).** Still says the skill is committed "unchanged" with no mention of the LICENSE. The new "Added during review" list records the LICENSE, so this is cosmetic. **Fix (optional):** "unchanged, plus the upstream MIT `LICENSE`".
+
+### Tests And Build
+
+**Commands run:** `git show c8031f7`; `ls .github/ISSUE_TEMPLATE/` and `grep labels` on its files; `ls` on the link targets the delta touches (`execution/review.md`, `LICENSE`, `docs/adr/0000-template.md`); `grep` for links into `SOFTWARE_FACTORY.md#…` vs its headings (`#3-plan-the-issue-and-implementation-planmd` and `#software-factory-execution-method` both resolve; the delta renames no heading); vendor-name `git grep` as above; `gh pr view 50 --json body,headRefOid` (head = `c8031f7`); `gh pr checks 50`.
+
+CI on `c8031f7` (run 48537440060): backend, frontend, docker, CodeQL (both), GitGuardian **pass**; **e2e pending**.
+
+**Blocking:** none.
+
+**Advisory:**
+
+- **A14 — `.sw-factory/WO-49/checklist.md` `[SKIP]` reason and PR #50 body testing line (Tests and build: evidence incomplete).** Both list 5 docs for the link check, but `docs/IMPLEMENTATION_PLAN.md` changed (its anchor into SOFTWARE_FACTORY is the one link this PR rewired) and Round 2 checked it with 0 broken. **Fix (optional):** add `docs/IMPLEMENTATION_PLAN.md` to both lists.
+
+### User-Facing Verification
+
+**Skipped:** yes. Reason: prose-only delta; the touched sentences and table rows were read in context, and no rendered output changes beyond text.
+
+### Security, Privacy, And Data Safety
+
+**Skipped:** no
+
+The delta adds prose only. No secrets, no `.env` values, no new links outside the repo.
+
+**Blocking:** none.
+
+**Advisory:** none.
+
+### Round 3 Verdict
+
+- Total blocking: 0
+- Total advisory: 2 (A14, A15), both optional wording fixes. Round 2: A8, A10, A11, A12, A13 resolved; A9 partly resolved (residue A14).
+- Files reviewed: `.sw-factory/README.md`, `.sw-factory/WO-49/{checklist,implementation-plan}.md`, `docs/SOFTWARE_FACTORY.md`, PR #50 body (delta `c8031f7` only)
+- **Verdict:** APPROVED (merge still needs the e2e job green)
+
+---
+
 <!-- Subsequent rounds: copy the structure above and increment the round number. -->

@@ -78,7 +78,7 @@ Record mapping (no MCP connected):
 
 ## Steps
 
-1. **Commit the skill:** `.claude/skills/software-factory/` and `skills-lock.json`, unchanged.
+1. **Commit the skill:** `.claude/skills/software-factory/` and `skills-lock.json`, unchanged, plus the upstream MIT `LICENSE`.
 2. **`.sw-factory/README.md`:** explain the folder. Can be done in parallel with step 3.
 3. **SOFTWARE_FACTORY.md:** add the method section and update stations 3 and 6 and the agent workflow.
 4. **AGENTS.md and CONTRIBUTING.md:** align them with step 3.
