@@ -170,7 +170,7 @@ type ProductRequest = {
 
 | # | Method & path | Request | Success | Errors |
 |---|---|---|---|---|
-| R1 | `GET /api/admin/orders` | `status` (repeatable), `q` (contains, case-insensitive: order number, shipping email or the account email), `page`, `size` (default 20, max 50) | `200` `PageResponse<AdminOrderSummaryDto>` (`OrderSummaryDto` + `customer {id, name, email}`, `city`, `pincode`) | `400` |
+| R1 | `GET /api/admin/orders` | `status` (repeatable), `q` (contains, case-insensitive: order number, shipping email or the account email), `sort` (`newest` default, or `oldest`: order date, ties by id; anything else → `400`), `page`, `size` (default 20, max 50) | `200` `PageResponse<AdminOrderSummaryDto>` (`OrderSummaryDto` + `customer {id, name, email}`, `city`, `pincode`) | `400` |
 | R2 | `GET /api/admin/orders/{id}` | — | `200` `AdminOrderDetailDto` (`OrderDetailDto` without `previewItems`/`cancellable`, + `customer`, `version`, `allowedStatuses`: the targets R3 accepts now, empty when final) | `404` |
 | R3 | `PATCH /api/admin/orders/{id}/status` | `{status, version}` | `200` `AdminOrderDetailDto` | `400`, `404`, `409` INVALID_STATUS_TRANSITION, `409` CONCURRENT_UPDATE (stale `version`). An admin cancel restores stock in the same transaction |
 

@@ -274,6 +274,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | TC-ADM-O-11 | I | A status change moves the order between the shopper's tabs | F6-AC1 | `AdminOrderIntegrationTest` |
 | TC-ADM-O-12 | C ⟲ | The status dialog offers only allowed targets; saving refreshes the table (v1 did not refetch) | F9-AC4, F9-AC5 | `AdminOrders.test.tsx` |
 | TC-ADM-O-13 | C | When the last row of a filtered last page changes status, the table steps back a page | F9-AC1 | `AdminOrders.test.tsx` |
+| TC-ADM-O-15 | I, C | `sort=oldest` lists oldest first, `newest` matches the default, other values → 400, shoppers → 403; the "Sort by date" select keeps `sort=oldest` in the URL and sends it | F9-AC7 | `AdminOrderIntegrationTest`, `AdminOrders.test.tsx` |
 | TC-ADM-O-14 | E | Admin ships then delivers an order → the shopper sees it under Delivered with the progress complete | F9-AC4, F6-AC1, F6-AC4 | `e2e/admin-orders.spec.ts` |
 
 ### 7.5 Analytics

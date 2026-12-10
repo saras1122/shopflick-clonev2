@@ -368,13 +368,14 @@ export function uploadImage(file: File): Promise<ImageDto> {
   return api.post<ImageDto>("/admin/images", body);
 }
 
-/** R1 (F9-AC1, F9-AC2). */
+/** R1 (F9-AC1, F9-AC2, F9-AC7). */
 export function useAdminOrders(filters: AdminOrderFilters) {
   return useQuery({
     queryKey: queryKeys.adminOrders(filters),
     queryFn: () => {
       const params = new URLSearchParams({ page: String(filters.page), size: String(ADMIN_ORDERS_PAGE_SIZE) });
       if (filters.q) params.set("q", filters.q);
+      if (filters.sort === "oldest") params.set("sort", "oldest");
       filters.statuses.forEach((status) => params.append("status", status));
       return api.get<PageResponse<AdminOrderSummaryDto>>(`/admin/orders?${params}`);
     },

@@ -38,6 +38,7 @@ public class OrderAdminService {
     public static final int MAX_QUERY_LENGTH = 100;
 
     private static final Sort NEWEST_FIRST = Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"));
+    private static final Sort OLDEST_FIRST = Sort.by(Sort.Order.asc("createdAt"), Sort.Order.asc("id"));
 
     private final OrderRepository orders;
     private final OrderItemRepository orderItems;
@@ -55,16 +56,17 @@ public class OrderAdminService {
     }
 
     /**
-     * R1 (F9-AC1, F9-AC2): newest first; {@code statuses} empty means all; {@code q} matches part of
-     * the order number, the shipping email or the customer's account email.
+     * R1 (F9-AC1, F9-AC2, F9-AC7): newest first unless {@code oldestFirst}; {@code statuses} empty means all;
+     * {@code q} matches part of the order number, the shipping email or the customer's account email.
      */
-    public PageResponse<AdminOrderSummaryDto> list(Collection<OrderStatus> statuses, String q, int page, int size) {
+    public PageResponse<AdminOrderSummaryDto> list(Collection<OrderStatus> statuses, String q, boolean oldestFirst,
+            int page, int size) {
         String text = q == null ? "" : q.strip();
         String pattern = text.isEmpty() ? null : LikeEscaper.contains(text);
         // An empty value (`?status=` or a trailing comma) binds to null: it means no filter, not an error.
         Set<OrderStatus> wanted = statuses.stream().filter(Objects::nonNull).collect(Collectors.toUnmodifiableSet());
         Page<Order> found = orders.findAll(matching(wanted, pattern),
-                PageRequest.of(page, size, NEWEST_FIRST));
+                PageRequest.of(page, size, oldestFirst ? OLDEST_FIRST : NEWEST_FIRST));
 
         List<Long> ids = found.getContent().stream().map(Order::getId).toList();
         Map<Long, List<OrderItemDto>> previews = ids.isEmpty() ? Map.of()

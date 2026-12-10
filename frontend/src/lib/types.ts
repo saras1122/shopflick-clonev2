@@ -137,7 +137,9 @@ export type AdminOrderDetailDto = Omit<OrderDetailDto, "previewItems" | "cancell
   allowedStatuses: OrderStatus[];
 };
 
-export type AdminOrderFilters = { q: string; statuses: OrderStatus[]; page: number };
+/** R1 `sort`: order date, newest first (the default) or oldest first. */
+export type AdminOrderSort = "newest" | "oldest";
+export type AdminOrderFilters = { q: string; statuses: OrderStatus[]; sort: AdminOrderSort; page: number };
 
 /** N1–N4 (API_SPEC §6.4). */
 export type AnalyticsRange = "7d" | "30d" | "12m" | "5y";
