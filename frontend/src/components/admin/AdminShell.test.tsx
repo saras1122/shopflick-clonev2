@@ -45,6 +45,15 @@ describe("AdminShell", () => {
     expect(within(sidebar).getByRole("link", { name: "All products" })).toHaveAttribute("aria-current", "page");
   });
 
+  it("gives each sidebar link a decorative icon and highlights only the current page", async () => {
+    signedInAs(adminUser);
+    renderWithClient(<AdminShell>products page body</AdminShell>);
+    await screen.findByText("products page body");
+    const links = within(screen.getByRole("complementary", { name: "Admin" })).getAllByRole("link");
+    for (const link of links) expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(links.filter((link) => link.dataset.current === "true").map((link) => link.textContent)).toEqual(["All products"]);
+  });
+
   // TC-ADM-U-08: v1 always redirected deep links; the profit page now opens on its own link.
   it("opens a deep link to profit with Revenue Analysis current, and lists every admin page", async () => {
     resetNavigation("", "/admin-panel/profit");

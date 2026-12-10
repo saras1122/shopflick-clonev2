@@ -4,6 +4,7 @@ import { Plus, Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { PRIMARY_BUTTON, RISE, riseDelay } from "@/components/ui/surface";
 import { ProductImage } from "@/components/catalog/ProductImage";
 import { Pagination } from "@/components/ui/Pagination";
 import { QueryState } from "@/components/ui/QueryState";
@@ -57,13 +58,13 @@ export function AllProducts() {
   return (
     <section aria-labelledby="all-products">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 id="all-products" className="font-display text-2xl font-bold">
+        <h1 id="all-products" className="font-v1 text-3xl text-heading">
           All products
         </h1>
         <button
           type="button"
           onClick={() => setEditing("new")}
-          className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-semibold text-brand-ink"
+          className={PRIMARY_BUTTON}
         >
           <Plus aria-hidden="true" size={18} />
           Upload Product
@@ -76,7 +77,7 @@ export function AllProducts() {
             event.preventDefault();
             go({ q: text.trim() });
           }}
-          className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-3"
+          className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 shadow-sm transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-amber-200"
         >
           <Search aria-hidden="true" size={18} className="text-muted" />
           <label htmlFor="product-search" className="sr-only">
@@ -98,7 +99,7 @@ export function AllProducts() {
             aria-label="Category"
             value={filters.category}
             onChange={(event) => go({ category: event.target.value })}
-            className="rounded-full border border-gray-300 bg-white px-3 py-2"
+            className="rounded-full border border-slate-300 bg-white px-3 shadow-sm transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-amber-200 py-2"
           >
             <option value="">All categories</option>
             {(categories.data ?? []).map((c) => (
@@ -114,7 +115,7 @@ export function AllProducts() {
             aria-label="Status"
             value={filters.archived}
             onChange={(event) => go({ archived: event.target.value as AdminProductFilters["archived"] })}
-            className="rounded-full border border-gray-300 bg-white px-3 py-2"
+            className="rounded-full border border-slate-300 bg-white px-3 shadow-sm transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-amber-200 py-2"
           >
             <option value="">Active and archived</option>
             <option value="false">Active only</option>
@@ -126,8 +127,8 @@ export function AllProducts() {
         {(data) => (
           <>
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Products">
-              {data.items.map((product) => (
-                <AdminProductCard key={product.id} product={product} onEdit={() => setEditing(product)} />
+              {data.items.map((product, index) => (
+                <AdminProductCard key={product.id} product={product} index={index} onEdit={() => setEditing(product)} />
               ))}
             </ul>
             <Pagination page={data.page} totalPages={data.totalPages} onChange={(page) => go({ page })} label="Products pages" />
@@ -141,7 +142,7 @@ export function AllProducts() {
   );
 }
 
-function AdminProductCard({ product, onEdit }: { product: AdminProductDto; onEdit: () => void }) {
+function AdminProductCard({ product, index, onEdit }: { product: AdminProductDto; index: number; onEdit: () => void }) {
   const setArchived = useSetArchived();
   const toggle = () =>
     setArchived.mutate(
@@ -152,13 +153,16 @@ function AdminProductCard({ product, onEdit }: { product: AdminProductDto; onEdi
       },
     );
   return (
-    <li className="flex gap-3 rounded-[var(--radius-card)] border border-gray-200 bg-white p-3 shadow-sm">
-      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-50">
-        <ProductImage src={product.imageUrl} alt={product.name} sizes="96px" />
+    <li
+      className={`group flex gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${RISE}`}
+      style={riseDelay(index, 50)}
+    >
+      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-tile">
+        <ProductImage src={product.imageUrl} alt={product.name} sizes="96px" className="mix-blend-multiply transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <h2 className="line-clamp-2 font-semibold">{product.name}</h2>
-        <p className="text-sm text-muted">
+        <p className="text-sm text-slate-600">
           {product.brand} · {product.category.label}
         </p>
         <p className="mt-1 font-semibold">{formatINR(product.sellingPrice)}</p>
@@ -173,7 +177,7 @@ function AdminProductCard({ product, onEdit }: { product: AdminProductDto; onEdi
             type="button"
             onClick={onEdit}
             aria-label={`Edit: ${product.name}`}
-            className="rounded-full border border-gray-300 px-3 py-1 text-sm font-semibold hover:bg-gray-100"
+            className="rounded-lg border border-slate-300 px-3 py-1 text-sm font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-white"
           >
             Edit
           </button>
@@ -182,7 +186,7 @@ function AdminProductCard({ product, onEdit }: { product: AdminProductDto; onEdi
             onClick={toggle}
             disabled={setArchived.isPending}
             aria-label={`${product.archived ? "Unarchive" : "Archive"}: ${product.name}`}
-            className="rounded-full border border-gray-300 px-3 py-1 text-sm font-semibold hover:bg-gray-100 disabled:opacity-60"
+            className="rounded-lg border border-slate-300 px-3 py-1 text-sm font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:opacity-60"
           >
             {product.archived ? "Unarchive" : "Archive"}
           </button>

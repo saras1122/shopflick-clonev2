@@ -98,7 +98,7 @@ export function AllUsers() {
   return (
     <section aria-labelledby="all-users">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 id="all-users" className="font-display text-2xl font-bold">
+        <h1 id="all-users" className="font-v1 text-3xl text-heading">
           All users
         </h1>
         <form
@@ -107,7 +107,7 @@ export function AllUsers() {
             event.preventDefault();
             go(text.trim(), 0);
           }}
-          className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-3 sm:w-80"
+          className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 shadow-sm transition-shadow focus-within:border-brand focus-within:ring-2 focus-within:ring-amber-200 sm:w-80"
         >
           <Search aria-hidden="true" size={18} className="text-muted" />
           <label htmlFor="user-search" className="sr-only">
