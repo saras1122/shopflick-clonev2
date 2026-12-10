@@ -21,7 +21,7 @@ import { StoreContact } from "./StoreContact";
 export function CheckoutView() {
   const preview = useCheckoutPreview();
   return (
-    <div className="overflow-x-hidden bg-slate-100">
+    <div className="overflow-x-clip bg-slate-100">
       <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
         <PageHeader title="Checkout" back={{ href: "/cart", label: "Back to cart" }} aside={<CheckoutSteps current={1} />} />
         <QueryState

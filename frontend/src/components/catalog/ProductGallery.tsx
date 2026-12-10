@@ -22,7 +22,7 @@ export function ProductGallery({ images, name }: Props) {
   return (
     <div className="flex flex-col-reverse gap-3 lg:flex-row">
       {images.length > 1 && (
-        <ul aria-label="Product images" className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
+        <ul aria-label="Product images" className="flex gap-3 overflow-x-auto p-1 lg:flex-col lg:overflow-visible">
           {images.map((image, index) => (
             <li key={image.id}>
               <button
@@ -31,17 +31,17 @@ export function ProductGallery({ images, name }: Props) {
                 onMouseEnter={() => setActive(index)}
                 aria-label={`Show image ${index + 1} of ${images.length}`}
                 aria-pressed={index === active}
-                className={`relative block h-16 w-16 shrink-0 overflow-hidden rounded border-2 bg-surface-alt ${
-                  index === active ? "border-brand" : "border-transparent"
+                className={`relative block h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-tile transition-all duration-200 hover:scale-105 motion-reduce:transition-none ${
+                  index === active ? "ring-2 ring-brand ring-offset-2" : "opacity-80 hover:opacity-100"
                 }`}
               >
-                <ProductImage src={image.url} alt="" sizes="4rem" className="p-1" />
+                <ProductImage src={image.url} alt="" sizes="4rem" className="p-1 mix-blend-multiply" />
               </button>
             </li>
           ))}
         </ul>
       )}
-      <div className="relative aspect-square w-full max-w-xl bg-surface-alt">
+      <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-white">
         {finePointer || !current ? (
           <ImageZoom src={current?.url ?? null} alt={name} />
         ) : (
