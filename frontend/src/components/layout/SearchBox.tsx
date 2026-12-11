@@ -3,15 +3,16 @@
 import { Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { readBrowse, searchHref } from "@/lib/browse-params";
+import { DEFAULT_BROWSE, readBrowse, searchHref } from "@/lib/browse-params";
 
 export const SEARCH_DEBOUNCE_MS = 300;
 const BROWSE_PATHS = ["/search", "/product-category"];
 
 /**
  * The header search (F2-AC9). Typing goes to `/search?q=…` 300 ms after the last keystroke, keeping
- * the page's category filters and sort. It never navigates on its own when it mounts, so Back from a
- * product returns to the results (Phase 3 risk 2). The URL stays the single source of truth.
+ * the page's category, price and stock filters and sort (F14-AC6). It never navigates on its own
+ * when it mounts, so Back from a product returns to the results (Phase 3 risk 2). The URL stays the
+ * single source of truth.
  */
 export function SearchBox({ autoFocus = false }: { autoFocus?: boolean }) {
   const router = useRouter();
@@ -33,7 +34,7 @@ export function SearchBox({ autoFocus = false }: { autoFocus?: boolean }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function navigate(text: string) {
-    const current = BROWSE_PATHS.includes(pathname) ? readBrowse(params) : { categories: [], sort: "newest" as const, q: "" };
+    const current = BROWSE_PATHS.includes(pathname) ? readBrowse(params) : DEFAULT_BROWSE;
     const href = searchHref({ ...current, q: text.trim() });
     if (pathname === "/search") {
       router.replace(href);

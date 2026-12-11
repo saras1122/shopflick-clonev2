@@ -2,9 +2,13 @@ package com.shopflick.catalog;
 
 import com.shopflick.auth.SessionUser;
 import com.shopflick.common.PageResponse;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,8 +40,14 @@ public class CatalogController {
             @RequestParam(defaultValue = "newest") String sort,
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "" + CatalogService.DEFAULT_PAGE_SIZE) @Min(1)
-                    @Max(CatalogService.MAX_PAGE_SIZE) int size) {
-        return catalog.search(new ProductQuery(category, q, sort, page, size));
+                    @Max(CatalogService.MAX_PAGE_SIZE) int size,
+            @RequestParam(required = false) @DecimalMin("0") @Digits(integer = 10, fraction = 2) BigDecimal minPrice,
+            @RequestParam(required = false) @DecimalMin("0") @Digits(integer = 10, fraction = 2) BigDecimal maxPrice,
+            // Read as text: Spring's boolean conversion would also accept yes/on/1 (F14-AC4).
+            @RequestParam(required = false) @Pattern(regexp = "(true|false)?", message = "must be true or false")
+                    String inStock) {
+        return catalog.search(new ProductQuery(category, q, sort, page, size, minPrice, maxPrice,
+                "true".equals(inStock)));
     }
 
     @GetMapping("/products/{id}")

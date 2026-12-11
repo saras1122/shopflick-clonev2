@@ -3,9 +3,11 @@ package com.shopflick.catalog;
 import com.shopflick.common.LikeEscaper;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.math.BigDecimal;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** Pure catalogue rules: TC-CAT-18 and the sort names. */
+/** Pure catalogue rules: TC-CAT-18, TC-CAT-30 and the sort names. */
 class CatalogRulesTest {
 
     @Test
@@ -29,10 +31,36 @@ class CatalogRulesTest {
 
     @Test
     void queryNormalisesItsInput() {
-        ProductQuery query = new ProductQuery(null, "  air  ", "newest", 0, 24);
+        ProductQuery query = new ProductQuery(null, "  air  ", "newest", 0, 24, null, null, false);
         assertThat(query.categories()).isEmpty();
         assertThat(query.q()).isEqualTo("air");
-        assertThat(new ProductQuery(null, null, "newest", 0, 24).q()).isEmpty();
+        assertThat(new ProductQuery(null, null, "newest", 0, 24, null, null, false).q()).isEmpty();
+    }
+
+    @Test
+    void priceRangeIsCheckedByValueAndEitherBoundIsOptional() { // TC-CAT-30
+        ProductQuery noFilters = new ProductQuery(null, null, "newest", 0, 24, null, null, false);
+        assertThat(noFilters.minPrice()).isNull();
+        assertThat(noFilters.maxPrice()).isNull();
+        assertThat(noFilters.inStock()).isFalse();
+        assertThat(noFilters.hasValidPriceRange()).isTrue();
+
+        assertThat(range("500", null).hasValidPriceRange()).isTrue();
+        assertThat(range(null, "500").hasValidPriceRange()).isTrue();
+        assertThat(range("500", "500.00").hasValidPriceRange()).isTrue();
+        assertThat(range("499.99", "500").hasValidPriceRange()).isTrue();
+        assertThat(range("500.01", "500").hasValidPriceRange()).isFalse();
+
+        ProductQuery full = new ProductQuery(List.of("shoes"), " x ", "price_asc", 1, 10,
+                new BigDecimal("1.50"), new BigDecimal("9"), true);
+        assertThat(full.q()).isEqualTo("x");
+        assertThat(full.minPrice()).isEqualByComparingTo("1.5");
+        assertThat(full.inStock()).isTrue();
+    }
+
+    private static ProductQuery range(String min, String max) {
+        return new ProductQuery(null, "", "newest", 0, 24, min == null ? null : new BigDecimal(min),
+                max == null ? null : new BigDecimal(max), false);
     }
 
     @Test

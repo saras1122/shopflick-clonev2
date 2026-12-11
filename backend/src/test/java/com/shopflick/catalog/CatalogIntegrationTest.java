@@ -15,7 +15,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 
-/** C1–C4 (F2): TC-CAT-01…15. Every endpoint is public; archived products are hidden from non-admins. */
+/** C1–C4 (F2, F14): TC-CAT-01…15, 25…29. Every endpoint is public; archived products are hidden from non-admins. */
 class CatalogIntegrationTest extends CatalogTest {
 
     @Autowired
@@ -225,6 +225,95 @@ class CatalogIntegrationTest extends CatalogTest {
                 .hasPathSatisfying("$[0].productCount", v -> v.assertThat().isEqualTo(1));
         assertThat(mvc.get().uri("/api/products/{id}/recommendations", active.getId())).bodyJson()
                 .hasPathSatisfying("$.length()", v -> v.assertThat().isEqualTo(0));
+    }
+
+    // ---------------------------------------------------------------- C2 price and stock filters (F14)
+
+    @Test
+    void priceBoundsAreInclusiveAndEitherCanBeLeftOut() { // TC-CAT-25
+        product("Cheap").price("499.99").save();
+        product("Edge low").price("500.00").save();
+        product("Middle").price("1250.50").save();
+        product("Edge high").price("2000.00").save();
+        product("Dear").price("2000.01").save();
+
+        assertThat(names(list("minPrice", "500", "maxPrice", "2000.00", "sort", "price_asc")))
+                .containsExactly("Edge low", "Middle", "Edge high");
+        assertThat(names(list("minPrice", "500.00", "sort", "price_asc")))
+                .containsExactly("Edge low", "Middle", "Edge high", "Dear");
+        assertThat(names(list("maxPrice", "499.99"))).containsExactly("Cheap");
+        assertThat(names(list("minPrice", "1250.5", "maxPrice", "1250.50"))).containsExactly("Middle");
+        assertThat(names(list("minPrice", "0", "maxPrice", "9999999999.99"))).hasSize(5);
+        assertThat(names(list("minPrice", "", "maxPrice", ""))).hasSize(5);
+    }
+
+    @Test
+    void inStockOnlyHidesSoldOutProducts() { // TC-CAT-26
+        product("Sold out").stock(0).save();
+        product("Last one").stock(1).save();
+
+        assertThat(names(list("inStock", "true"))).containsExactly("Last one");
+        assertThat(names(list("inStock", "false"))).containsExactly("Last one", "Sold out");
+        assertThat(names(list())).containsExactly("Last one", "Sold out");
+    }
+
+    @Test
+    void priceAndStockAreCombinedWithCategoryTextAndSort() { // TC-CAT-27
+        product("Pro pods cheap").category("airpodes").price("300.00").save();
+        product("Pro pods mid").category("airpodes").price("800.00").save();
+        product("Pro pods gone").category("airpodes").price("700.00").stock(0).save();
+        product("Pro pods dear").category("airpodes").price("5000.00").save();
+        product("Pro cam").category("camera").price("900.00").save();
+        product("Basic cam").category("camera").price("600.00").save();
+        product("Pro shoe").category("shoes").price("650.00").save();
+
+        MvcTestResult result = list("q", "pro", "category", "airpodes,camera", "minPrice", "500",
+                "maxPrice", "1000", "inStock", "true", "sort", "price_asc", "size", "1");
+        assertThat(result).hasStatusOk().bodyJson()
+                .hasPathSatisfying("$.items[*].name", v -> v.assertThat().asArray().containsExactly("Pro pods mid"))
+                .hasPathSatisfying("$.totalItems", v -> v.assertThat().isEqualTo(2))
+                .hasPathSatisfying("$.totalPages", v -> v.assertThat().isEqualTo(2));
+        assertThat(names(list("q", "pro", "category", "airpodes,camera", "minPrice", "500", "maxPrice", "1000",
+                "inStock", "true", "sort", "price_desc"))).containsExactly("Pro cam", "Pro pods mid");
+    }
+
+    @ParameterizedTest(name = "{0}={1}")
+    @CsvSource({
+        "minPrice, -1, minPrice",
+        "minPrice, abc, minPrice",
+        "minPrice, 1.234, minPrice",
+        "minPrice, 10000000000, minPrice",
+        "maxPrice, -0.01, maxPrice",
+        "maxPrice, abc, maxPrice",
+        "maxPrice, 1.234, maxPrice",
+        "maxPrice, 10000000000, maxPrice",
+        "maxPrice, NaN, maxPrice",
+        "inStock, yes, inStock",
+        "inStock, 1, inStock",
+        "inStock, TRUE, inStock",
+    })
+    void badPriceOrStockFiltersAre400WithTheField(String param, String value, String field) { // TC-CAT-28
+        assertThat(list(param, value)).hasStatus(400).bodyJson()
+                .hasPathSatisfying("$.code", v -> v.assertThat().isEqualTo("VALIDATION_FAILED"))
+                .hasPathSatisfying("$.errors[0].field", v -> v.assertThat().isEqualTo(field));
+    }
+
+    @Test
+    void minAboveMaxIs400OnMaxPrice() { // TC-CAT-28
+        assertThat(list("minPrice", "2000", "maxPrice", "1999.99")).hasStatus(400).bodyJson()
+                .hasPathSatisfying("$.code", v -> v.assertThat().isEqualTo("VALIDATION_FAILED"))
+                .hasPathSatisfying("$.errors[0].field", v -> v.assertThat().isEqualTo("maxPrice"));
+        assertThat(list("minPrice", "500.00", "maxPrice", "500")).hasStatusOk();
+    }
+
+    @Test
+    void filtersStayPublicAndArchivedProductsStayHidden() { // TC-CAT-29
+        product("Active").price("800.00").save();
+        product("Archived").price("800.00").archived().save();
+
+        assertThat(names(list("minPrice", "500", "maxPrice", "1000", "inStock", "true"))).containsExactly("Active");
+        assertThat(mvc.get().uri("/api/products").param("minPrice", "500").param("inStock", "true").cookie(shopper()))
+                .hasStatusOk();
     }
 
     // ---------------------------------------------------------------- C3

@@ -10,7 +10,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 |---|---|---|---|
 | Foundation | TC-F0-01…12 | 12 | 1 |
 | Auth | TC-AUTH-01…22 | 22 | 2 |
-| Catalogue | TC-CAT-01…24 | 24 | 3 |
+| Catalogue | TC-CAT-01…33 | 33 | 3 (25–33: F14, #63) |
 | Storefront UI | TC-UI-01…14 | 14 | 3 |
 | Cart | TC-CART-01…20 | 20 | 4 |
 | Orders (unit) | TC-ORD-U-01…12 | 12 | 5 |
@@ -25,7 +25,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | Accessibility | TC-A11Y-01…06 | 6 | 3→9 |
 | Performance | TC-PERF-01…05 | 5 | 9 |
 | Data migration (only if Q13 = yes) | TC-MIG-* | written with T9.07 | 9 |
-| **Total** | | **238** | |
+| **Total** | | **247** | |
 
 ---
 
@@ -102,6 +102,15 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | TC-CAT-22 | C ⟲ | `ProductGallery`: thumbnail switches the image; zoom only with a fine pointer; lightbox on touch, Esc closes; description `"<b>x</b>"` renders literally; real description, not v1's hard-coded text | F2-AC12, F2-AC13 | `ProductView.test.tsx` (gallery) |
 | TC-CAT-23 | C ⟲ | Product page: at stock 0 buttons are disabled and **Not Available** shows; delivery block text; recommended links are `/product/<id>` | F2-AC14…16 | `ProductView.test.tsx` |
 | TC-CAT-24 | E | Browse journey: home → category tile → add a second category → sort price ↑ → product → recommended product → search "air" → product → Back returns to the results with `q` intact | F2-AC3…16 | `e2e/browse.spec.ts` |
+| TC-CAT-25 | I | `minPrice`/`maxPrice` are inclusive; either can be left out; `499.99` vs `500.00` edge; `500` and `500.00` compare equal; empty values mean no bound | F14-AC1 | `CatalogIntegrationTest` |
+| TC-CAT-26 | I | `inStock=true` excludes stock 0; `false` or absent includes it | F14-AC2 | `CatalogIntegrationTest` |
+| TC-CAT-27 | I | Price + stock AND-ed with `category` (OR) and `q`; `price_asc`/`price_desc`; `totalItems` and `totalPages` count the filtered set | F14-AC3 | `CatalogIntegrationTest` |
+| TC-CAT-28 | I | `minPrice`/`maxPrice` = `-1`, `abc`, `NaN`, `1.234`, `10000000000`; `minPrice > maxPrice` (on `maxPrice`); `inStock` = `yes`, `1`, `TRUE` → 400 VALIDATION_FAILED with the field name, never 500 | F14-AC4 | `CatalogIntegrationTest` |
+| TC-CAT-29 | I | Filters stay public (guest and shopper get 200); archived products stay excluded with filters on | F14-AC1, F14-AC9 | `CatalogIntegrationTest` |
+| TC-CAT-30 | U | `ProductQuery`: normalises categories and `q` and keeps the price and stock filters; the min ≤ max check compares values (`500` = `500.00`), either bound optional | F14-AC4 | `CatalogRulesTest` |
+| TC-CAT-31 | C | `browse-params`: `minPrice`/`maxPrice`/`inStock` round-trip through the page URL and the API query; defaults left out; invalid URL values (`abc`, `-1`, `1.234`, too large, min > max, `inStock=yes`) dropped; exact price comparison; `priceFilterSchema` mirrors the C2 rules | F14-AC6, F14-AC8 | `browse-params.test.ts`, `schemas.test.ts` |
+| TC-CAT-32 | C | `ProductBrowser`: URL filters sent to the API and shown (inputs, checkbox, `formatINR` range, one-sided labels); Apply and Enter write the URL keeping category/sort; min > max and bad numbers show an inline error linked by `aria-describedby` and send nothing; In stock toggles at once; Clear filters keeps category, sort and `q`; the empty state offers Clear filters; invalid URL values are never sent | F14-AC5…8 | `ProductBrowser.test.tsx` |
+| TC-CAT-33 | C | `SearchBox` keeps `minPrice`/`maxPrice`/`inStock` when it navigates | F14-AC6 | `SearchBox.test.tsx` |
 
 ## 4. Storefront UI (Phase 3)
 

@@ -247,6 +247,22 @@ Built only if Q13 is answered "yes".
 | F12-AC4 | `books` rows are grouped into orders by (userId, `createdAt` to the minute), the same rule v1's UI used. Unit prices use the product's selling price at import time, and those orders are flagged `imported_price_estimated` |
 | F12-AC5 | Running the import again does not duplicate data (checked by a `legacy_id` column) |
 
+### F14. Price and stock filters ([#63](https://github.com/saras1122/shopflick-clonev2/issues/63))
+
+F13 is reserved for the wishlist (job 059). On `/product-category` and `/search`, shoppers can hide products outside their budget or out of stock. The server applies the filters to the paginated C2 query.
+
+| ID | Acceptance criterion |
+|---|---|
+| F14-AC1 | `GET /api/products?minPrice=&maxPrice=` returns only active products whose `selling_price` is within the bounds, inclusive. Either bound can be left out. Bounds are rupees, `0 ≤ x ≤ 9999999999.99`, at most 2 decimals |
+| F14-AC2 | `inStock=true` returns only products with `stock > 0`. `false` or a missing value applies no stock filter |
+| F14-AC3 | The new filters are AND-ed with `category` (OR within) and `q`. `sort`, `page`/`size` and `totalItems` ("N results", F2-AC6) apply to the filtered set |
+| F14-AC4 | A negative or non-numeric bound, more than 2 decimals, a value over the max, `minPrice > maxPrice` or a non-boolean `inStock` returns `400` VALIDATION_FAILED with the field name (`minPrice`, `maxPrice`, `inStock`) |
+| F14-AC5 | The filter panel (sidebar ≥ 1024 px, drawer below) has a **Price** fieldset with "Min (₹)" and "Max (₹)" inputs and an **Apply** button (Enter also applies), and an **In stock only** checkbox that applies at once. Min > max or a bad number shows an inline error and is not applied |
+| F14-AC6 | Filters are kept in the URL as `minPrice`, `maxPrice` and `inStock=true`. Reload, Back and shared links show the same results. Changing category, sort or the header search (F2-AC9) keeps them. Default values are left out of the URL |
+| F14-AC7 | The active price range is shown with `formatINR` (e.g. "₹500.00 – ₹2,000.00"). When any filter is set, a **Clear filters** button resets price and stock and keeps category, sort and `q`. The empty state ("No products found") also offers **Clear filters** |
+| F14-AC8 | Bad values typed into the URL (`minPrice=abc`, negative, min > max, `inStock=yes`) are dropped by `readBrowse`, so the page never sends a request that returns `400` |
+| F14-AC9 | All v1 URLs and the existing C2 parameters behave exactly as before when the new parameters are absent |
+
 ## 6. Non-functional requirements
 
 | Area | Requirement |

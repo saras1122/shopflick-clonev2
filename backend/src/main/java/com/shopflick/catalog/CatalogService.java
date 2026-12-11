@@ -8,6 +8,7 @@ import com.shopflick.common.PageResponse;
 import com.shopflick.media.ImageService;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Predicate;
+import java.math.BigDecimal;
 import java.nio.ByteBuffer;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -54,14 +55,20 @@ public class CatalogService {
                 .toList();
     }
 
-    /** C2: active products, filtered by category (OR) and text (AND), sorted and paged on the server. */
+    /**
+     * C2: active products, filtered by category (OR), text, price range and stock (all AND-ed),
+     * sorted and paged on the server (F2, F14).
+     */
     public PageResponse<ProductSummaryDto> search(ProductQuery query) {
         ProductSort sort = ProductSort.fromParam(query.sort()).orElseThrow(
                 () -> ApiException.invalid("sort", "must be one of newest, price_asc, price_desc"));
+        if (!query.hasValidPriceRange()) {
+            throw ApiException.invalid("maxPrice", "must be at least minPrice");
+        }
         List<Long> categoryIds = categoryIds(query.categories());
         String pattern = query.q().isEmpty() ? null : LikeEscaper.contains(query.q());
 
-        Page<Product> page = products.findAll(matching(categoryIds, pattern),
+        Page<Product> page = products.findAll(matching(categoryIds, pattern, query),
                 PageRequest.of(query.page(), query.size(), order(sort)));
         Map<Long, UUID> thumbnails = thumbnails(page.getContent());
         return PageResponse.of(page, p -> toSummary(p, thumbnails.get(p.getId())));
@@ -144,7 +151,7 @@ public class CatalogService {
         return found.stream().map(Category::getId).toList();
     }
 
-    private static Specification<Product> matching(List<Long> categoryIds, String pattern) {
+    private static Specification<Product> matching(List<Long> categoryIds, String pattern, ProductQuery filters) {
         return (root, query, cb) -> {
             List<Predicate> where = new ArrayList<>();
             where.add(cb.isFalse(root.get("archived")));
@@ -157,6 +164,15 @@ public class CatalogService {
                         cb.like(cb.lower(root.get("name")), pattern, LikeEscaper.ESCAPE),
                         cb.like(cb.lower(category.get("slug")), pattern, LikeEscaper.ESCAPE),
                         cb.like(cb.lower(category.get("label")), pattern, LikeEscaper.ESCAPE)));
+            }
+            if (filters.minPrice() != null) {
+                where.add(cb.greaterThanOrEqualTo(root.<BigDecimal>get("sellingPrice"), filters.minPrice()));
+            }
+            if (filters.maxPrice() != null) {
+                where.add(cb.lessThanOrEqualTo(root.<BigDecimal>get("sellingPrice"), filters.maxPrice()));
+            }
+            if (filters.inStock()) {
+                where.add(cb.greaterThan(root.<Integer>get("stock"), 0));
             }
             return cb.and(where.toArray(Predicate[]::new));
         };

@@ -46,6 +46,14 @@ describe("SearchBox", () => {
     expect(router.replace).toHaveBeenCalledWith("/search?q=airx&category=shoes&category=watches&sort=price_asc");
   });
 
+  it("keeps the price and stock filters (TC-CAT-33)", () => {
+    resetNavigation("category=shoes&minPrice=500&maxPrice=2000.5&inStock=true", "/product-category");
+    render(<SearchBox />);
+    type("pods");
+    act(() => vi.advanceTimersByTime(SEARCH_DEBOUNCE_MS));
+    expect(router.push).toHaveBeenCalledWith("/search?q=pods&category=shoes&minPrice=500&maxPrice=2000.5&inStock=true");
+  });
+
   it("goes to /search when cleared, still keeping filters", () => {
     resetNavigation("category=shoes&sort=price_desc", "/product-category");
     render(<SearchBox />);

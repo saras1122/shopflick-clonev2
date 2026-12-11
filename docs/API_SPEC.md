@@ -97,12 +97,12 @@ Rules: emails are trimmed and lower-cased (F1-AC3). Unknown fields such as `role
 | # | Method & path | Query / body | Success | Errors |
 |---|---|---|---|---|
 | C1 | `GET /api/categories` | — | `200` `CategoryDto[]` (13, display order) | — |
-| C2 | `GET /api/products` | `category` (repeatable slug), `q` (≤ 100 chars), `sort` = `newest` \| `price_asc` \| `price_desc`, `page`, `size` (default 24) | `200` `PageResponse<ProductSummaryDto>` (active products only) | `400` unknown sort / category slug / size > 100 |
+| C2 | `GET /api/products` | `category` (repeatable slug), `q` (≤ 100 chars), `sort` = `newest` \| `price_asc` \| `price_desc`, `page`, `size` (default 24), `minPrice` / `maxPrice` (rupees, `0`…`9999999999.99`, ≤ 2 decimals, inclusive), `inStock` = `true` \| `false` (default `false`) (F14) | `200` `PageResponse<ProductSummaryDto>` (active products only) | `400` unknown sort / category slug / size > 100; `minPrice`/`maxPrice` negative, not a number, > 2 decimals or too large; `minPrice > maxPrice` (reported on `maxPrice`); `inStock` other than `true`/`false` |
 | C3 | `GET /api/products/{id}` | — | `200` `ProductDetailDto` | `404` unknown, malformed or archived (non-admin) |
 | C4 | `GET /api/products/{id}/recommendations` | `limit` (default 10, max 20) | `200` `ProductSummaryDto[]` (same category, excluding `{id}`, active, newest first) | `404` |
 | C5 | `GET /api/images/{id}` | — | `200` image bytes, `Content-Type` as stored, `Cache-Control: public, max-age=31536000, immutable`, `ETag` | `404` |
 
-Search semantics (C2): `q` matches `products.name` or the category's `slug`/`label`, case-insensitively, as a substring. `%`, `_` and `\` are escaped. Blank `q` means no text filter. Multiple `category` values are OR-ed. `q` and `category` are AND-ed.
+Search semantics (C2): `q` matches `products.name` or the category's `slug`/`label`, case-insensitively, as a substring. `%`, `_` and `\` are escaped. Blank `q` means no text filter. Multiple `category` values are OR-ed. `q`, `category`, the price range and `inStock` are AND-ed. `minPrice`/`maxPrice` compare `selling_price` as `BigDecimal` (inclusive; either may be left out; an empty value means no bound). `inStock=true` keeps products with `stock > 0` only; it is a snapshot, and checkout still checks stock (F5-AC7). `sort`, paging and `totalItems` apply to the filtered set (F14).
 
 ## 4. Cart (authenticated)
 
