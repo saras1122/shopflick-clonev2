@@ -49,12 +49,12 @@
       "id": "066-buy-again",
       "title": "Buy again",
       "issue": 66,
-      "pr": null,
+      "pr": 67,
       "branch": "factory/066-buy-again",
       "base": "chore/57-factory-loop",
       "builder": "a8d1a987a9e6b8cfc",
-      "stage": "build",
-      "round": 1,
+      "stage": "review",
+      "round": 2,
       "reviews": {
         "security": "pending",
         "ux": "pending",
@@ -62,10 +62,21 @@
         "code": "pending"
       },
       "ci": "pending",
-      "history": [],
+      "history": [
+        {
+          "round": 1,
+          "reviews": {
+            "security": "PASS",
+            "ux": "PASS",
+            "ui": "PASS",
+            "code": "PASS"
+          },
+          "ci": "CHANGES"
+        }
+      ],
       "decision": null,
       "note": "",
-      "updated": "2026-12-11T06:47:46Z"
+      "updated": "2026-12-11T07:30:37Z"
     }
   ]
 }
