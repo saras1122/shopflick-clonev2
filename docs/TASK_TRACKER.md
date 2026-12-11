@@ -231,3 +231,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | Retrospective `.sw-factory` records for the 20 Work Orders resolved before the method (#53), built from GitHub history; verdicts NOT REVIEWED; merged in #54 |
 | 2026-12-10 | Automated `/factory` loop (#57): orchestrator skill, 7 agents (spec-writer, builder, security/ux/ui/code reviewers, approver), `factory/board.json` + live dashboard + backlog; the `software-factory` skill is retired and `.sw-factory/` is now an archive |
 | 2026-12-10 | Build prompt added as `prompt_build.md` (#55); in review on `docs/55-build-prompt` |
+| 2026-12-11 | F15 Buy again (#66): O6 `POST /api/orders/{id}/buy-again`, `BuyAgainPolicy`, Buy again on order cards and the order page; TC-ORD-32…38; built by the `/factory` loop on `factory/066-buy-again`, in review |
