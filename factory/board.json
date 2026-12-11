@@ -22,6 +22,28 @@
       "decision": "APPROVE",
       "note": "approved, waiting for a person to merge (follow-ups #61)",
       "updated": "2026-12-10T17:36:20+00:00"
+    },
+    {
+      "id": "063-price-stock-filters",
+      "title": "Price and stock filters",
+      "issue": 63,
+      "pr": null,
+      "branch": "factory/063-price-stock-filters",
+      "base": "chore/57-factory-loop",
+      "builder": "ad9f5b1348c5759e4",
+      "stage": "build",
+      "round": 1,
+      "reviews": {
+        "security": "pending",
+        "ux": "pending",
+        "ui": "pending",
+        "code": "pending"
+      },
+      "ci": "pending",
+      "history": [],
+      "decision": null,
+      "note": "",
+      "updated": "2026-12-11T06:25:15Z"
     }
   ]
 }
