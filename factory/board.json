@@ -44,6 +44,28 @@
       "decision": "APPROVE",
       "note": "approved, waiting for a person to merge (follow-ups #65)",
       "updated": "2026-12-11T06:45:22Z"
+    },
+    {
+      "id": "066-buy-again",
+      "title": "Buy again",
+      "issue": 66,
+      "pr": null,
+      "branch": "factory/066-buy-again",
+      "base": "chore/57-factory-loop",
+      "builder": "a8d1a987a9e6b8cfc",
+      "stage": "build",
+      "round": 1,
+      "reviews": {
+        "security": "pending",
+        "ux": "pending",
+        "ui": "pending",
+        "code": "pending"
+      },
+      "ci": "pending",
+      "history": [],
+      "decision": null,
+      "note": "",
+      "updated": "2026-12-11T06:47:46Z"
     }
   ]
 }
