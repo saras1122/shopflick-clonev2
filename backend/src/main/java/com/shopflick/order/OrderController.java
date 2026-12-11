@@ -1,6 +1,7 @@
 package com.shopflick.order;
 
 import com.shopflick.auth.SessionUser;
+import com.shopflick.cart.BuyAgainResultDto;
 import com.shopflick.common.PageResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** O2–O5: the signed-in shopper's own orders (F5, F6). */
+/** O2–O6: the signed-in shopper's own orders (F5, F6). */
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
@@ -51,5 +52,11 @@ public class OrderController {
     @PostMapping("/{id}/cancel")
     public OrderDetailDto cancel(@AuthenticationPrincipal SessionUser user, @PathVariable long id) {
         return orders.cancel(user.id(), id);
+    }
+
+    /** O6 (F15): no body, so the client sends no price, quantity or stock. */
+    @PostMapping("/{id}/buy-again")
+    public BuyAgainResultDto buyAgain(@AuthenticationPrincipal SessionUser user, @PathVariable long id) {
+        return orders.buyAgain(user.id(), id);
     }
 }

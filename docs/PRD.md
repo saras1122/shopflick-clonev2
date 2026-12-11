@@ -247,6 +247,26 @@ Built only if Q13 is answered "yes".
 | F12-AC4 | `books` rows are grouped into orders by (userId, `createdAt` to the minute), the same rule v1's UI used. Unit prices use the product's selling price at import time, and those orders are flagged `imported_price_estimated` |
 | F12-AC5 | Running the import again does not duplicate data (checked by a `legacy_id` column) |
 
+### F15. Buy again (#66)
+
+Added after release by factory job `066-buy-again`. F13 and F14 are reserved by jobs `059-wishlist` and `063-price-stock-filters`.
+
+One click on a past order puts every item that can still be bought back in the cart. The server decides what is added and reports what it could not add, with a reason. It reserves no stock and places no order.
+
+| ID | Acceptance criterion |
+|---|---|
+| F15-AC1 | `POST /api/orders/{id}/buy-again` on one of the shopper's own orders, in any status (PENDING, SHIPPED, IN_TRANSIT, DELIVERED or CANCELLED), returns `200` `BuyAgainResultDto` with the updated `cart` plus `added[]` and `skipped[]` |
+| F15-AC2 | Each order line whose product is active, has stock > 0 and is not in the cart yet is added with quantity `min(ordered quantity, current stock, 99)`. When that is less than the ordered quantity, the `added` entry has `quantity < requested` |
+| F15-AC3 | A line is skipped and listed in `skipped[]` with `reason`: `UNAVAILABLE` (product archived or gone), `OUT_OF_STOCK` (stock 0) or `ALREADY_IN_CART`. A product already in the cart keeps its quantity. Nothing about it changes |
+| F15-AC4 | The whole call runs in one transaction under the same per-user lock as checkout (`orders.lockUser`). Two buy-again calls at the same moment never create duplicate lines: the second reports those products as `ALREADY_IN_CART`. If a K2 add happening at the same moment hits `uk_cart_items_user_product`, the call returns `409` `CART_ITEM_EXISTS` and nothing is added. It never returns `500` |
+| F15-AC5 | When nothing can be added, the response is still `200`, with an empty `added[]` |
+| F15-AC6 | Someone else's order or an unknown id → `404`. A guest → `401`. A missing CSRF token → `403`. A malformed id → `400` problem JSON. Prices come from the server's current `sellingPrice` through `CartDto`. The request has no body, so the client sends no price, quantity or stock |
+| F15-AC7 | Every `OrderCard` (all three tabs) and the order detail page show a **Buy again** button. While the request runs it shows "Adding…" and is disabled (`aria-busy`) |
+| F15-AC8 | On success the cart cache is replaced by `result.cart`, so the header badge updates. The toast is "Added N items to your cart" with a **View cart** link. If any lines were skipped or got a lower quantity, the toast also lists them (up to 3 names with their reason, such as "Out of stock", "No longer available", "Already in your cart" or "Only 2 added", then "+N more"). If nothing was added, an error toast reads "None of these items could be added" with the reasons |
+| F15-AC9 | A 401 shows the "Please log in" toast with a login link (as in F4-AC4). A 404 or any other error shows the server's `detail` |
+
+Out of scope: raising the quantity of lines already in the cart, re-ordering at the old price, buy-again for a single item, going straight to checkout, and buy-again in the admin order views.
+
 ## 6. Non-functional requirements
 
 | Area | Requirement |

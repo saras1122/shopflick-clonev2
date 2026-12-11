@@ -1,1 +1,82 @@
-{ "repo": "saras1122/shopflick-clonev2", "jobs": [] }
+{
+  "repo": "saras1122/shopflick-clonev2",
+  "jobs": [
+    {
+      "id": "059-wishlist",
+      "title": "Wishlist",
+      "issue": 59,
+      "pr": 60,
+      "branch": "factory/059-wishlist",
+      "base": "chore/57-factory-loop",
+      "builder": "a7dd159db29d71013",
+      "stage": "approve",
+      "round": 1,
+      "reviews": {
+        "security": "PASS",
+        "ux": "PASS",
+        "ui": "PASS",
+        "code": "PASS"
+      },
+      "ci": "PASS",
+      "history": [],
+      "decision": "APPROVE",
+      "note": "approved, waiting for a person to merge (follow-ups #61)",
+      "updated": "2026-12-10T17:36:20+00:00"
+    },
+    {
+      "id": "063-price-stock-filters",
+      "title": "Price and stock filters",
+      "issue": 63,
+      "pr": 64,
+      "branch": "factory/063-price-stock-filters",
+      "base": "chore/57-factory-loop",
+      "builder": "ad9f5b1348c5759e4",
+      "stage": "approve",
+      "round": 1,
+      "reviews": {
+        "security": "PASS",
+        "ux": "PASS",
+        "ui": "PASS",
+        "code": "PASS"
+      },
+      "ci": "PASS",
+      "history": [],
+      "decision": "APPROVE",
+      "note": "approved, waiting for a person to merge (follow-ups #65)",
+      "updated": "2026-12-11T06:45:22Z"
+    },
+    {
+      "id": "066-buy-again",
+      "title": "Buy again",
+      "issue": 66,
+      "pr": 67,
+      "branch": "factory/066-buy-again",
+      "base": "chore/57-factory-loop",
+      "builder": "a8d1a987a9e6b8cfc",
+      "stage": "approve",
+      "round": 2,
+      "reviews": {
+        "security": "PASS",
+        "ux": "PASS",
+        "ui": "PASS",
+        "code": "PASS"
+      },
+      "ci": "PASS",
+      "history": [
+        {
+          "round": 1,
+          "reviews": {
+            "security": "PASS",
+            "ux": "PASS",
+            "ui": "PASS",
+            "code": "PASS"
+          },
+          "ci": "CHANGES"
+        }
+      ],
+      "decision": "APPROVE",
+      "note": "approved, waiting for a person to merge",
+      "updated": "2026-12-11T07:36:34Z"
+    }
+  ]
+}

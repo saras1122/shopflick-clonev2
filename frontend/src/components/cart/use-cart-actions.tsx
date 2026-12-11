@@ -15,7 +15,8 @@ export function loginHref(next: string): string {
   return `/login?next=${encodeURIComponent(next)}`;
 }
 
-function toastPleaseLogIn() {
+/** The "Please log in" toast with a link back to this page (F4-AC4); also used by Buy again (F15-AC9). */
+export function toastPleaseLogIn() {
   toast.error("Please log in", {
     description: (
       <Link href={loginHref(currentPath())} className="font-semibold underline">

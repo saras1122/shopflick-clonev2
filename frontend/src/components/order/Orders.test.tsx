@@ -1,12 +1,16 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
+import { isValidElement, type ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import HistoryPage from "@/app/history/page";
-import { orderDetail, orderItem, orderSummary, page } from "@/test/fixtures";
+import { CartBadge } from "@/components/cart/CartBadge";
+import { queryKeys } from "@/lib/queries";
+import type { BuyAgainResultDto } from "@/lib/types";
+import { cart, cartLine, orderDetail, orderItem, orderSummary, page, shopper, summary } from "@/test/fixtures";
 import { redirect, resetNavigation } from "@/test/navigation";
 import { server } from "@/test/server";
-import { renderWithClient } from "@/test/utils";
+import { renderWithClient, testQueryClient } from "@/test/utils";
 import { OrderCard } from "./OrderCard";
 import { OrderDetailView } from "./OrderDetailView";
 import { OrderHistory } from "./OrderHistory";
@@ -24,7 +28,7 @@ beforeEach(() => {
 // TC-ORD-27 (F6-AC3, F6-AC4)
 describe("OrderCard", () => {
   it("shows the real number, the first two items, how many more, totals and progress", () => {
-    render(
+    renderWithClient(
       <OrderCard
         order={orderSummary({
           number: "SF-2026-000841",
@@ -49,7 +53,7 @@ describe("OrderCard", () => {
   });
 
   it("shows Cancelled instead of progress, and no '+ more' when all items are shown", () => {
-    render(<OrderCard order={orderSummary({ status: "CANCELLED" })} />);
+    renderWithClient(<OrderCard order={orderSummary({ status: "CANCELLED" })} />);
     expect(screen.getByText("Cancelled")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Order progress" })).not.toBeInTheDocument();
     expect(screen.queryByText(/more item/)).not.toBeInTheDocument();
@@ -178,5 +182,153 @@ describe("order history", () => {
     server.use(http.get("*/api/orders", () => HttpResponse.json(page([], { totalItems: 0, totalPages: 0 }))));
     renderWithClient(<OrderHistory tab="cancelled" />);
     expect(await screen.findByText("No cancelled orders.")).toBeInTheDocument();
+  });
+});
+
+// TC-ORD-38 (F15-AC7, F15-AC8, F15-AC9)
+describe("Buy again", () => {
+  type ToastOptions = { description: ReactElement };
+
+  function result(overrides: Partial<BuyAgainResultDto> = {}): BuyAgainResultDto {
+    const lines = [
+      cartLine({ id: 1, product: summary({ id: 7, name: "Pods" }), quantity: 2, lineTotal: 2598 }),
+      cartLine({ id: 2, product: summary({ id: 8, name: "Cable" }), quantity: 1, unitPrice: 199, lineTotal: 199 }),
+    ];
+    return {
+      cart: cart(lines),
+      added: [
+        { productId: 7, name: "Pods", requested: 2, quantity: 2 },
+        { productId: 8, name: "Cable", requested: 1, quantity: 1 },
+      ],
+      skipped: [],
+      ...overrides,
+    };
+  }
+
+  /** The text and links inside a toast's description. */
+  function renderDescription(call: unknown[]) {
+    const [, options] = call as [string, ToastOptions];
+    expect(isValidElement(options.description)).toBe(true);
+    return render(<div data-testid="toast">{options.description}</div>);
+  }
+
+  it("shows Adding… while it runs, then the success toast with View cart, and updates the badge", async () => {
+    let calls = 0;
+    server.use(
+      http.get("*/api/cart", () => HttpResponse.json(cart())),
+      http.post("*/api/orders/5/buy-again", async ({ request }) => {
+        calls += 1;
+        expect(await request.text()).toBe(""); // no body: no price, quantity or stock from the client
+        await delay(50);
+        return HttpResponse.json(result());
+      }),
+    );
+    const client = testQueryClient();
+    client.setQueryData(queryKeys.session, shopper); // signed in, so the badge reads the cart
+    renderWithClient(
+      <>
+        <CartBadge />
+        <OrderCard order={orderSummary({ status: "DELIVERED" })} />
+      </>,
+      client,
+    );
+    await waitFor(() => expect(client.getQueryData(queryKeys.cart)).toEqual(cart())); // the empty cart has loaded
+    expect(screen.queryByTestId("cart-badge")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Buy again order SF-2026-000005" }));
+    const busy = screen.getByRole("button", { name: /Adding…/ });
+    expect(busy).toBeDisabled();
+    expect(busy).toHaveAttribute("aria-busy", "true");
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
+    expect(toast.success.mock.calls[0]![0]).toBe("Added 3 items to your cart");
+    renderDescription(toast.success.mock.calls[0]!);
+    const box = screen.getByTestId("toast");
+    expect(within(box).getByRole("link", { name: "View cart" })).toHaveAttribute("href", "/cart");
+    expect(within(box).queryByRole("list")).not.toBeInTheDocument();
+
+    expect(await screen.findByTestId("cart-badge")).toHaveTextContent("3");
+    expect(client.getQueryData(queryKeys.cart)).toEqual(result().cart);
+    expect(screen.getByRole("button", { name: "Buy again order SF-2026-000005" })).toBeEnabled();
+    expect(calls).toBe(1);
+  });
+
+  it("lists up to three problems with their reasons and '+N more' on the order page", async () => {
+    resetNavigation("", "/history/orders/5", { id: "5" });
+    server.use(
+      http.get("*/api/orders/5", () => HttpResponse.json(orderDetail({ status: "DELIVERED", cancellable: false }))),
+      http.post("*/api/orders/5/buy-again", () =>
+        HttpResponse.json(
+          result({
+            added: [{ productId: 7, name: "Pods", requested: 3, quantity: 2 }],
+            skipped: [
+              { productId: 8, name: "Cable", requested: 1, reason: "OUT_OF_STOCK" },
+              { productId: 9, name: "Watch", requested: 1, reason: "UNAVAILABLE" },
+              { productId: 10, name: "Mouse", requested: 1, reason: "ALREADY_IN_CART" },
+              { productId: 11, name: "Fan", requested: 1, reason: "OUT_OF_STOCK" },
+            ],
+          }),
+        ),
+      ),
+    );
+    renderWithClient(<OrderDetailView />);
+    await userEvent.click(await screen.findByRole("button", { name: "Buy again order SF-2026-000005" }));
+    await waitFor(() => expect(toast.success).toHaveBeenCalledTimes(1));
+    expect(toast.success.mock.calls[0]![0]).toBe("Added 2 items to your cart");
+    renderDescription(toast.success.mock.calls[0]!);
+    const items = within(within(screen.getByTestId("toast")).getByRole("list")).getAllByRole("listitem");
+    expect(items.map((li) => li.textContent)).toEqual([
+      "Pods: Only 2 added",
+      "Cable: Out of stock",
+      "Watch: No longer available",
+      "+2 more",
+    ]);
+    expect(within(screen.getByTestId("toast")).getByRole("link", { name: "View cart" })).toBeInTheDocument();
+  });
+
+  it("shows an error toast with the reasons when nothing could be added", async () => {
+    server.use(
+      http.post("*/api/orders/5/buy-again", () =>
+        HttpResponse.json(
+          result({
+            cart: cart([cartLine()]),
+            added: [],
+            skipped: [{ productId: 7, name: "Pods", requested: 1, reason: "ALREADY_IN_CART" }],
+          }),
+        ),
+      ),
+    );
+    renderWithClient(<OrderCard order={orderSummary({ status: "CANCELLED" })} />);
+    await userEvent.click(screen.getByRole("button", { name: "Buy again order SF-2026-000005" }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    expect(toast.error.mock.calls[0]![0]).toBe("None of these items could be added");
+    renderDescription(toast.error.mock.calls[0]!);
+    expect(within(screen.getByTestId("toast")).getByRole("listitem")).toHaveTextContent("Pods: Already in your cart");
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it("asks a signed-out shopper to log in", async () => {
+    server.use(
+      http.post("*/api/orders/5/buy-again", () =>
+        HttpResponse.json({ status: 401, code: "UNAUTHENTICATED", detail: "Please sign in to continue." }, { status: 401 }),
+      ),
+    );
+    renderWithClient(<OrderCard order={orderSummary()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Buy again order SF-2026-000005" }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    const [message, options] = toast.error.mock.calls[0] as [string, { description: ReactElement<{ href: string }> }];
+    expect(message).toBe("Please log in");
+    expect(options.description.props.href).toMatch(/^\/login\?next=/);
+  });
+
+  it("shows the server's detail for any other error", async () => {
+    server.use(
+      http.post("*/api/orders/5/buy-again", () =>
+        HttpResponse.json({ status: 404, code: "NOT_FOUND", detail: "Order not found" }, { status: 404 }),
+      ),
+    );
+    renderWithClient(<OrderCard order={orderSummary()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Buy again order SF-2026-000005" }));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Order not found"));
   });
 });

@@ -13,11 +13,12 @@ import { isApiError } from "@/lib/api";
 import { formatDate, formatDateTime, formatINR } from "@/lib/format";
 import { useCancelOrder, useOrder } from "@/lib/queries";
 import type { OrderDetailDto } from "@/lib/types";
+import { BuyAgainButton } from "./BuyAgainButton";
 import { OrderItemRow } from "./OrderItemRow";
 import { OrderProgress } from "./OrderProgress";
 import { OrderTimeline } from "./OrderTimeline";
 
-/** `/history/orders/[id]` (F5-AC10, F6-AC6, F6-AC7): one order, the confirmation banner, and Cancel. */
+/** `/history/orders/[id]` (F5-AC10, F6-AC6, F6-AC7, F15-AC7): one order, the confirmation banner, Cancel and Buy again. */
 export function OrderDetailView() {
   const { id } = useParams<{ id: string }>();
   const placed = useSearchParams().get("placed") === "1";
@@ -80,15 +81,18 @@ function OrderDetail({ order, placed }: { order: OrderDetailDto; placed: boolean
       </div>
       <div className={`mb-6 flex flex-wrap items-center justify-between gap-3 ${CARD} py-4 ${RISE}`} style={riseDelay(1)}>
         <OrderProgress status={order.status} />
-        {order.cancellable && (
-          <button
-            type="button"
-            onClick={() => setConfirming(true)}
-            className="rounded-lg border border-danger px-4 py-2 text-sm font-semibold text-danger transition-colors hover:bg-danger hover:text-white"
-          >
-            Cancel order
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-3">
+          <BuyAgainButton orderId={order.id} orderNumber={order.number} />
+          {order.cancellable && (
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="min-h-11 rounded-lg border border-danger px-4 py-2 text-sm font-semibold text-danger transition-colors hover:bg-danger hover:text-white"
+            >
+              Cancel order
+            </button>
+          )}
+        </div>
       </div>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
         <section aria-labelledby="items" className={`${CARD} ${RISE}`} style={riseDelay(2)}>

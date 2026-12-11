@@ -14,7 +14,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | Storefront UI | TC-UI-01…14 | 14 | 3 |
 | Cart | TC-CART-01…20 | 20 | 4 |
 | Orders (unit) | TC-ORD-U-01…12 | 12 | 5 |
-| Orders | TC-ORD-01…31 | 31 | 5 |
+| Orders | TC-ORD-01…38 | 38 | 5, F15 |
 | Admin users | TC-ADM-U-01…10 | 10 | 6 |
 | Admin products | TC-ADM-P-01…18 | 18 | 6 |
 | Images | TC-IMG-01…10 | 10 | 6 |
@@ -25,7 +25,7 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | Accessibility | TC-A11Y-01…06 | 6 | 3→9 |
 | Performance | TC-PERF-01…05 | 5 | 9 |
 | Data migration (only if Q13 = yes) | TC-MIG-* | written with T9.07 | 9 |
-| **Total** | | **238** | |
+| **Total** | | **245** | |
 
 ---
 
@@ -201,6 +201,13 @@ Every PRD acceptance criterion maps to at least one case below. Every case names
 | TC-ORD-29 | C | History: `/history` redirects to `/history/shipped`; tab links; Load more | F6-AC1, F6-AC2, F6-AC8 | `Orders.test.tsx` (order history) |
 | TC-ORD-30 | E | Add 2 items → `/booking` → invalid pincode error → fix → Place order → confirmation with number → product page shows the lower stock → badge empty → On Shipping lists the order → cancel → Cancelled tab → stock restored | F5-AC1…14, F6-AC1…7 | `e2e/orders.spec.ts` |
 | TC-ORD-31 | E | Guest opens `/booking` → `/login?next=/booking` → after sign-in, back on `/booking` | F5-AC16 | `e2e/orders.spec.ts` |
+| TC-ORD-32 | I | Buy again on a delivered order with 3 lines adds all of them with their ordered quantities at today's price; cart, `totalQuantity` and subtotal match; stock unchanged, no new order | F15-AC1, F15-AC2, F15-AC6 | `OrderIntegrationTest.buyAgainPutsEveryLineBackAtTodaysPrice` |
+| TC-ORD-33 | I | Partial: archived → `UNAVAILABLE`, stock 0 → `OUT_OF_STOCK`, already in the cart → `ALREADY_IN_CART` (quantity unchanged), stock below the ordered quantity → added with the lower quantity | F15-AC2, F15-AC3 | `OrderIntegrationTest.buyAgainSkipsWhatCannotBeBoughtAndCapsAtStock` |
+| TC-ORD-34 | I | Works in every status, including a cancelled order; when nothing can be added the answer is `200` with an empty `added` | F15-AC1, F15-AC5 | `OrderIntegrationTest.buyAgainWorksInEveryStatus`, `aCancelledOrderWorksAndNothingToAddIsStillOk` |
+| TC-ORD-35 | I | Guest → 401; missing CSRF → 403; another user's order → 404; unknown id → 404; `/api/orders/abc/buy-again` → 400 problem JSON | F15-AC6 | `OrderIntegrationTest.buyAgainNeedsASessionTheCsrfTokenAndYourOwnOrder` |
+| TC-ORD-36 | K | Two buy-again calls on the same order at the same moment (10 rounds) → both 200, one line per product, the second reports `ALREADY_IN_CART`, never 500 | F15-AC4 | `OrderConcurrencyTest.twoBuyAgainCallsAtOnceLeaveOneLinePerProduct` |
+| TC-ORD-37 | U | `BuyAgainPolicy`: archived, stock 0, already in the cart, reason precedence, quantity capped at stock and at 99; `CartService.addAll` maps a unique-key race to `CART_ITEM_EXISTS` and treats a missing product as `UNAVAILABLE` | F15-AC2, F15-AC3, F15-AC4 | `CartRulesTest.buyAgainPolicySkipsWithAReasonAndCapsTheQuantity`, `buyAgainTurnsARaceOnTheUniqueKeyIntoCartItemExists`, `buyAgainTreatsAMissingProductAsUnavailable` |
+| TC-ORD-38 | C | `BuyAgainButton` on the card and the detail page: "Adding…" + disabled + `aria-busy`; full-success toast with View cart; partial toast with reasons and "+N more"; error toast when nothing was added; 401 login toast; other errors show `detail`; badge updated from the response | F15-AC7, F15-AC8, F15-AC9 | `Orders.test.tsx` (Buy again) |
 
 ## 7. Administration (Phases 6–7)
 

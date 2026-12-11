@@ -74,6 +74,12 @@ type OrderDetailDto = OrderSummaryDto & { items: OrderItemDto[]; shipping: Shipp
                          fee: number; feeLabel: string; estimatedDelivery: string;
                          history: { from: OrderStatus | null; to: OrderStatus; at: string; by: "SHOPPER" | "ADMIN" | "SYSTEM" }[];
                          cancellable: boolean };
+
+// O6 "Buy again" (F15). `name` is the name stored on the order line.
+type BuyAgainSkipReason = "UNAVAILABLE" | "OUT_OF_STOCK" | "ALREADY_IN_CART";
+type BuyAgainAddedDto = { productId: number; name: string; requested: number; quantity: number /* < requested when stock was lower */ };
+type BuyAgainSkippedDto = { productId: number; name: string; requested: number; reason: BuyAgainSkipReason };
+type BuyAgainResultDto = { cart: CartDto; added: BuyAgainAddedDto[]; skipped: BuyAgainSkippedDto[] };
 ```
 
 ## 2. Auth (`/api/auth`)
@@ -124,10 +130,13 @@ Returning the whole `CartDto` from K2/K3 lets the client update the cart and the
 | O3 | `GET /api/orders` | `tab` = `open` \| `delivered` \| `cancelled` (default `open`), `page`, `size` (default 10) | `200` `PageResponse<OrderSummaryDto>` (own orders, newest first) | `400`, `401` |
 | O4 | `GET /api/orders/{id}` | — | `200` `OrderDetailDto` | `401`, `404` not yours/unknown |
 | O5 | `POST /api/orders/{id}/cancel` | — | `200` `OrderDetailDto` (status `CANCELLED`, stock restored) | `401`, `404`, `409` ORDER_NOT_CANCELLABLE |
+| O6 | `POST /api/orders/{id}/buy-again` | — (no body; CSRF header) | `200` `BuyAgainResultDto` (any order status; `added` may be empty) | `400` malformed id, `401`, `403` CSRF, `404` not yours/unknown, `409` CART_ITEM_EXISTS (race with K2; nothing added) |
 
 Validation for `ShippingDto` (O2): `fullName` 1–100; `email` valid, ≤ 254; `mobile` `^[0-9]{10}$`; `address` 1–500; `pincode` `^[1-9][0-9]{5}$`; `city` 1–100. Every value is trimmed.
 
 `tab=open` covers PENDING, SHIPPED and IN_TRANSIT.
+
+O6 (F15) puts each line of the order back in the cart at today's `sellingPrice`, with quantity `min(ordered, stock, 99)`, unless the product is archived or gone (`UNAVAILABLE`), has stock 0 (`OUT_OF_STOCK`) or is already in the cart (`ALREADY_IN_CART`, its quantity unchanged). When several reasons apply, the first in that order is reported. It runs in one transaction under the checkout's per-user lock (`OrderRepository.lockUser`), so it is serialised with checkout and other O6 calls. It reads stock but never reserves it, and it places no order.
 
 ## 6. Admin (`ADMIN` role; `401` for guests, `403` for shoppers on every endpoint)
 
