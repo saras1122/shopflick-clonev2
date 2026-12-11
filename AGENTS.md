@@ -8,7 +8,7 @@ The rulebook for AI coding agents (Claude Code, Codex, Cursor, Copilot and other
 
 1. [docs/GOVERNING_PRINCIPLES.md](docs/GOVERNING_PRINCIPLES.md): the boundaries. They are not optional.
 2. [docs/SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md): issue → plan → approval → branch → PR → CI → review → merge.
-3. The [`software-factory` skill](.claude/skills/software-factory/SKILL.md) (Software Factory execution method): how to execute a Work Order with `.sw-factory/WO-<n>/` ([SOFTWARE_FACTORY §execution method](docs/SOFTWARE_FACTORY.md#software-factory-execution-method)).
+3. The [`/factory` skill](.claude/skills/factory/SKILL.md) and its [agents](.claude/agents/): the automated loop that runs every job ([factory/README.md](factory/README.md), [SOFTWARE_FACTORY §the /factory loop](docs/SOFTWARE_FACTORY.md#the-factory-loop)).
 4. The issue, the [PRD](docs/PRD.md) section it references, and its rows in the [parity matrix](docs/FEATURE_PARITY_MATRIX.md).
 5. The phase in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and the test cases in [docs/TEST_CASES.md](docs/TEST_CASES.md).
 6. Backend or data changes: [ARCHITECTURE.md](docs/ARCHITECTURE.md), [API_SPEC.md](docs/API_SPEC.md), [DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md), the [ADRs](docs/adr/).
@@ -59,9 +59,9 @@ A change is finished only when `./mvnw verify`, `npm run check` and `npm run bui
 - Money is `BigDecimal` on the server and is formatted only with `formatINR` on the client.
 - Keep every v1 URL working ([UI_DESIGN §2](docs/UI_DESIGN.md#2-route-map)).
 - Write the plan in the issue before creating the branch. If the code must differ from the plan, update the plan first.
-- Execute every Work Order (issue) with the `software-factory` skill: create `.sw-factory/WO-<issue>/` with its script, write `implementation-plan.md` before any code, end every checklist item `[x]` or `[SKIP]` with a reason, and commit the folder with the change. Where the skill says "MCP", use the repo equivalents in [SOFTWARE_FACTORY.md](docs/SOFTWARE_FACTORY.md#software-factory-execution-method).
-- Never review your own work. A separate reviewer (a review subagent, or a person who did not write the change) writes `review-log.md`. Merge only when CI is green and the latest verdict is `APPROVED`.
-- Records for past work must be clearly labelled retrospective records built from real history (see [.sw-factory/README.md](.sw-factory/README.md)). Never invent a review round, and never tick a step without evidence.
+- Run every job (issue) through the `/factory` loop: issue → spec-writer (`spec.md`, posted on the issue as the plan) → builder on `factory/<job-id>` → 4 parallel reviews + CI → approver → merge or needs-human. The records live in `factory/jobs/<job-id>/` and are committed with the change. The old `software-factory` skill and `.sw-factory/WO-<n>/` records are retired (#57). Do not create new `.sw-factory` folders.
+- Never review your own work. The reviewer agents (security, ux, ui, code) and the approver are separate from the builder, and each writes only its own file. Merge only when CI is green, every review in the latest round is `VERDICT: PASS`, and `decision.md` says `APPROVE` (or a person ran `/factory approve`).
+- Records for past work must be clearly labelled retrospective records built from real history (see [.sw-factory/README.md](.sw-factory/README.md), now an archive). Never invent a review round, and never tick a step without evidence.
 - Stay inside the issue's scope. Open a new issue for anything else you notice.
 - Don't add a dependency without explaining why in the PR.
 - Update [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md) and the **Impl** column of [docs/TEST_CASES.md](docs/TEST_CASES.md) in the PR.
@@ -69,7 +69,7 @@ A change is finished only when `./mvnw verify`, `npm run check` and `npm run bui
 
 ## Commits and pull requests
 
-- Branch: `<type>/<issue>-<slug>`, for example `feat/5-cart`.
+- Branch: `factory/<job-id>` for factory jobs (job id `<issue, 3 digits>-<slug>`, e.g. `factory/058-wishlist`); `<type>/<issue>-<slug>` for anything run outside the loop.
 - Commits follow Conventional Commits: `feat(cart): ...`, `fix(auth): ...`, `docs: ...`.
 - The PR uses `.github/pull_request_template.md`, says `Closes #<issue>`, and completes the checklist honestly.
 - PRs are squash-merged after CI passes and the owner approves.

@@ -229,4 +229,5 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | TC-PWD-10 no longer depends on the wall clock (#51); it failed every run from about 10:01 UTC on 2026-12-10; merged in #52 |
 | 2026-12-10 | Software Factory execution method adopted (#49): `software-factory` skill, `.sw-factory/WO-<n>/` records, independent review subagent; merged in #50 |
 | 2026-12-10 | Retrospective `.sw-factory` records for the 20 Work Orders resolved before the method (#53), built from GitHub history; verdicts NOT REVIEWED; merged in #54 |
+| 2026-12-10 | Automated `/factory` loop (#57): orchestrator skill, 7 agents (spec-writer, builder, security/ux/ui/code reviewers, approver), `factory/board.json` + live dashboard + backlog; the `software-factory` skill is retired and `.sw-factory/` is now an archive |
 | 2026-12-10 | Build prompt added as `prompt_build.md` (#55); in review on `docs/55-build-prompt` |
