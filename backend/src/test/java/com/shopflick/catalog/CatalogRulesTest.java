@@ -31,15 +31,15 @@ class CatalogRulesTest {
 
     @Test
     void queryNormalisesItsInput() {
-        ProductQuery query = new ProductQuery(null, "  air  ", "newest", 0, 24);
+        ProductQuery query = new ProductQuery(null, "  air  ", "newest", 0, 24, null, null, false);
         assertThat(query.categories()).isEmpty();
         assertThat(query.q()).isEqualTo("air");
-        assertThat(new ProductQuery(null, null, "newest", 0, 24).q()).isEmpty();
+        assertThat(new ProductQuery(null, null, "newest", 0, 24, null, null, false).q()).isEmpty();
     }
 
     @Test
     void priceRangeIsCheckedByValueAndEitherBoundIsOptional() { // TC-CAT-30
-        ProductQuery noFilters = new ProductQuery(null, null, "newest", 0, 24);
+        ProductQuery noFilters = new ProductQuery(null, null, "newest", 0, 24, null, null, false);
         assertThat(noFilters.minPrice()).isNull();
         assertThat(noFilters.maxPrice()).isNull();
         assertThat(noFilters.inStock()).isFalse();
