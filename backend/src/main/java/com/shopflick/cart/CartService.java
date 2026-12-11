@@ -6,8 +6,14 @@ import com.shopflick.catalog.CatalogService;
 import com.shopflick.catalog.Product;
 import com.shopflick.catalog.ProductSummaryDto;
 import java.time.Clock;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +49,42 @@ public class CartService {
         // saveAndFlush: a simultaneous add hits uk_cart_items_user_product here and maps to CART_ITEM_EXISTS.
         items.saveAndFlush(new CartItem(userId, product, clock.instant()));
         return cart(userId);
+    }
+
+    /**
+     * O6 "Buy again" (F15-AC2…AC4): adds every line {@link BuyAgainPolicy} allows, at today's price, and
+     * reports the rest. The caller holds the per-user lock, so two calls never both add a product. A K2 add
+     * racing past the lock hits {@code uk_cart_items_user_product}: that is CART_ITEM_EXISTS, and the
+     * caller's transaction rolls every insert back.
+     */
+    public BuyAgainResultDto addAll(long userId, List<BuyAgainLine> lines) {
+        Set<Long> inCart = items.findCart(userId).stream()
+                .map(item -> item.getProduct().getId())
+                .collect(Collectors.toCollection(HashSet::new));
+        Map<Long, Product> products = catalog.productsById(
+                lines.stream().map(BuyAgainLine::productId).collect(Collectors.toSet()));
+        Instant now = clock.instant();
+        List<BuyAgainAddedDto> added = new ArrayList<>();
+        List<BuyAgainSkippedDto> skipped = new ArrayList<>();
+        for (BuyAgainLine line : lines) {
+            Product product = products.get(line.productId());
+            BuyAgainPolicy.Decision decision = BuyAgainPolicy.decide(line.requested(),
+                    product == null ? 0 : product.getStock(), product == null || product.isArchived(),
+                    inCart.contains(line.productId()));
+            if (!decision.added()) {
+                skipped.add(new BuyAgainSkippedDto(line.productId(), line.name(), line.requested(), decision.skip()));
+                continue;
+            }
+            try {
+                items.saveAndFlush(new CartItem(userId, product, decision.quantity(), now));
+            } catch (DataIntegrityViolationException e) {
+                throw new ApiException(ErrorCode.CART_ITEM_EXISTS,
+                        "One of these products was just added to your cart. Nothing was added; please try again.");
+            }
+            inCart.add(line.productId());
+            added.add(new BuyAgainAddedDto(line.productId(), line.name(), line.requested(), decision.quantity()));
+        }
+        return new BuyAgainResultDto(cart(userId), added, skipped);
     }
 
     /** K3: 1–99 is checked by validation; more than the stock is INSUFFICIENT_STOCK (F4-AC5). */
@@ -87,7 +129,7 @@ public class CartService {
     private CartDto toDto(List<CartItem> lines) {
         Map<Long, ProductSummaryDto> summaries = catalog.summaries(lines.stream().map(CartItem::getProduct).toList());
         List<CartTotals.Line> totals = lines.stream().map(CartService::totalsLine).toList();
-        List<CartLineDto> dtos = new java.util.ArrayList<>();
+        List<CartLineDto> dtos = new ArrayList<>();
         for (int i = 0; i < lines.size(); i++) {
             CartItem item = lines.get(i);
             CartTotals.Line line = totals.get(i);

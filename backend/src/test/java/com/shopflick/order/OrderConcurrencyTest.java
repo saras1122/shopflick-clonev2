@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-/** Checkouts at the same moment (ARCHITECTURE §3.3): TC-ORD-13…15. */
+/** Checkouts and buy-again calls at the same moment (ARCHITECTURE §3.3): TC-ORD-13…15 and TC-ORD-36. */
 class OrderConcurrencyTest extends OrderTestSupport {
 
     private final ExecutorService pool = Executors.newFixedThreadPool(4);
@@ -88,5 +88,34 @@ class OrderConcurrencyTest extends OrderTestSupport {
         assertThat(count("orders")).isEqualTo(40);
         assertThat(stock(p1)).isEqualTo(60);
         assertThat(stock(p2)).isEqualTo(60);
+    }
+
+    @Test
+    void twoBuyAgainCallsAtOnceLeaveOneLinePerProduct() throws Exception { // TC-ORD-36 (F15-AC4)
+        Shopper me = newShopper();
+        long p1 = product("One", "10.00", 100, false);
+        long p2 = product("Two", "20.00", 100, false);
+        inCart(me, p1, 2);
+        inCart(me, p2, 1);
+        long id = ((Number) com.jayway.jsonpath.JsonPath.read(body(checkout(me)), "$.id")).longValue();
+        for (int round = 0; round < 10; round++) {
+            jdbc.update("DELETE FROM cart_items WHERE user_id = ?", me.id());
+            List<String> bodies = new ArrayList<>();
+            List<Integer> statuses = together(List.of(
+                    () -> record(bodies, buyAgain(me, id)),
+                    () -> record(bodies, buyAgain(me, id))));
+            assertThat(statuses).as("round %d", round).containsExactly(200, 200);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM cart_items WHERE user_id = ?", Long.class, me.id()))
+                    .as("round %d", round).isEqualTo(2);
+            assertThat(cartQuantity(me, p1)).isEqualTo(2);
+            // One call added both products; the other found them already in the cart.
+            assertThat(bodies).as("round %d", round).anySatisfy(b -> assertThat(b).contains("\"skipped\":[]"))
+                    .anySatisfy(b -> assertThat(b).contains("\"added\":[]").contains("ALREADY_IN_CART"));
+        }
+    }
+
+    private static synchronized int record(List<String> bodies, org.springframework.test.web.servlet.assertj.MvcTestResult result) {
+        bodies.add(body(result));
+        return result.getResponse().getStatus();
     }
 }

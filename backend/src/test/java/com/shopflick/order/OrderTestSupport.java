@@ -49,6 +49,17 @@ abstract class OrderTestSupport extends IntegrationTest {
         return ((Number) com.jayway.jsonpath.JsonPath.read(body(result), "$.id")).longValue();
     }
 
+    /** O6 "Buy again" with the session and the CSRF header. */
+    MvcTestResult buyAgain(Shopper shopper, long orderId) {
+        return mvc.post().uri("/api/orders/{id}/buy-again", orderId).with(xsrf()).cookie(shopper.session()).exchange();
+    }
+
+    /** The quantity of {@code productId} in the shopper's cart, or null when it is not there. */
+    Integer cartQuantity(Shopper shopper, long productId) {
+        return jdbc.query("SELECT quantity FROM cart_items WHERE user_id = ? AND product_id = ?",
+                rs -> rs.next() ? rs.getInt(1) : null, shopper.id(), productId);
+    }
+
     int stock(long productId) {
         return jdbc.queryForObject("SELECT stock FROM products WHERE id = ?", Integer.class, productId);
     }

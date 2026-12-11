@@ -41,9 +41,13 @@ public class CartItem {
     }
 
     CartItem(Long userId, Product product, Instant now) {
+        this(userId, product, 1, now);
+    }
+
+    CartItem(Long userId, Product product, int quantity, Instant now) {
         this.userId = userId;
         this.product = product;
-        this.quantity = 1;
+        this.quantity = quantity;
         this.createdAt = now;
         this.updatedAt = now;
     }

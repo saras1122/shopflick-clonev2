@@ -1,5 +1,7 @@
 package com.shopflick.order;
 
+import com.shopflick.cart.BuyAgainLine;
+import com.shopflick.cart.BuyAgainResultDto;
 import com.shopflick.cart.CartDto;
 import com.shopflick.cart.CartItem;
 import com.shopflick.cart.CartService;
@@ -169,6 +171,20 @@ public class OrderService {
         order.changeStatus(OrderStatus.CANCELLED, Actor.SHOPPER, userId, now);
         orders.flush();
         return toDetail(order);
+    }
+
+    /**
+     * O6 "Buy again" (F15): puts every line of one of the shopper's own orders, in any status, that can still
+     * be bought back in the cart at today's price. It runs under the checkout lock, so it is serialised with
+     * checkout and with other buy-again calls (F15-AC4). Stock is only read, never reserved.
+     */
+    public BuyAgainResultDto buyAgain(long userId, long orderId) {
+        Order order = owned(userId, orderId);
+        orders.lockUser(userId);
+        List<BuyAgainLine> lines = order.getItems().stream()
+                .map(item -> new BuyAgainLine(item.getProductId(), item.getProductName(), item.getQuantity()))
+                .toList();
+        return cart.addAll(userId, lines);
     }
 
     private Order owned(long userId, long orderId) {

@@ -97,6 +97,14 @@ public class CatalogService {
         return products.findById(id).filter(p -> !p.isArchived()).orElseThrow(CatalogService::productNotFound);
     }
 
+    /** For "Buy again" (F15): the products with these ids, archived ones included, in one query. */
+    public Map<Long, Product> productsById(Collection<Long> ids) {
+        if (ids.isEmpty()) {
+            return Map.of();
+        }
+        return products.findAllById(ids).stream().collect(Collectors.toMap(Product::getId, p -> p));
+    }
+
     /** Card summaries for products another feature already holds, thumbnails read in one query. */
     public Map<Long, ProductSummaryDto> summaries(Collection<Product> list) {
         Map<Long, UUID> thumbnails = thumbnails(list);
