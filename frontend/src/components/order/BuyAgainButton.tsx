@@ -12,6 +12,9 @@ import { SKIP_REASON_LABEL } from "./order-labels";
 /** How many problem lines a toast names before "+N more" (F15-AC8). */
 const SHOWN_PROBLEMS = 3;
 
+/** Long enough for a keyboard user to reach the View cart link or read the reasons. */
+const RESULT_TOAST_MS = 8000;
+
 const BUTTON =
   "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand hover:text-brand-ink disabled:cursor-wait disabled:opacity-60";
 
@@ -40,11 +43,15 @@ function ProblemList({ lines }: { lines: string[] }) {
 export function toastBuyAgainResult(result: BuyAgainResultDto) {
   const lines = problems(result);
   if (result.added.length === 0) {
-    toast.error("None of these items could be added", { description: <ProblemList lines={lines} /> });
+    toast.error("None of these items could be added", {
+      description: <ProblemList lines={lines} />,
+      duration: RESULT_TOAST_MS,
+    });
     return;
   }
   const count = result.added.reduce((sum, line) => sum + line.quantity, 0);
   toast.success(`Added ${count} ${count === 1 ? "item" : "items"} to your cart`, {
+    duration: RESULT_TOAST_MS,
     description: (
       <>
         {lines.length > 0 && <ProblemList lines={lines} />}

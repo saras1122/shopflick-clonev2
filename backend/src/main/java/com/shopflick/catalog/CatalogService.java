@@ -97,7 +97,10 @@ public class CatalogService {
         return products.findById(id).filter(p -> !p.isArchived()).orElseThrow(CatalogService::productNotFound);
     }
 
-    /** For "Buy again" (F15): the products with these ids, archived ones included, in one query. */
+    /**
+     * For "Buy again" (F15): the products with these ids, <b>archived ones included</b>, in one query. Callers
+     * apply their own archived and ownership rules, and never hand these entities to a controller.
+     */
     public Map<Long, Product> productsById(Collection<Long> ids) {
         if (ids.isEmpty()) {
             return Map.of();
