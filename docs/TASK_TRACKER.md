@@ -4,7 +4,7 @@ This tracker holds the live status of every task in [IMPLEMENTATION_PLAN.md](IMP
 
 **Legend:** ✅ Done · 🔄 In progress · 👀 In review (PR open) · ⏳ Pending · ⛔ Blocked (reason in Notes)
 
-_Last updated: 2026-12-10, by the Phase 9 PR._
+_Last updated: 2026-12-11, by the #63 price and stock filters job._
 
 ## 1. Dashboard
 
@@ -231,3 +231,4 @@ How many [parity matrix](FEATURE_PARITY_MATRIX.md) rows each phase delivers. The
 | 2026-12-10 | Retrospective `.sw-factory` records for the 20 Work Orders resolved before the method (#53), built from GitHub history; verdicts NOT REVIEWED; merged in #54 |
 | 2026-12-10 | Automated `/factory` loop (#57): orchestrator skill, 7 agents (spec-writer, builder, security/ux/ui/code reviewers, approver), `factory/board.json` + live dashboard + backlog; the `software-factory` skill is retired and `.sw-factory/` is now an archive |
 | 2026-12-10 | Build prompt added as `prompt_build.md` (#55); in review on `docs/55-build-prompt` |
+| 2026-12-11 | Price and stock filters on the shop and search pages (#63, PRD F14, TC-CAT-25…33) built by the `/factory` loop on `factory/063-price-stock-filters`; in review |
