@@ -101,6 +101,18 @@ export type CheckoutPreviewDto = {
   storeContact: StoreContactDto;
 };
 
+/** Why "Buy again" left an order line out of the cart (O6, F15-AC3). */
+export type BuyAgainSkipReason = "UNAVAILABLE" | "OUT_OF_STOCK" | "ALREADY_IN_CART";
+
+/** A line "Buy again" added; `quantity < requested` when stock was lower (F15-AC2). */
+export type BuyAgainAddedDto = { productId: number; name: string; requested: number; quantity: number };
+
+/** A line "Buy again" skipped; `name` is the name on the order. */
+export type BuyAgainSkippedDto = { productId: number; name: string; requested: number; reason: BuyAgainSkipReason };
+
+/** O6 response (F15-AC1): the new cart, priced by the server, and what was added or skipped. */
+export type BuyAgainResultDto = { cart: CartDto; added: BuyAgainAddedDto[]; skipped: BuyAgainSkippedDto[] };
+
 /** One entry of an INSUFFICIENT_STOCK problem's `lines` (F5-AC5). */
 export type ShortageLine = { productId: number; name: string; requested: number; available: number };
 

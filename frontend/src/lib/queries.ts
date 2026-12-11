@@ -15,6 +15,7 @@ import type {
   AdminOrderDetailDto,
   AdminOrderFilters,
   AdminOrderSummaryDto,
+  BuyAgainResultDto,
   AdminProductDto,
   AdminProductFilters,
   AnalyticsDto,
@@ -288,6 +289,18 @@ export function useCancelOrder(id: string) {
       void queryClient.invalidateQueries({ queryKey: ["orders"] });
       invalidateStock(queryClient);
     },
+  });
+}
+
+/**
+ * O6 "Buy again" (F15). No body: the server decides what goes in the cart, at today's price. The
+ * response carries the new cart, so it replaces the cached one and the badge updates at once (F15-AC8).
+ */
+export function useBuyAgain() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (orderId: number) => api.post<BuyAgainResultDto>(`/orders/${orderId}/buy-again`),
+    onSuccess: (result) => queryClient.setQueryData(queryKeys.cart, result.cart),
   });
 }
 

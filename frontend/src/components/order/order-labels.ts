@@ -1,4 +1,4 @@
-import type { OrderStatus } from "@/lib/types";
+import type { BuyAgainSkipReason, OrderStatus } from "@/lib/types";
 
 export const STATUS_LABEL: Record<OrderStatus, string> = {
   PENDING: "Pending",
@@ -6,6 +6,13 @@ export const STATUS_LABEL: Record<OrderStatus, string> = {
   IN_TRANSIT: "In transit",
   DELIVERED: "Delivered",
   CANCELLED: "Cancelled",
+};
+
+/** Why "Buy again" left a line out (F15-AC8). */
+export const SKIP_REASON_LABEL: Record<BuyAgainSkipReason, string> = {
+  UNAVAILABLE: "No longer available",
+  OUT_OF_STOCK: "Out of stock",
+  ALREADY_IN_CART: "Already in your cart",
 };
 
 /** The progress steps of an open order (F6-AC4). */
