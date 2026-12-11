@@ -7,7 +7,7 @@ import { startTransition, useOptimistic, useState } from "react";
 import { Drawer } from "@/components/ui/Drawer";
 import { CARD, EmptyState, PRIMARY_BUTTON, RISE } from "@/components/ui/surface";
 import { QueryState } from "@/components/ui/QueryState";
-import { browseSearch, readBrowse, type BrowseState } from "@/lib/browse-params";
+import { browseSearch, hasPriceOrStockFilter, readBrowse, type BrowseState } from "@/lib/browse-params";
 import { useCategories, useProductPages } from "@/lib/queries";
 import type { ProductSort } from "@/lib/types";
 import { BrowseFilters } from "./BrowseFilters";
@@ -16,7 +16,7 @@ import { ProductGrid, ProductGridSkeleton } from "./ProductGrid";
 type Mode = "category" | "search";
 
 /**
- * The shop and search pages (F2-AC3…10). The URL holds the whole state; this component only reads
+ * The shop and search pages (F2-AC3…10, F14). The URL holds the whole state; this component only reads
  * it and pushes new URLs, so a reload or Back shows the same results. The filter controls show the
  * new choice at once (an optimistic copy of the state) while the navigation commits.
  */
@@ -45,9 +45,22 @@ export function ProductBrowser({ mode }: { mode: Mode }) {
       ...selected,
       categories: selected.categories.includes(slug) ? selected.categories.filter((c) => c !== slug) : [...selected.categories, slug],
     });
+  const onPrice = (minPrice: string | null, maxPrice: string | null) => update({ ...selected, minPrice, maxPrice });
+  const onToggleInStock = () => update({ ...selected, inStock: !selected.inStock });
+  const onClearFilters = () => update({ ...selected, minPrice: null, maxPrice: null, inStock: false });
 
   const total = products.data?.pages[0]?.totalItems;
-  const filters = <BrowseFilters state={selected} categories={categories.data} onSort={onSort} onToggleCategory={onToggleCategory} />;
+  const filters = (
+    <BrowseFilters
+      state={selected}
+      categories={categories.data}
+      onSort={onSort}
+      onToggleCategory={onToggleCategory}
+      onPrice={onPrice}
+      onToggleInStock={onToggleInStock}
+      onClearFilters={onClearFilters}
+    />
+  );
 
   return (
     <div className="bg-slate-100">
@@ -83,7 +96,12 @@ export function ProductBrowser({ mode }: { mode: Mode }) {
               isEmpty={(data) => (data.pages[0]?.totalItems ?? 0) === 0}
               empty={
                 <EmptyState icon={SearchX} title="No products found">
-                  <Link href="/product-category" className={PRIMARY_BUTTON}>
+                  {hasPriceOrStockFilter(state) && (
+                    <button type="button" onClick={onClearFilters} className={PRIMARY_BUTTON}>
+                      Clear filters
+                    </button>
+                  )}
+                  <Link href="/product-category" className={hasPriceOrStockFilter(state) ? "font-semibold text-ink underline" : PRIMARY_BUTTON}>
                     Back to the shop
                   </Link>
                 </EmptyState>

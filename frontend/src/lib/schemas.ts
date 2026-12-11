@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { comparePrices, isPrice } from "./browse-params";
 
 /** Client-side mirrors of the server's Bean Validation (ARCHITECTURE §4). The server stays the authority. */
 
@@ -55,6 +56,18 @@ export const shippingSchema = z.object({
   city: z.string().trim().min(1, "Enter your city").max(100, "City must be at most 100 characters"),
 });
 
+/** The price filter on the shop and search pages (F14-AC5), with the server's C2 rules. Empty means no bound. */
+export const priceFilterSchema = z
+  .object({
+    min: z.string().trim().refine((v) => v === "" || isPrice(v), "Enter a min price like 499 or 499.99"),
+    max: z.string().trim().refine((v) => v === "" || isPrice(v), "Enter a max price like 499 or 499.99"),
+  })
+  .refine((d) => d.min === "" || d.max === "" || !isPrice(d.min) || !isPrice(d.max) || comparePrices(d.min, d.max) <= 0, {
+    path: ["max"],
+    message: "Max price must be at least the min price",
+  });
+
+export type PriceFilterInput = z.infer<typeof priceFilterSchema>;
 export type ShippingInput = z.infer<typeof shippingSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type SignUpInput = z.infer<typeof signUpSchema>;

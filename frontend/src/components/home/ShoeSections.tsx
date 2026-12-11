@@ -4,11 +4,11 @@ import { ProductScroller } from "@/components/catalog/ProductScroller";
 import { ProductGrid, ProductGridSkeleton } from "@/components/catalog/ProductGrid";
 import { QueryState } from "@/components/ui/QueryState";
 import { headings } from "@/content/marketing";
-import type { BrowseState } from "@/lib/browse-params";
+import { DEFAULT_BROWSE, type BrowseState } from "@/lib/browse-params";
 import { useProducts } from "@/lib/queries";
 import { Reveal } from "./Reveal";
 
-const SHOES: BrowseState = { categories: ["shoes"], sort: "newest", q: "" };
+const SHOES: BrowseState = { ...DEFAULT_BROWSE, categories: ["shoes"] };
 export const TOP_SHOES = 6;
 export const TRENDING_SHOES = 12;
 const THREE_COLUMNS = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
