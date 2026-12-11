@@ -94,3 +94,27 @@ No `npm install`, e2e, `npm run build` or full `./mvnw verify` (CI runs the full
 - **The 409 K2 race** is proven at unit level (`saveAndFlush` throws `DataIntegrityViolationException` → `CART_ITEM_EXISTS`). Exercising a real K2-versus-O6 race end to end is not deterministic because K2 does not take the user lock. The rollback relies on the standard `@Transactional` behaviour for a `RuntimeException`. `GlobalExceptionHandler` would map the raw exception to `CART_ITEM_EXISTS` through `ConstraintErrorCodes` in any case.
 - **The 401 test checks the login link prefix** (`/login?next=`), because the `next` value comes from jsdom's `window.location`. The exact `next` encoding is already covered by `CartActions.test.tsx` for the shared `toastPleaseLogIn`.
 - No e2e or axe case was added. The spec names none, and the existing history-page axe run in CI covers the new button's markup.
+
+## Round 1 fixes
+
+Inputs: `round-1/ci.md` (CHANGES) and the four reviews (security, ux, ui, code), all `VERDICT: PASS` with advisories only.
+
+| Finding | Fix | Commit |
+|---|---|---|
+| ci.md: backend `SecurityMatrixIntegrationTest.everyRouteIsClassified` failed. The new `POST /api/orders/1/buy-again` was not in `ROUTES` | Added the route to `ROUTES` only, not to `PUBLIC`, so it is classified as authenticated. The other matrix tests now also run against it: guest → 401, shopper and admin not 401/403, and CSRF required. This adds coverage; no check was relaxed | `351bff9` |
+| security #2 [advisory]: `productsById` returns archived products and could be misused | The Javadoc now says that archived products are included and that callers apply their own archived and ownership rules and never hand the entities to a controller | `351bff9` |
+| ux #2 [advisory]: the default sonner duration is short for reaching View cart | The success, partial and nothing-added toasts now set `duration: 8000` | `351bff9` |
+| security #1, code #1 [advisory]: the K2 race is proven at unit level only | Not changed. A deterministic integration test would need a test-only repository wrapper. This stays a known gap, as recorded above | — |
+| security #3, code #2, code #3, ux #4 [advisory] | No change needed. The reviewers recorded these as by design or safe | — |
+| ux #1 [advisory]: use `aria-disabled` so focus is kept | Not changed. The spec (F15-AC7) asks for the button to be disabled with `aria-busy`, and `AddToCartButton` follows the same pattern | — |
+| ux #3, ux #5 [advisory]: a View cart link on the nothing-added toast, and "Only 2 of 5 added" | Not changed. Both are wording outside the F15-AC8 text and would need a spec change first | — |
+| ui #1, ui #2 [advisory]: the compact button copies part of `PRIMARY_BUTTON` | Not changed. The compact size is intentional for the card footer, and the reviewer said it is not blocking | — |
+
+Commands (round 1):
+
+| Command | Result |
+|---|---|
+| `cd backend && ./mvnw -q -o test -Dtest='SecurityMatrixIntegrationTest,OrderIntegrationTest,CartRulesTest' -Djacoco.skip=true` | **pass** (SecurityMatrixIntegrationTest 5/5) |
+| `cd /E/shopflick-rebuildv2/frontend && npx vitest run src/components/order/Orders.test.tsx` | **pass** 14/14 |
+| `npm run lint` | **pass** |
+| `npx tsc --noEmit` with a temporary tsconfig that leaves out the stale `.next` (deleted afterwards) | **pass** |
