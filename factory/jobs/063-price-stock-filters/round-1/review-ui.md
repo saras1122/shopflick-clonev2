@@ -1,0 +1,7 @@
+VERDICT: PASS
+
+Reviewed the frontend diff against UI_DESIGN tokens and the existing filter panel. Tokens used: text-danger, accent brand, font-display legends, text-muted, ink. No stray hex values or one-off font sizes. Amounts in the active-range summary use formatINR. No new images or icons. The price inputs sit in a 2-column grid with min-w-0 and w-full, so there is no overflow at 360 px. Touch targets are min-h-11. Errors are tied to inputs with aria-invalid and aria-describedby. Transitions are colour only, so no reduced-motion issue.
+
+1. [advisory] frontend/src/components/catalog/PriceFilter.tsx:81 - The Apply button is a rounded-lg outlined button. Primary actions elsewhere (PRIMARY_BUTTON in components/ui/surface.tsx:89, the auth forms) are rounded-full. Secondary styling is reasonable for a sidebar action, but consider using a shared secondary-button constant, so the style is not one-off.
+2. [advisory] frontend/src/components/catalog/BrowseFilters.tsx:104 - Clear filters is an underlined text button. hover:text-brand-ink is almost the same colour as text-ink (#1a1200 and #111827), so hover shows no change. Use hover:text-brand or a no-op hover, whichever matches the other text links.
+3. [advisory] frontend/src/components/catalog/ProductBrowser.tsx:99-105 - In the empty state the "Back to the shop" link becomes a plain underlined link when a filter is active. This is fine, but check that the pair spacing inside EmptyState looks right at 360 px (a stacked button and link). Manual check only.
